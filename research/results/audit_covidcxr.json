@@ -147,9 +147,447 @@
    "q": 0.0
   }
  ],
+ "splits_features": "covidcxr_effnet_b0_160.npz",
+ "splits_by_backbone": {
+  "mobilenetv3": {
+   "features": "covidcxr_mobilenetv3_160_d4.npz",
+   "splits": [
+    {
+     "seed": 0,
+     "split": "image-level",
+     "acc_lp": 0.6928571428571428,
+     "acc_1nn": 0.6785714285714286,
+     "q": 0.5285714285714286
+    },
+    {
+     "seed": 0,
+     "split": "patient-level",
+     "acc_lp": 0.7050359712230215,
+     "acc_1nn": 0.697841726618705,
+     "q": 0.0
+    },
+    {
+     "seed": 1,
+     "split": "image-level",
+     "acc_lp": 0.75,
+     "acc_1nn": 0.7142857142857143,
+     "q": 0.5857142857142857
+    },
+    {
+     "seed": 1,
+     "split": "patient-level",
+     "acc_lp": 0.7012987012987013,
+     "acc_1nn": 0.6428571428571429,
+     "q": 0.0
+    },
+    {
+     "seed": 2,
+     "split": "image-level",
+     "acc_lp": 0.7785714285714286,
+     "acc_1nn": 0.7785714285714286,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 2,
+     "split": "patient-level",
+     "acc_lp": 0.762962962962963,
+     "acc_1nn": 0.7111111111111111,
+     "q": 0.0
+    },
+    {
+     "seed": 3,
+     "split": "image-level",
+     "acc_lp": 0.7357142857142858,
+     "acc_1nn": 0.7714285714285715,
+     "q": 0.5642857142857143
+    },
+    {
+     "seed": 3,
+     "split": "patient-level",
+     "acc_lp": 0.8051948051948052,
+     "acc_1nn": 0.7012987012987013,
+     "q": 0.0
+    },
+    {
+     "seed": 4,
+     "split": "image-level",
+     "acc_lp": 0.8142857142857143,
+     "acc_1nn": 0.8071428571428572,
+     "q": 0.6285714285714286
+    },
+    {
+     "seed": 4,
+     "split": "patient-level",
+     "acc_lp": 0.7708333333333334,
+     "acc_1nn": 0.6736111111111112,
+     "q": 0.0
+    },
+    {
+     "seed": 5,
+     "split": "image-level",
+     "acc_lp": 0.7357142857142858,
+     "acc_1nn": 0.75,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 5,
+     "split": "patient-level",
+     "acc_lp": 0.7123287671232876,
+     "acc_1nn": 0.684931506849315,
+     "q": 0.0
+    },
+    {
+     "seed": 6,
+     "split": "image-level",
+     "acc_lp": 0.7785714285714286,
+     "acc_1nn": 0.7785714285714286,
+     "q": 0.55
+    },
+    {
+     "seed": 6,
+     "split": "patient-level",
+     "acc_lp": 0.7361111111111112,
+     "acc_1nn": 0.7152777777777778,
+     "q": 0.0
+    },
+    {
+     "seed": 7,
+     "split": "image-level",
+     "acc_lp": 0.7428571428571429,
+     "acc_1nn": 0.7357142857142858,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 7,
+     "split": "patient-level",
+     "acc_lp": 0.7045454545454546,
+     "acc_1nn": 0.6287878787878788,
+     "q": 0.0
+    },
+    {
+     "seed": 8,
+     "split": "image-level",
+     "acc_lp": 0.8142857142857143,
+     "acc_1nn": 0.7571428571428571,
+     "q": 0.5285714285714286
+    },
+    {
+     "seed": 8,
+     "split": "patient-level",
+     "acc_lp": 0.74,
+     "acc_1nn": 0.6866666666666666,
+     "q": 0.0
+    },
+    {
+     "seed": 9,
+     "split": "image-level",
+     "acc_lp": 0.75,
+     "acc_1nn": 0.7642857142857142,
+     "q": 0.5857142857142857
+    },
+    {
+     "seed": 9,
+     "split": "patient-level",
+     "acc_lp": 0.7410071942446043,
+     "acc_1nn": 0.6906474820143885,
+     "q": 0.0
+    }
+   ]
+  },
+  "effnet_b0": {
+   "features": "covidcxr_effnet_b0_160.npz",
+   "splits": [
+    {
+     "seed": 0,
+     "split": "image-level",
+     "acc_lp": 0.7928571428571428,
+     "acc_1nn": 0.7285714285714285,
+     "q": 0.5285714285714286
+    },
+    {
+     "seed": 0,
+     "split": "patient-level",
+     "acc_lp": 0.6906474820143885,
+     "acc_1nn": 0.6618705035971223,
+     "q": 0.0
+    },
+    {
+     "seed": 1,
+     "split": "image-level",
+     "acc_lp": 0.7357142857142858,
+     "acc_1nn": 0.7928571428571428,
+     "q": 0.5857142857142857
+    },
+    {
+     "seed": 1,
+     "split": "patient-level",
+     "acc_lp": 0.6558441558441559,
+     "acc_1nn": 0.6363636363636364,
+     "q": 0.0
+    },
+    {
+     "seed": 2,
+     "split": "image-level",
+     "acc_lp": 0.75,
+     "acc_1nn": 0.7285714285714285,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 2,
+     "split": "patient-level",
+     "acc_lp": 0.7111111111111111,
+     "acc_1nn": 0.6888888888888889,
+     "q": 0.0
+    },
+    {
+     "seed": 3,
+     "split": "image-level",
+     "acc_lp": 0.7142857142857143,
+     "acc_1nn": 0.75,
+     "q": 0.5642857142857143
+    },
+    {
+     "seed": 3,
+     "split": "patient-level",
+     "acc_lp": 0.7662337662337663,
+     "acc_1nn": 0.7272727272727273,
+     "q": 0.0
+    },
+    {
+     "seed": 4,
+     "split": "image-level",
+     "acc_lp": 0.7857142857142857,
+     "acc_1nn": 0.7928571428571428,
+     "q": 0.6285714285714286
+    },
+    {
+     "seed": 4,
+     "split": "patient-level",
+     "acc_lp": 0.7708333333333334,
+     "acc_1nn": 0.7152777777777778,
+     "q": 0.0
+    },
+    {
+     "seed": 5,
+     "split": "image-level",
+     "acc_lp": 0.7857142857142857,
+     "acc_1nn": 0.7642857142857142,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 5,
+     "split": "patient-level",
+     "acc_lp": 0.678082191780822,
+     "acc_1nn": 0.7191780821917808,
+     "q": 0.0
+    },
+    {
+     "seed": 6,
+     "split": "image-level",
+     "acc_lp": 0.8,
+     "acc_1nn": 0.8142857142857143,
+     "q": 0.55
+    },
+    {
+     "seed": 6,
+     "split": "patient-level",
+     "acc_lp": 0.6875,
+     "acc_1nn": 0.6527777777777778,
+     "q": 0.0
+    },
+    {
+     "seed": 7,
+     "split": "image-level",
+     "acc_lp": 0.75,
+     "acc_1nn": 0.7785714285714286,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 7,
+     "split": "patient-level",
+     "acc_lp": 0.6590909090909091,
+     "acc_1nn": 0.6742424242424242,
+     "q": 0.0
+    },
+    {
+     "seed": 8,
+     "split": "image-level",
+     "acc_lp": 0.7857142857142857,
+     "acc_1nn": 0.7785714285714286,
+     "q": 0.5285714285714286
+    },
+    {
+     "seed": 8,
+     "split": "patient-level",
+     "acc_lp": 0.7333333333333333,
+     "acc_1nn": 0.72,
+     "q": 0.0
+    },
+    {
+     "seed": 9,
+     "split": "image-level",
+     "acc_lp": 0.7571428571428571,
+     "acc_1nn": 0.7714285714285715,
+     "q": 0.5857142857142857
+    },
+    {
+     "seed": 9,
+     "split": "patient-level",
+     "acc_lp": 0.7410071942446043,
+     "acc_1nn": 0.6258992805755396,
+     "q": 0.0
+    }
+   ]
+  },
+  "clip_b32": {
+   "features": "covidcxr_clip_b32_224.npz",
+   "splits": [
+    {
+     "seed": 0,
+     "split": "image-level",
+     "acc_lp": 0.7571428571428571,
+     "acc_1nn": 0.75,
+     "q": 0.5285714285714286
+    },
+    {
+     "seed": 0,
+     "split": "patient-level",
+     "acc_lp": 0.6762589928057554,
+     "acc_1nn": 0.6474820143884892,
+     "q": 0.0
+    },
+    {
+     "seed": 1,
+     "split": "image-level",
+     "acc_lp": 0.7642857142857142,
+     "acc_1nn": 0.7714285714285715,
+     "q": 0.5857142857142857
+    },
+    {
+     "seed": 1,
+     "split": "patient-level",
+     "acc_lp": 0.7597402597402597,
+     "acc_1nn": 0.6883116883116883,
+     "q": 0.0
+    },
+    {
+     "seed": 2,
+     "split": "image-level",
+     "acc_lp": 0.8142857142857143,
+     "acc_1nn": 0.7428571428571429,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 2,
+     "split": "patient-level",
+     "acc_lp": 0.7555555555555555,
+     "acc_1nn": 0.674074074074074,
+     "q": 0.0
+    },
+    {
+     "seed": 3,
+     "split": "image-level",
+     "acc_lp": 0.7857142857142857,
+     "acc_1nn": 0.8428571428571429,
+     "q": 0.5642857142857143
+    },
+    {
+     "seed": 3,
+     "split": "patient-level",
+     "acc_lp": 0.8051948051948052,
+     "acc_1nn": 0.6623376623376623,
+     "q": 0.0
+    },
+    {
+     "seed": 4,
+     "split": "image-level",
+     "acc_lp": 0.7928571428571428,
+     "acc_1nn": 0.7714285714285715,
+     "q": 0.6285714285714286
+    },
+    {
+     "seed": 4,
+     "split": "patient-level",
+     "acc_lp": 0.7291666666666666,
+     "acc_1nn": 0.7222222222222222,
+     "q": 0.0
+    },
+    {
+     "seed": 5,
+     "split": "image-level",
+     "acc_lp": 0.8642857142857143,
+     "acc_1nn": 0.7857142857142857,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 5,
+     "split": "patient-level",
+     "acc_lp": 0.7465753424657534,
+     "acc_1nn": 0.7534246575342466,
+     "q": 0.0
+    },
+    {
+     "seed": 6,
+     "split": "image-level",
+     "acc_lp": 0.7285714285714285,
+     "acc_1nn": 0.7642857142857142,
+     "q": 0.55
+    },
+    {
+     "seed": 6,
+     "split": "patient-level",
+     "acc_lp": 0.6458333333333334,
+     "acc_1nn": 0.7013888888888888,
+     "q": 0.0
+    },
+    {
+     "seed": 7,
+     "split": "image-level",
+     "acc_lp": 0.7285714285714285,
+     "acc_1nn": 0.7214285714285714,
+     "q": 0.5714285714285714
+    },
+    {
+     "seed": 7,
+     "split": "patient-level",
+     "acc_lp": 0.5757575757575758,
+     "acc_1nn": 0.6590909090909091,
+     "q": 0.0
+    },
+    {
+     "seed": 8,
+     "split": "image-level",
+     "acc_lp": 0.8142857142857143,
+     "acc_1nn": 0.8,
+     "q": 0.5285714285714286
+    },
+    {
+     "seed": 8,
+     "split": "patient-level",
+     "acc_lp": 0.7333333333333333,
+     "acc_1nn": 0.6733333333333333,
+     "q": 0.0
+    },
+    {
+     "seed": 9,
+     "split": "image-level",
+     "acc_lp": 0.7357142857142858,
+     "acc_1nn": 0.7714285714285715,
+     "q": 0.5857142857142857
+    },
+    {
+     "seed": 9,
+     "split": "patient-level",
+     "acc_lp": 0.7338129496402878,
+     "acc_1nn": 0.6906474820143885,
+     "q": 0.0
+    }
+   ]
+  }
+ },
  "gumbel": {
-  "loc": 1.478229663129187,
-  "scale": 0.33174943976292665
+  "loc": 1.4782384969280433,
+  "scale": 0.33175015544464714
  },
  "cross_patient": {
   "0.01": {
@@ -167,7 +605,7 @@
  },
  "top_cross_patient": [
   {
-   "p": 0.0001752203096016383,
+   "p": 0.00017522824430503907,
    "a": "ieee8023/covid-chestxray-dataset/images/klebsiella-pneumonia-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/4c8dee3d9fe81567b98ed1b0b2b4c6_jumbo.JPG",
    "pa": "p100",
@@ -175,7 +613,7 @@
    "s": 1.0
   },
   {
-   "p": 0.00017729548652418225,
+   "p": 0.00017730351068851258,
    "a": "ieee8023/covid-chestxray-dataset/images/4c8dee3d9fe81567b98ed1b0b2b4c6_jumbo.JPG",
    "b": "ieee8023/covid-chestxray-dataset/images/klebsiella-pneumonia-1.jpg",
    "pa": "p450",
@@ -183,7 +621,7 @@
    "s": 1.0
   },
   {
-   "p": 0.000843560968919468,
+   "p": 0.0008435962965799518,
    "a": "ieee8023/covid-chestxray-dataset/images/8781ac6b9589f3646d2bbfff8f9015_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-bilateral.jpg",
    "pa": "p448",
@@ -191,7 +629,7 @@
    "s": 1.0
   },
   {
-   "p": 0.000843560968919468,
+   "p": 0.0008435962965799518,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-bilateral.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/8781ac6b9589f3646d2bbfff8f9015_jumbo.jpeg",
    "pa": "p176",
@@ -199,7 +637,7 @@
    "s": 1.0
   },
   {
-   "p": 0.00633748923112962,
+   "p": 0.0063377263872271454,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1059131120301151-gr2-f.png",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300372-gr1_lrg-a.png",
    "pa": "p325",
@@ -207,7 +645,7 @@
    "s": 0.88037109375
   },
   {
-   "p": 0.006412311141555925,
+   "p": 0.006412550926165815,
    "a": "ieee8023/covid-chestxray-dataset/images/5CBC2E94-D358-401E-8928-965CCD965C5C.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-24-day7.jpg",
    "pa": "p52",
@@ -215,7 +653,7 @@
    "s": 0.86328125
   },
   {
-   "p": 0.012654416262270176,
+   "p": 0.012654869449770687,
    "a": "ieee8023/covid-chestxray-dataset/images/a47dc73e.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/9d36404d.jpg",
    "pa": "p250",
@@ -223,7 +661,7 @@
    "s": 0.814453125
   },
   {
-   "p": 0.01373412077086227,
+   "p": 0.013734609930468298,
    "a": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day6-2.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/81af553601a1bc1fdf81c99436a50b_jumbo.jpeg",
    "pa": "p142",
@@ -231,7 +669,7 @@
    "s": 1.0
   },
   {
-   "p": 0.01373412077086227,
+   "p": 0.013734609930468298,
    "a": "ieee8023/covid-chestxray-dataset/images/81af553601a1bc1fdf81c99436a50b_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day6-2.jpg",
    "pa": "p446",
@@ -239,7 +677,7 @@
    "s": 1.0
   },
   {
-   "p": 0.013895656288087819,
+   "p": 0.013896150809858291,
    "a": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day7.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/f46a9bfc7222e61e099a25ab9267da_jumbo.jpeg",
    "pa": "p142",
@@ -247,7 +685,7 @@
    "s": 1.0
   },
   {
-   "p": 0.013895656288087819,
+   "p": 0.013896150809858291,
    "a": "ieee8023/covid-chestxray-dataset/images/9d36404d.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/a47dc73e.jpg",
    "pa": "p235",
@@ -255,7 +693,7 @@
    "s": 0.814453125
   },
   {
-   "p": 0.013895656288087819,
+   "p": 0.013896150809858291,
    "a": "ieee8023/covid-chestxray-dataset/images/f46a9bfc7222e61e099a25ab9267da_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day7.jpg",
    "pa": "p446",
@@ -263,7 +701,7 @@
    "s": 1.0
   },
   {
-   "p": 0.014476028604461528,
+   "p": 0.014476542350984101,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-rapidly-progressive-acute-respiratory-distress-syndrome-ards-day-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/16660_3_1.jpg",
    "pa": "p97",
@@ -271,7 +709,7 @@
    "s": 1.0
   },
   {
-   "p": 0.01456088007520105,
+   "p": 0.014561396627168368,
    "a": "ieee8023/covid-chestxray-dataset/images/16660_3_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-rapidly-progressive-acute-respiratory-distress-syndrome-ards-day-1.jpg",
    "pa": "p178",
@@ -279,7 +717,7 @@
    "s": 1.0
   },
   {
-   "p": 0.01481840773603765,
+   "p": 0.01481893279458728,
    "a": "ieee8023/covid-chestxray-dataset/images/41591_2020_819_Fig1_HTML.webp-day10.png",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-99-1-19.png",
    "pa": "p73",
@@ -287,7 +725,7 @@
    "s": 0.90283203125
   },
   {
-   "p": 0.01608124056937832,
+   "p": 0.016081807171039936,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-99-1-19.png",
    "b": "ieee8023/covid-chestxray-dataset/images/41591_2020_819_Fig1_HTML.webp-day10.png",
    "pa": "p348",
@@ -295,7 +733,7 @@
    "s": 0.90283203125
   },
   {
-   "p": 0.022949377755131097,
+   "p": 0.02295016593533601,
    "a": "ieee8023/covid-chestxray-dataset/images/4e1dc09c3abe03a3efb72d494ddb6f_jumbo-2.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-14.jpg",
    "pa": "p361a",
@@ -303,7 +741,7 @@
    "s": 0.8642578125
   },
   {
-   "p": 0.023489762550939493,
+   "p": 0.02349056788701094,
    "a": "ieee8023/covid-chestxray-dataset/images/16708_4_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-22-day2-pa.png",
    "pa": "p198",
@@ -311,7 +749,7 @@
    "s": 0.87646484375
   },
   {
-   "p": 0.026539695276231304,
+   "p": 0.02654059676577943,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-rapidly-progressive-acute-respiratory-distress-syndrome-ards-day-2.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/16660_4_1.jpg",
    "pa": "p97",
@@ -319,7 +757,7 @@
    "s": 1.0
   },
   {
-   "p": 0.026539695276231304,
+   "p": 0.02654059676577943,
    "a": "ieee8023/covid-chestxray-dataset/images/16660_4_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-rapidly-progressive-acute-respiratory-distress-syndrome-ards-day-2.jpg",
    "pa": "p178",
@@ -327,7 +765,7 @@
    "s": 1.0
   },
   {
-   "p": 0.031220935580088417,
+   "p": 0.03122198258656958,
    "a": "ieee8023/covid-chestxray-dataset/images/extubation-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/AR-1.jpg",
    "pa": "p196",
@@ -335,7 +773,7 @@
    "s": 0.984375
   },
   {
-   "p": 0.03587325590899265,
+   "p": 0.03587444528764504,
    "a": "ieee8023/covid-chestxray-dataset/images/f8335316.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/5782ae15.jpg",
    "pa": "p240",
@@ -343,7 +781,7 @@
    "s": 0.8505859375
   },
   {
-   "p": 0.03692491353401405,
+   "p": 0.036926134807266434,
    "a": "ieee8023/covid-chestxray-dataset/images/16745_3_1.png",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-10.jpg",
    "pa": "p211",
@@ -351,7 +789,7 @@
    "s": 0.87890625
   },
   {
-   "p": 0.03778795733030029,
+   "p": 0.0377892047015377,
    "a": "ieee8023/covid-chestxray-dataset/images/c3829ecb.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/d009d61f.jpg",
    "pa": "p266",
@@ -359,7 +797,7 @@
    "s": 0.8701171875
   },
   {
-   "p": 0.040264543886472465,
+   "p": 0.040265865775583734,
    "a": "ieee8023/covid-chestxray-dataset/images/16724_1_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/41379_2020_536_Fig2_HTML-c1.png",
    "pa": "p197",
@@ -367,7 +805,7 @@
    "s": 0.8388671875
   },
   {
-   "p": 0.04073160260379908,
+   "p": 0.04073293848551031,
    "a": "ieee8023/covid-chestxray-dataset/images/streptococcus-pneumoniae-pneumonia-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-27.jpg",
    "pa": "p29",
@@ -375,7 +813,7 @@
    "s": 0.88916015625
   },
   {
-   "p": 0.041442147275068,
+   "p": 0.04144350440772126,
    "a": "ieee8023/covid-chestxray-dataset/images/d009d61f.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/c3829ecb.jpg",
    "pa": "p251",
@@ -383,7 +821,7 @@
    "s": 0.8701171875
   },
   {
-   "p": 0.04168167931857016,
+   "p": 0.04168304360534992,
    "a": "ieee8023/covid-chestxray-dataset/images/5782ae15.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/f6575117.jpg",
    "pa": "p263",
@@ -391,7 +829,7 @@
    "s": 0.87109375
   },
   {
-   "p": 0.041922565343025305,
+   "p": 0.041923936819422775,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-95-3-14.png",
    "b": "ieee8023/covid-chestxray-dataset/images/b0f1684d1ee90dc09deef015e29dae_jumbo.jpeg",
    "pa": "p347",
@@ -399,7 +837,7 @@
    "s": 0.89404296875
   },
   {
-   "p": 0.0436472961911888,
+   "p": 0.04364871900143593,
    "a": "ieee8023/covid-chestxray-dataset/images/yxppt-2020-02-19_00-51-27_287214-day10.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/78b60346d1b3bce85353b6dc462d75_jumbo.jpeg",
    "pa": "p187",
@@ -407,7 +845,7 @@
    "s": 0.8896484375
   },
   {
-   "p": 0.04466378593441386,
+   "p": 0.04466523888261207,
    "a": "ieee8023/covid-chestxray-dataset/images/pneumococcal-pneumonia-day0.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/3e9d9c9b02b9bcd81c851134667e76_jumbo.jpg",
    "pa": "p87",
@@ -415,7 +853,7 @@
    "s": 1.0
   },
   {
-   "p": 0.04492149884783685,
+   "p": 0.04492295942346622,
    "a": "ieee8023/covid-chestxray-dataset/images/3e9d9c9b02b9bcd81c851134667e76_jumbo.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumococcal-pneumonia-day0.jpg",
    "pa": "p462",
@@ -423,7 +861,7 @@
    "s": 1.0
   },
   {
-   "p": 0.048965794964363,
+   "p": 0.048967374537935274,
    "a": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-12.png",
    "b": "ieee8023/covid-chestxray-dataset/images/487354e56da5b0363458d0297446f0_jumbo-1.jpeg",
    "pa": "p106",
@@ -431,7 +869,7 @@
    "s": 0.8603515625
   },
   {
-   "p": 0.051560399202237296,
+   "p": 0.05156205444516748,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-58-day-9.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/ansu-publish-ahead-of-print-10.1097.sla.0000000000003955-g001-d.png",
    "pa": "p173",
@@ -439,7 +877,7 @@
    "s": 0.7666015625
   },
   {
-   "p": 0.052454625817946646,
+   "p": 0.05245630702176067,
    "a": "ieee8023/covid-chestxray-dataset/images/all14238-fig-0002-m-e.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/B59DD164-51D5-40DF-A926-6A42DD52EBE8.jpeg",
    "pa": "p58",
@@ -447,7 +885,7 @@
    "s": 0.9130859375
   },
   {
-   "p": 0.05275603819062704,
+   "p": 0.0527577281314481,
    "a": "ieee8023/covid-chestxray-dataset/images/AR-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/extubation-1.jpg",
    "pa": "p192",
@@ -455,7 +893,7 @@
    "s": 0.984375
   },
   {
-   "p": 0.05367040878834316,
+   "p": 0.053672125192604295,
    "a": "ieee8023/covid-chestxray-dataset/images/A7E260CE-8A00-4C5F-A7F5-27336527A981.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/case_76_1-3.png",
    "pa": "p137",
@@ -463,7 +901,7 @@
    "s": 0.994140625
   },
   {
-   "p": 0.056184614651123316,
+   "p": 0.056186403504426434,
    "a": "ieee8023/covid-chestxray-dataset/images/AR-2.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/extubation-1.jpg",
    "pa": "p192",
@@ -471,7 +909,7 @@
    "s": 0.982421875
   },
   {
-   "p": 0.057156597742983754,
+   "p": 0.057158414482270554,
    "a": "ieee8023/covid-chestxray-dataset/images/16654_4_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0929664620300449-gr2_lrg-b.jpg",
    "pa": "p179",
@@ -479,7 +917,7 @@
    "s": 0.890625
   },
   {
-   "p": 0.06156007738669199,
+   "p": 0.06156201962548058,
    "a": "ieee8023/covid-chestxray-dataset/images/case_76_1-3.png",
    "b": "ieee8023/covid-chestxray-dataset/images/A7E260CE-8A00-4C5F-A7F5-27336527A981.jpeg",
    "pa": "p202",
@@ -487,7 +925,7 @@
    "s": 0.994140625
   },
   {
-   "p": 0.06156007738669199,
+   "p": 0.06156201962548058,
    "a": "ieee8023/covid-chestxray-dataset/images/4d98e1de.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/f6d980a0.jpg",
    "pa": "p225",
@@ -495,7 +933,7 @@
    "s": 0.865234375
   },
   {
-   "p": 0.06262193315972164,
+   "p": 0.06262390546051176,
    "a": "ieee8023/covid-chestxray-dataset/images/000001-27.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-3.png",
    "pa": "p340",
@@ -503,7 +941,7 @@
    "s": 0.91015625
   },
   {
-   "p": 0.06370147628420987,
+   "p": 0.06370347906915012,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300372-gr1_lrg-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-2.jpg",
    "pa": "p319a",
@@ -511,7 +949,7 @@
    "s": 0.88720703125
   },
   {
-   "p": 0.06704896952170504,
+   "p": 0.06705106633658837,
    "a": "ieee8023/covid-chestxray-dataset/images/f6575117.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/5782ae15.jpg",
    "pa": "p228",
@@ -519,7 +957,7 @@
    "s": 0.87109375
   },
   {
-   "p": 0.07218496783946436,
+   "p": 0.07218720749677834,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-progression-and-regression-day28.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/auntminnie-c-2020_01_28_23_51_6665_2020_01_28_Vietnam_coronavirus.jpeg",
    "pa": "p205",
@@ -527,7 +965,7 @@
    "s": 0.90771484375
   },
   {
-   "p": 0.07383994433044618,
+   "p": 0.07384222965670545,
    "a": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig1_HTML-d.png",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1931312820301852-gr1_lrg-a.png",
    "pa": "p299",
@@ -535,7 +973,7 @@
    "s": 0.9609375
   },
   {
-   "p": 0.07383994433044618,
+   "p": 0.07384222965670545,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-2.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/c17cdd3972b233b97770bb57f7bba6_jumbo.jpeg",
    "pa": "p21",
@@ -543,7 +981,7 @@
    "s": 0.943359375
   },
   {
-   "p": 0.07425934435413525,
+   "p": 0.07426164122632888,
    "a": "ieee8023/covid-chestxray-dataset/images/b0f1684d1ee90dc09deef015e29dae_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-95-3-14.png",
    "pa": "p358",
@@ -551,7 +989,7 @@
    "s": 0.89404296875
   },
   {
-   "p": 0.07425934435413525,
+   "p": 0.07426164122632888,
    "a": "ieee8023/covid-chestxray-dataset/images/f6d980a0.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/4d98e1de.jpg",
    "pa": "p258",
@@ -559,7 +997,7 @@
    "s": 0.865234375
   },
   {
-   "p": 0.07682412331016662,
+   "p": 0.07682649055127169,
    "a": "ieee8023/covid-chestxray-dataset/images/case_71_figura1.png",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0929664620300449-gr2_lrg-b.jpg",
    "pa": "p200",
@@ -567,7 +1005,7 @@
    "s": 0.9150390625
   },
   {
-   "p": 0.07682412331016662,
+   "p": 0.07682649055127169,
    "a": "ieee8023/covid-chestxray-dataset/images/pneumococcal-pneumonia-day7.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/2fc8a7c61c76f13ee7f9306b44e792_jumbo.jpg",
    "pa": "p87",
@@ -575,7 +1013,7 @@
    "s": 1.0
   },
   {
-   "p": 0.07682412331016662,
+   "p": 0.07682649055127169,
    "a": "ieee8023/covid-chestxray-dataset/images/gr1_lrg-b.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-evolution-over-a-week-1-day3.jpg",
    "pa": "p69",
@@ -583,7 +1021,7 @@
    "s": 0.93798828125
   },
   {
-   "p": 0.07682412331016662,
+   "p": 0.07682649055127169,
    "a": "ieee8023/covid-chestxray-dataset/images/2fc8a7c61c76f13ee7f9306b44e792_jumbo.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumococcal-pneumonia-day7.jpg",
    "pa": "p462",
@@ -591,7 +1029,7 @@
    "s": 1.0
   },
   {
-   "p": 0.07725975615757603,
+   "p": 0.07726213531052253,
    "a": "ieee8023/covid-chestxray-dataset/images/0a7faa2a.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/ac4f6e4e.jpg",
    "pa": "p263",
@@ -599,7 +1037,7 @@
    "s": 0.82470703125
   },
   {
-   "p": 0.07858089053967962,
+   "p": 0.0785833057461753,
    "a": "ieee8023/covid-chestxray-dataset/images/16646_1_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-27.jpg",
    "pa": "p271",
@@ -607,7 +1045,7 @@
    "s": 0.8701171875
   },
   {
-   "p": 0.08361226895675843,
+   "p": 0.08361482050005918,
    "a": "ieee8023/covid-chestxray-dataset/images/7-fatal-covid19.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/2-chest-filmc.jpg",
    "pa": "p195",
@@ -615,7 +1053,7 @@
    "s": 0.95703125
   },
   {
-   "p": 0.0840846132017474,
+   "p": 0.08408717746647144,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0929664620300449-gr2_lrg-b.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/case_71_figura1.png",
    "pa": "p19",
@@ -623,7 +1061,7 @@
    "s": 0.9150390625
   },
   {
-   "p": 0.08503694422441285,
+   "p": 0.08503953409764409,
    "a": "ieee8023/covid-chestxray-dataset/images/ec3a480c0926ded74429df416cfb05_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/streptococcus-pneumoniae-pneumonia-1.jpg",
    "pa": "p380",
@@ -631,7 +1069,7 @@
    "s": 0.78271484375
   },
   {
-   "p": 0.08648473128046683,
+   "p": 0.08648735998278807,
    "a": "ieee8023/covid-chestxray-dataset/images/353889E0-A1E8-4F9E-A0B8-F24F36BCFBFB.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/case_72_RX-TORACE1.jpg",
    "pa": "p78",
@@ -639,7 +1077,7 @@
    "s": 1.0
   },
   {
-   "p": 0.08648473128046683,
+   "p": 0.08648735998278807,
    "a": "ieee8023/covid-chestxray-dataset/images/case_72_RX-TORACE1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/353889E0-A1E8-4F9E-A0B8-F24F36BCFBFB.jpeg",
    "pa": "p201",
@@ -647,7 +1085,7 @@
    "s": 1.0
   },
   {
-   "p": 0.08697252051255028,
+   "p": 0.08697516226949764,
    "a": "ieee8023/covid-chestxray-dataset/images/68_2020_1364_Fig1_HTML-c.png",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-86-RX-Torace-2.jpg",
    "pa": "p289",
@@ -655,7 +1093,7 @@
    "s": 0.94677734375
   },
   {
-   "p": 0.0894509792100711,
+   "p": 0.08945368708348281,
    "a": "ieee8023/covid-chestxray-dataset/images/9a4e0141fd7681c4026b55b4e13914_jumbo-2.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-27.jpg",
    "pa": "p361b",
@@ -663,7 +1101,7 @@
    "s": 0.8662109375
   },
   {
-   "p": 0.09097011763045401,
+   "p": 0.09097286585340304,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-86-RX-Torace-2.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/68_2020_1364_Fig1_HTML-c.png",
    "pa": "p344",
@@ -671,7 +1109,7 @@
    "s": 0.9462890625
   },
   {
-   "p": 0.09148191710965314,
+   "p": 0.09148467889654195,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300682-main.pdf-003-b2.png",
    "b": "ieee8023/covid-chestxray-dataset/images/35b446ce.jpg",
    "pa": "p68",
@@ -679,7 +1117,7 @@
    "s": 0.92431640625
   },
   {
-   "p": 0.09303375491670726,
+   "p": 0.09303655773956165,
    "a": "ieee8023/covid-chestxray-dataset/images/16660_1_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/extubation-4.jpg",
    "pa": "p178",
@@ -687,7 +1125,7 @@
    "s": 0.888671875
   },
   {
-   "p": 0.09567572499643287,
+   "p": 0.09567859736751183,
    "a": "ieee8023/covid-chestxray-dataset/images/5A78BCA9-5B7A-440D-8A4E-AE7710EA6EAD.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/B59DD164-51D5-40DF-A926-6A42DD52EBE8.jpeg",
    "pa": "p83",
@@ -695,7 +1133,7 @@
    "s": 0.93994140625
   },
   {
-   "p": 0.09893979980614101,
+   "p": 0.09894275756007895,
    "a": "ieee8023/covid-chestxray-dataset/images/6f36c4ad54047bc52b38fd8c9d1e22_jumbo.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-14.jpg",
    "pa": "p383",
@@ -703,7 +1141,7 @@
    "s": 0.8203125
   },
   {
-   "p": 0.10345563750009115,
+   "p": 0.1034587124064828,
    "a": "ieee8023/covid-chestxray-dataset/images/447d65b38231a1031586b304bc5837_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day6-1.jpg",
    "pa": "p446",
@@ -711,7 +1149,7 @@
    "s": 1.0
   },
   {
-   "p": 0.10345563750009115,
+   "p": 0.1034587124064828,
    "a": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day6-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/447d65b38231a1031586b304bc5837_jumbo.jpeg",
    "pa": "p142",
@@ -719,7 +1157,7 @@
    "s": 1.0
   },
   {
-   "p": 0.10637584455645098,
+   "p": 0.10637899462593331,
    "a": "ieee8023/covid-chestxray-dataset/images/7185bd4a8cc3280902117d034c7653_jumbo.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/75fb7cd80d5ca4074c474f93471ad4_jumbo.jpeg",
    "pa": "p449",
@@ -727,7 +1165,7 @@
    "s": 0.88720703125
   },
   {
-   "p": 0.10637584455645098,
+   "p": 0.10637899462593331,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-rapidly-progressive-acute-respiratory-distress-syndrome-ards-admission.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/16660_2_1.jpg",
    "pa": "p97",
@@ -735,7 +1173,7 @@
    "s": 1.0
   },
   {
-   "p": 0.10637584455645098,
+   "p": 0.10637899462593331,
    "a": "ieee8023/covid-chestxray-dataset/images/16660_2_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-rapidly-progressive-acute-respiratory-distress-syndrome-ards-admission.jpg",
    "pa": "p178",
@@ -743,7 +1181,7 @@
    "s": 1.0
   },
   {
-   "p": 0.10816496051309175,
+   "p": 0.10816815640425256,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2213716520301168-gr1_lrg-b.png",
    "b": "ieee8023/covid-chestxray-dataset/images/ansu-publish-ahead-of-print-10.1097.sla.0000000000003955-g001-d.png",
    "pa": "p316",
@@ -751,7 +1189,7 @@
    "s": 0.78173828125
   },
   {
-   "p": 0.1099822783934834,
+   "p": 0.1099855206522647,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-24-day7.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-35-1.jpg",
    "pa": "p116",
@@ -759,7 +1197,7 @@
    "s": 0.8310546875
   },
   {
-   "p": 0.1118281762391926,
+   "p": 0.11183146541387826,
    "a": "ieee8023/covid-chestxray-dataset/images/0a6c60063b4bae4de001caaba306d1_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0929664620300449-gr2_lrg-d.jpg",
    "pa": "p352",
@@ -767,7 +1205,7 @@
    "s": 0.85888671875
   },
   {
-   "p": 0.11433448947812395,
+   "p": 0.11433784206398785,
    "a": "ieee8023/covid-chestxray-dataset/images/16691_1_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300682-main.pdf-002-a2.png",
    "pa": "p180",
@@ -775,7 +1213,7 @@
    "s": 0.7294921875
   },
   {
-   "p": 0.11496921887745189,
+   "p": 0.11497258746958056,
    "a": "ieee8023/covid-chestxray-dataset/images/90986ce4.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/a2eba651.jpg",
    "pa": "p270",
@@ -783,7 +1221,7 @@
    "s": 0.8955078125
   },
   {
-   "p": 0.11496921887745189,
+   "p": 0.11497258746958056,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2387020620301959-gr3_lrg-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2387020620301959-gr4_lrg-b.png",
    "pa": "p422",
@@ -791,7 +1229,7 @@
    "s": 0.98876953125
   },
   {
-   "p": 0.12149977852284244,
+   "p": 0.12150331057186407,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-rapidly-progressive-acute-respiratory-distress-syndrome-ards-day-3.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/16660_5_1.jpg",
    "pa": "p97",
@@ -799,7 +1237,7 @@
    "s": 1.0
   },
   {
-   "p": 0.12149977852284244,
+   "p": 0.12150331057186407,
    "a": "ieee8023/covid-chestxray-dataset/images/16660_5_1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-rapidly-progressive-acute-respiratory-distress-syndrome-ards-day-3.jpg",
    "pa": "p178",
@@ -807,7 +1245,7 @@
    "s": 1.0
   },
   {
-   "p": 0.12352523859883495,
+   "p": 0.12352882089331726,
    "a": "ieee8023/covid-chestxray-dataset/images/3dedeb92.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/ee2d1bf6.jpg",
    "pa": "p235",
@@ -815,7 +1253,7 @@
    "s": 0.83056640625
   },
   {
-   "p": 0.12352523859883495,
+   "p": 0.12352882089331726,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1931312820301852-gr1_lrg-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig1_HTML-d.png",
    "pa": "p307",
@@ -823,7 +1261,7 @@
    "s": 0.9609375
   },
   {
-   "p": 0.12558199486632501,
+   "p": 0.1255856279661134,
    "a": "ieee8023/covid-chestxray-dataset/images/8da14fff.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/1d435a4b.jpg",
    "pa": "p253",
@@ -831,7 +1269,7 @@
    "s": 0.86962890625
   },
   {
-   "p": 0.1276704442295783,
+   "p": 0.1276741286953802,
    "a": "ieee8023/covid-chestxray-dataset/images/dc025523f07c043550a2c9de68ae50_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/streptococcus-pneumoniae-pneumonia-1.jpg",
    "pa": "p463",
@@ -839,7 +1277,7 @@
    "s": 0.74609375
   },
   {
-   "p": 0.12837370580383564,
+   "p": 0.12837740751636073,
    "a": "ieee8023/covid-chestxray-dataset/images/000001-14.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/6f36c4ad54047bc52b38fd8c9d1e22_jumbo.jpg",
    "pa": "p412",
@@ -847,7 +1285,7 @@
    "s": 0.8203125
   },
   {
-   "p": 0.1312227062431078,
+   "p": 0.13122647756657801,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-progression-and-regression-day20.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/50e51fcefaa760d0757eeae6eb0858_jumbo.jpeg",
    "pa": "p205",
@@ -855,7 +1293,7 @@
    "s": 0.72314453125
   },
   {
-   "p": 0.13560570744428446,
+   "p": 0.135609585057072,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300682-main.pdf-002-a2.png",
    "b": "ieee8023/covid-chestxray-dataset/images/8da14fff.jpg",
    "pa": "p67",
@@ -863,7 +1301,7 @@
    "s": 0.892578125
   },
   {
-   "p": 0.13634917454526446,
+   "p": 0.13635307009140998,
    "a": "ieee8023/covid-chestxray-dataset/images/000007.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-2.jpg",
    "pa": "p420",
@@ -871,7 +1309,7 @@
    "s": 0.83203125
   },
   {
-   "p": 0.13709638647589611,
+   "p": 0.13710030001778745,
    "a": "ieee8023/covid-chestxray-dataset/images/35b446ce.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/3dedeb92.jpg",
    "pa": "p226",
@@ -879,7 +1317,7 @@
    "s": 0.859375
   },
   {
-   "p": 0.13784735827197564,
+   "p": 0.13785128987198086,
    "a": "ieee8023/covid-chestxray-dataset/images/ansu-publish-ahead-of-print-10.1097.sla.0000000000003955-g001-d.png",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-22-day2-pa.png",
    "pa": "p426b",
@@ -887,7 +1325,7 @@
    "s": 0.8046875
   },
   {
-   "p": 0.13784735827197564,
+   "p": 0.13785128987198086,
    "a": "ieee8023/covid-chestxray-dataset/images/2-chest-filmc.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/7-fatal-covid19.jpg",
    "pa": "p193",
@@ -895,7 +1333,7 @@
    "s": 0.95703125
   },
   {
-   "p": 0.13936064167569054,
+   "p": 0.13936460957893182,
    "a": "ieee8023/covid-chestxray-dataset/images/B59DD164-51D5-40DF-A926-6A42DD52EBE8.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/all14238-fig-0002-m-e.jpg",
    "pa": "p50",
@@ -903,7 +1341,7 @@
    "s": 0.9130859375
   },
   {
-   "p": 0.1408891453219366,
+   "p": 0.14089314977756326,
    "a": "ieee8023/covid-chestxray-dataset/images/000001-10.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-2-PA.png",
    "pa": "p406",
@@ -911,7 +1349,7 @@
    "s": 0.88623046875
   },
   {
-   "p": 0.14556718626469972,
+   "p": 0.14557130186924827,
    "a": "ieee8023/covid-chestxray-dataset/images/000003-2.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-27.jpg",
    "pa": "p398",
@@ -919,7 +1357,7 @@
    "s": 0.8515625
   },
   {
-   "p": 0.14715778024154702,
+   "p": 0.14716193339165115,
    "a": "ieee8023/covid-chestxray-dataset/images/19876b357ac5c998a06d9614b6148a_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/000010.jpg",
    "pa": "p371",
@@ -927,7 +1365,7 @@
    "s": 0.8740234375
   },
   {
-   "p": 0.14715778024154702,
+   "p": 0.14716193339165115,
    "a": "ieee8023/covid-chestxray-dataset/images/figure1-5e7c1b8d98c29ab001275405-98.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig3b.jpeg",
    "pa": "p150",
@@ -935,7 +1373,7 @@
    "s": 0.90576171875
   },
   {
-   "p": 0.1487641998733107,
+   "p": 0.14876839081610418,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2387020620301959-gr4_lrg-b.png",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2387020620301959-gr3_lrg-a.png",
    "pa": "p321",
@@ -943,7 +1381,7 @@
    "s": 0.98876953125
   },
   {
-   "p": 0.14957338225714958,
+   "p": 0.14957759218878122,
    "a": "ieee8023/covid-chestxray-dataset/images/80b5f00f.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/f6d980a0.jpg",
    "pa": "p225",
@@ -951,7 +1389,7 @@
    "s": 0.8515625
   },
   {
-   "p": 0.15619218799799164,
+   "p": 0.15619655204880134,
    "a": "ieee8023/covid-chestxray-dataset/images/296_2020_4584_Fig2_HTML-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-rapidly-progressive-admission.jpg",
    "pa": "p291",
@@ -959,7 +1397,7 @@
    "s": 0.90283203125
   },
   {
-   "p": 0.15703793494143253,
+   "p": 0.15704231853171377,
    "a": "ieee8023/covid-chestxray-dataset/images/2C10A413-AABE-4807-8CCE-6A2025594067.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/16865_1_1.jpg",
    "pa": "p34",
@@ -967,7 +1405,7 @@
    "s": 0.908203125
   },
   {
-   "p": 0.15960006858408424,
+   "p": 0.15960451115615742,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0929664620300449-gr2_lrg-d.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/fff49165-b22d-4bb4-b9d1-d5d62c52436c.annot.original.png",
    "pa": "p19",
@@ -975,7 +1413,7 @@
    "s": 0.89501953125
   },
   {
-   "p": 0.1613290534251736,
+   "p": 0.16133353561996153,
    "a": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-2-PA.png",
    "b": "ieee8023/covid-chestxray-dataset/images/000003-6.jpg",
    "pa": "p28",
@@ -983,7 +1421,7 @@
    "s": 0.90673828125
   },
   {
-   "p": 0.16219986005436002,
+   "p": 0.1622043621505481,
    "a": "ieee8023/covid-chestxray-dataset/images/000003-6.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-2-PA.png",
    "pa": "p416",
@@ -991,7 +1429,7 @@
    "s": 0.90673828125
   },
   {
-   "p": 0.16219986005436002,
+   "p": 0.1622043621505481,
    "a": "ieee8023/covid-chestxray-dataset/images/bdc40f9ad2395d88c92479089f5d1b_jumbo-10.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/cavitating-pneumonia-4-day0-PA.jpg",
    "pa": "p477",
@@ -999,7 +1437,7 @@
    "s": 0.900390625
   },
   {
-   "p": 0.1639541774528418,
+   "p": 0.16395871953117866,
    "a": "ieee8023/covid-chestxray-dataset/images/ansu-publish-ahead-of-print-10.1097.sla.0000000000003955-g001-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/all14238-fig-0002-m-f.jpg",
    "pa": "p426a",
@@ -1007,7 +1445,7 @@
    "s": 0.97216796875
   },
   {
-   "p": 0.1639541774528418,
+   "p": 0.16395871953117866,
    "a": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-1.png",
    "pa": "p102",
@@ -1015,7 +1453,7 @@
    "s": 0.92138671875
   },
   {
-   "p": 0.1639541774528418,
+   "p": 0.16395871953117866,
    "a": "ieee8023/covid-chestxray-dataset/images/d6494b39.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/2168a917.jpg",
    "pa": "p244",
@@ -1023,7 +1461,7 @@
    "s": 0.814453125
   },
   {
-   "p": 0.1639541774528418,
+   "p": 0.16395871953117866,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1059131120301151-gr2-e.png",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-12.png",
    "pa": "p325",
@@ -1031,7 +1469,7 @@
    "s": 0.87158203125
   },
   {
-   "p": 0.16483771848050333,
+   "p": 0.1648422806392792,
    "a": "ieee8023/covid-chestxray-dataset/images/a361d7b7.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/80b5f00f.jpg",
    "pa": "p243",
@@ -1039,7 +1477,7 @@
    "s": 0.8447265625
   },
   {
-   "p": 0.16572553454664124,
+   "p": 0.1657301168452177,
    "a": "ieee8023/covid-chestxray-dataset/images/ee2d1bf6.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/3dedeb92.jpg",
    "pa": "p245",
@@ -1047,7 +1485,7 @@
    "s": 0.83056640625
   },
   {
-   "p": 0.16572553454664124,
+   "p": 0.1657301168452177,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-70-2-APS.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/88de9d8c39e946abd495b37cd07d89e5-2ee6-0.jpg",
    "pa": "p139",
@@ -1055,7 +1493,7 @@
    "s": 0.93798828125
   },
   {
-   "p": 0.1702292683927684,
+   "p": 0.17023395227473156,
    "a": "ieee8023/covid-chestxray-dataset/images/1f8a4a54.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/9d36404d.jpg",
    "pa": "p254",
@@ -1063,7 +1501,7 @@
    "s": 0.7578125
   },
   {
-   "p": 0.17114305123289622,
+   "p": 0.1711477556071321,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-23-day1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig3b.jpeg",
    "pa": "p132",
@@ -1071,7 +1509,7 @@
    "s": 0.8994140625
   },
   {
-   "p": 0.17206121447046194,
+   "p": 0.17206593939505035,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1521661620303314-gr1_lrg-b.png",
    "b": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig3b.jpeg",
    "pa": "p310",
@@ -1079,7 +1517,7 @@
    "s": 0.90283203125
   },
   {
-   "p": 0.17484213624180994,
+   "p": 0.17484692316386147,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-rapidly-progressive-admission.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/296_2020_4584_Fig2_HTML-a.png",
    "pa": "p96",
@@ -1087,7 +1525,7 @@
    "s": 0.90283203125
   },
   {
-   "p": 0.17484213624180994,
+   "p": 0.17484692316386147,
    "a": "ieee8023/covid-chestxray-dataset/images/2d8a60a26381b256a5a6373708950e_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/be835db3a56b5f76d607061dbb82a5_jumbo.jpeg",
    "pa": "p359",
@@ -1095,7 +1533,7 @@
    "s": 0.88720703125
   },
   {
-   "p": 0.1757779706310921,
+   "p": 0.17578277833371417,
    "a": "ieee8023/covid-chestxray-dataset/images/D7AF463C-2369-492D-908D-BE1911CCD74C.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig3b.jpeg",
    "pa": "p56",
@@ -1103,7 +1541,7 @@
    "s": 0.8896484375
   },
   {
-   "p": 0.18245438325327729,
+   "p": 0.18245933800247793,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2214250920300706-gr5_lrg.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/5A78BCA9-5B7A-440D-8A4E-AE7710EA6EAD.jpeg",
    "pa": "p314",
@@ -1111,7 +1549,7 @@
    "s": 0.8828125
   },
   {
-   "p": 0.18342627259404162,
+   "p": 0.1834312485729738,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-22-day2-pa.png",
    "b": "ieee8023/covid-chestxray-dataset/images/16708_1_1.jpg",
    "pa": "p164",
@@ -1119,7 +1557,7 @@
    "s": 0.892578125
   },
   {
-   "p": 0.18342627259404162,
+   "p": 0.1834312485729738,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-evolution-over-a-week-1-day6.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig1_HTML-d.png",
    "pa": "p117",
@@ -1127,7 +1565,7 @@
    "s": 0.93798828125
   },
   {
-   "p": 0.18440273504160193,
+   "p": 0.1844077323052381,
    "a": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig2c.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/jkms-35-e79-g001-l-a.jpg",
    "pa": "p153",
@@ -1135,7 +1573,7 @@
    "s": 0.888671875
   },
   {
-   "p": 0.18538378520325594,
+   "p": 0.1853888038062878,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0889159120306851-gr2b_lrg.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/10.1016-slash-j.anl.2020.04.002-c.png",
    "pa": "p304",
@@ -1143,7 +1581,7 @@
    "s": 0.89111328125
   },
   {
-   "p": 0.18636943764914624,
+   "p": 0.18637447764597806,
    "a": "ieee8023/covid-chestxray-dataset/images/bd10d5e2.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/f8335316.jpg",
    "pa": "p237",
@@ -1151,7 +1589,7 @@
    "s": 0.75146484375
   },
   {
-   "p": 0.18636943764914624,
+   "p": 0.18637447764597806,
    "a": "ieee8023/covid-chestxray-dataset/images/ac4f6e4e.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/0a7faa2a.jpg",
    "pa": "p228",
@@ -1159,7 +1597,7 @@
    "s": 0.82470703125
   },
   {
-   "p": 0.18735970691095724,
+   "p": 0.18736476835569968,
    "a": "ieee8023/covid-chestxray-dataset/images/621f53af15cf08e6e13cb6812eead9_jumbo.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-1.png",
    "pa": "p383",
@@ -1167,7 +1605,7 @@
    "s": 0.9169921875
   },
   {
-   "p": 0.18735970691095724,
+   "p": 0.18736476835569968,
    "a": "ieee8023/covid-chestxray-dataset/images/RX-torace-a-letto-del-paziente-in-unica-proiezione-AP-1-1.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/c828e894.jpg",
    "pa": "p138",
@@ -1175,7 +1613,7 @@
    "s": 0.833984375
   },
   {
-   "p": 0.18735970691095724,
+   "p": 0.18736476835569968,
    "a": "ieee8023/covid-chestxray-dataset/images/e1446fe8.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/c601f50d.jpg",
    "pa": "p248",
@@ -1183,7 +1621,7 @@
    "s": 0.8056640625
   },
   {
-   "p": 0.18735970691095724,
+   "p": 0.18736476835569968,
    "a": "ieee8023/covid-chestxray-dataset/images/bfefde5d.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/bd3ceeb6.jpg",
    "pa": "p235",
@@ -1191,7 +1629,7 @@
    "s": 0.82470703125
   },
   {
-   "p": 0.18785657737814454,
+   "p": 0.18786164956704027,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2387020620301959-gr4_lrg-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2387020620301959-gr3_lrg-a.png",
    "pa": "p321",
@@ -1199,7 +1637,7 @@
    "s": 0.982421875
   },
   {
-   "p": 0.18835460748059765,
+   "p": 0.18835969042706133,
    "a": "ieee8023/covid-chestxray-dataset/images/10.1016-slash-j.anl.2020.04.002-c.png",
    "b": "ieee8023/covid-chestxray-dataset/images/68_2020_1364_Fig1_HTML-c.png",
    "pa": "p303",
@@ -1207,7 +1645,7 @@
    "s": 0.90576171875
   },
   {
-   "p": 0.1903583603041157,
+   "p": 0.19036348641422104,
    "a": "ieee8023/covid-chestxray-dataset/images/000002-19-a.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/19876b357ac5c998a06d9614b6148a_jumbo.jpeg",
    "pa": "p283",
@@ -1215,7 +1653,7 @@
    "s": 0.81005859375
   },
   {
-   "p": 0.1918734392701554,
+   "p": 0.19187859789191725,
    "a": "ieee8023/covid-chestxray-dataset/images/tpmd200203f2-b.png",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-14-PA.png",
    "pa": "p332",
@@ -1223,7 +1661,7 @@
    "s": 0.89306640625
   },
   {
-   "p": 0.19339908420964783,
+   "p": 0.19340427546091807,
    "a": "ieee8023/covid-chestxray-dataset/images/000012-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-2-PA.png",
    "pa": "p420",
@@ -1231,7 +1669,7 @@
    "s": 0.89013671875
   },
   {
-   "p": 0.19390998882873708,
+   "p": 0.19391519098250315,
    "a": "ieee8023/covid-chestxray-dataset/images/000001-17.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-12.png",
    "pa": "p283",
@@ -1239,7 +1677,7 @@
    "s": 0.86376953125
   },
   {
-   "p": 0.19544979643240376,
+   "p": 0.1954550313710329,
    "a": "ieee8023/covid-chestxray-dataset/images/82a78c13.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/f6575117.jpg",
    "pa": "p269",
@@ -1247,7 +1685,7 @@
    "s": 0.80078125
   },
   {
-   "p": 0.1980398940944807,
+   "p": 0.19804518392980133,
    "a": "ieee8023/covid-chestxray-dataset/images/7a7044c64a87936f09fee9a7f5c5fa_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumocystis-jiroveci-pneumonia-4-PA.png",
    "pa": "p467",
@@ -1255,7 +1693,7 @@
    "s": 0.9150390625
   },
   {
-   "p": 0.1980398940944807,
+   "p": 0.19804518392980133,
    "a": "ieee8023/covid-chestxray-dataset/images/67d668e570c242404ba82c7cbe2ca8f2-0015-0.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/all14238-fig-0002-m-e.jpg",
    "pa": "p191",
@@ -1263,7 +1701,7 @@
    "s": 0.85400390625
   },
   {
-   "p": 0.19960828085856058,
+   "p": 0.19961360378303578,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300682-main.pdf-002-a1.png",
    "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig2_HTML-a.png",
    "pa": "p67",
@@ -1271,7 +1709,7 @@
    "s": 0.91845703125
   },
   {
-   "p": 0.19960828085856058,
+   "p": 0.19961360378303578,
    "a": "ieee8023/covid-chestxray-dataset/images/000012.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/streptococcus-pneumoniae-pneumonia-temporal-evolution-1-day2.jpg",
    "pa": "p393",
@@ -1279,7 +1717,7 @@
    "s": 0.93798828125
   },
   {
-   "p": 0.2001334749360157,
+   "p": 0.20013880891511665,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-progression-and-regression-day24.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/ansu-publish-ahead-of-print-10.1097.sla.0000000000003955-g001-f.png",
    "pa": "p205",
@@ -1287,7 +1725,7 @@
    "s": 0.8310546875
   },
   {
-   "p": 0.2006598711493318,
+   "p": 0.20066521619543196,
    "a": "ieee8023/covid-chestxray-dataset/images/7EF28E12-F628-4BEC-A8C5-E6277C2E4F60.png",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300682-main.pdf-003-b1.png",
    "pa": "p72",
@@ -1295,7 +1733,7 @@
    "s": 0.88720703125
   },
   {
-   "p": 0.20171627689653743,
+   "p": 0.20172164411356067,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S2213716520301168-gr1_lrg-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/ryct.2020003.fig2-c.png",
    "pa": "p316",
@@ -1303,7 +1741,7 @@
    "s": 0.93359375
   },
   {
-   "p": 0.2022462898775301,
+   "p": 0.20225166819837803,
    "a": "ieee8023/covid-chestxray-dataset/images/1d435a4b.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/8da14fff.jpg",
    "pa": "p261",
@@ -1311,7 +1749,7 @@
    "s": 0.86962890625
   },
   {
-   "p": 0.2065300622738269,
+   "p": 0.20653552985926585,
    "a": "ieee8023/covid-chestxray-dataset/images/000001-1.png",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-1.jpg",
    "pa": "p416",
@@ -1319,7 +1757,7 @@
    "s": 0.92138671875
   },
   {
-   "p": 0.20761319781574478,
+   "p": 0.20761868783596218,
    "a": "ieee8023/covid-chestxray-dataset/images/487354e56da5b0363458d0297446f0_jumbo-1.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumocystis-pneumonia-12.png",
    "pa": "p365",
@@ -1327,7 +1765,7 @@
    "s": 0.8603515625
   },
   {
-   "p": 0.20761319781574478,
+   "p": 0.20761868783596218,
    "a": "ieee8023/covid-chestxray-dataset/images/5ed7d0109672bdd3d58a7db7841f6a_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/a47dc73e.jpg",
    "pa": "p353",
@@ -1335,7 +1773,7 @@
    "s": 0.83056640625
   },
   {
-   "p": 0.2097941940854459,
+   "p": 0.20979972911454017,
    "a": "ieee8023/covid-chestxray-dataset/images/B2D20576-00B7-4519-A415-72DE29C90C34.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/c828e894.jpg",
    "pa": "p86",
@@ -1343,7 +1781,7 @@
    "s": 0.8251953125
   },
   {
-   "p": 0.2097941940854459,
+   "p": 0.20979972911454017,
    "a": "ieee8023/covid-chestxray-dataset/images/5acb8ac5.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/7EF28E12-F628-4BEC-A8C5-E6277C2E4F60.png",
    "pa": "p267",
@@ -1351,7 +1789,7 @@
    "s": 0.84765625
   },
   {
-   "p": 0.21144287825787558,
+   "p": 0.21144844716376013,
    "a": "ieee8023/covid-chestxray-dataset/images/000006-17.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000003.jpg",
    "pa": "p339",
@@ -1359,7 +1797,7 @@
    "s": 0.92724609375
   },
   {
-   "p": 0.21199491265013787,
+   "p": 0.21200049287086165,
    "a": "ieee8023/covid-chestxray-dataset/images/68_2020_1364_Fig1_HTML-b.png",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-86-RX-Torace-2.jpg",
    "pa": "p289",
@@ -1367,7 +1805,7 @@
    "s": 0.91015625
   },
   {
-   "p": 0.21199491265013787,
+   "p": 0.21200049287086165,
    "a": "ieee8023/covid-chestxray-dataset/images/503d2fbe68cd143b0f15749b4f816b_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumonia-7.jpg",
    "pa": "p376",
@@ -1375,7 +1813,7 @@
    "s": 0.72119140625
   },
   {
-   "p": 0.2131027007852919,
+   "p": 0.21310830366920533,
    "a": "ieee8023/covid-chestxray-dataset/images/436a6348.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/16654_2_1.jpg",
    "pa": "p264",
@@ -1383,7 +1821,7 @@
    "s": 0.83056640625
   },
   {
-   "p": 0.2142154589331599,
+   "p": 0.21422108452454672,
    "a": "ieee8023/covid-chestxray-dataset/images/a38e1877.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/86d19bba.jpg",
    "pa": "p224",
@@ -1391,7 +1829,7 @@
    "s": 0.765625
   },
   {
-   "p": 0.2181494380475915,
+   "p": 0.21815514345679612,
    "a": "ieee8023/covid-chestxray-dataset/images/thnov10p5641g006-c.png",
    "b": "ieee8023/covid-chestxray-dataset/images/paving.jpg",
    "pa": "p334",
@@ -1399,7 +1837,7 @@
    "s": 0.91357421875
   },
   {
-   "p": 0.21871645014390456,
+   "p": 0.2187221669982033,
    "a": "ieee8023/covid-chestxray-dataset/images/pneumonia-7.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/streptococcus-pneumoniae-pneumonia-temporal-evolution-1-day1.jpg",
    "pa": "p30",
@@ -1407,7 +1845,7 @@
    "s": 0.9033203125
   },
   {
-   "p": 0.21985425150337637,
+   "p": 0.21985999127913183,
    "a": "ieee8023/covid-chestxray-dataset/images/tpmd200203f2-c.png",
    "b": "ieee8023/covid-chestxray-dataset/images/16865_1_1.jpg",
    "pa": "p332",
@@ -1415,7 +1853,7 @@
    "s": 0.89111328125
   },
   {
-   "p": 0.2209970995479834,
+   "p": 0.22100286228644778,
    "a": "ieee8023/covid-chestxray-dataset/images/10.1016-slash-j.hrcr.2020.04.015-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig1_HTML-c.png",
    "pa": "p313a",
@@ -1423,7 +1861,7 @@
    "s": 0.92626953125
   },
   {
-   "p": 0.2227208614180862,
+   "p": 0.22272665867679053,
    "a": "ieee8023/covid-chestxray-dataset/images/75fb7cd80d5ca4074c474f93471ad4_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/000007-15.jpg",
    "pa": "p451",
@@ -1431,7 +1869,7 @@
    "s": 0.90087890625
   },
   {
-   "p": 0.2227208614180862,
+   "p": 0.22272665867679053,
    "a": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/3c48faa5dc2f1540fda696bae045ba_jumbo.jpeg",
    "pa": "p142",
@@ -1439,7 +1877,7 @@
    "s": 1.0
   },
   {
-   "p": 0.22329798550950328,
+   "p": 0.22330379429499617,
    "a": "ieee8023/covid-chestxray-dataset/images/3c48faa5dc2f1540fda696bae045ba_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day1.jpg",
    "pa": "p446",
@@ -1447,7 +1885,7 @@
    "s": 1.0
   },
   {
-   "p": 0.22445604810539563,
+   "p": 0.22446187997411396,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-23-day9.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/53c9be49.jpg",
    "pa": "p132",
@@ -1455,7 +1893,7 @@
    "s": 0.857421875
   },
   {
-   "p": 0.22445604810539563,
+   "p": 0.22446187997411396,
    "a": "ieee8023/covid-chestxray-dataset/images/kjr-21-e24-g003-l-a.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/39EE8E69-5801-48DE-B6E3-BE7D1BCF3092.jpeg",
    "pa": "p65",
@@ -1463,7 +1901,7 @@
    "s": 0.93212890625
   },
   {
-   "p": 0.22737352621280293,
+   "p": 0.22737941595924233,
    "a": "ieee8023/covid-chestxray-dataset/images/lancet-case2a.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/16669_3_1.jpeg",
    "pa": "p6",
@@ -1471,7 +1909,7 @@
    "s": 0.931640625
   },
   {
-   "p": 0.22913937940428336,
+   "p": 0.22914530399081037,
    "a": "ieee8023/covid-chestxray-dataset/images/4fed5061.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/16654_1_1.png",
    "pa": "p241",
@@ -1479,7 +1917,7 @@
    "s": 0.80078125
   },
   {
-   "p": 0.2303230422181626,
+   "p": 0.2303289900774595,
    "a": "ieee8023/covid-chestxray-dataset/images/296_2020_4584_Fig2_HTML-c.png",
    "b": "ieee8023/covid-chestxray-dataset/images/2-chest-filmc.jpg",
    "pa": "p291",
@@ -1487,7 +1925,7 @@
    "s": 0.92431640625
   },
   {
-   "p": 0.23091680622675667,
+   "p": 0.2309227657360262,
    "a": "ieee8023/covid-chestxray-dataset/images/88de9d8c39e946abd495b37cd07d89e5-0666-0.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/nejmoa2001191_f1-PA.jpeg",
    "pa": "p190",
@@ -1495,7 +1933,7 @@
    "s": 0.93017578125
   },
   {
-   "p": 0.23151186057474565,
+   "p": 0.2315178317429447,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-40.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/BMJ-37-163-g1.jpg",
    "pa": "p145",
@@ -1503,7 +1941,7 @@
    "s": 0.72705078125
   },
   {
-   "p": 0.2321082067074799,
+   "p": 0.23211418954348853,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-evolution-over-a-week-1-day3.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/296_2020_4584_Fig2_HTML-c.png",
    "pa": "p117",
@@ -1511,7 +1949,7 @@
    "s": 0.91943359375
   },
   {
-   "p": 0.23270584606354008,
+   "p": 0.23271184057616082,
    "a": "ieee8023/covid-chestxray-dataset/images/ansu-publish-ahead-of-print-10.1097.sla.0000000000003955-g001-f.png",
    "b": "ieee8023/covid-chestxray-dataset/images/00870a9c.jpg",
    "pa": "p426b",
@@ -1519,7 +1957,7 @@
    "s": 0.88623046875
   },
   {
-   "p": 0.2339050101657383,
+   "p": 0.23391102805767797,
    "a": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig3c.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1200_Fig2_HTML-a.png",
    "pa": "p157",
@@ -1527,7 +1965,7 @@
    "s": 0.92578125
   },
   {
-   "p": 0.23450653775462607,
+   "p": 0.23451256734911483,
    "a": "ieee8023/covid-chestxray-dataset/images/92d755fba55c3305419b5cac83fbf5_jumbo.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/pneumococcal-pneumonia-day35.jpg",
    "pa": "p462",
@@ -1535,7 +1973,7 @@
    "s": 1.0
   },
   {
-   "p": 0.23450653775462607,
+   "p": 0.23451256734911483,
    "a": "ieee8023/covid-chestxray-dataset/images/pneumococcal-pneumonia-day35.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/92d755fba55c3305419b5cac83fbf5_jumbo.jpg",
    "pa": "p87",
@@ -1543,7 +1981,7 @@
    "s": 1.0
   },
   {
-   "p": 0.23450653775462607,
+   "p": 0.23451256734911483,
    "a": "ieee8023/covid-chestxray-dataset/images/ciaa199.pdf-001-b.png",
    "b": "ieee8023/covid-chestxray-dataset/images/ciaa199.pdf-001-a.png",
    "pa": "p61",
@@ -1551,7 +1989,7 @@
    "s": 0.87890625
   },
   {
-   "p": 0.23510936425221296,
+   "p": 0.23511540555773774,
    "a": "ieee8023/covid-chestxray-dataset/images/nejmoa2001191_f1-PA.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/88de9d8c39e946abd495b37cd07d89e5-0666-0.jpg",
    "pa": "p13",
@@ -1559,7 +1997,7 @@
    "s": 0.93017578125
   },
   {
-   "p": 0.23631891958149595,
+   "p": 0.23632498433423152,
    "a": "ieee8023/covid-chestxray-dataset/images/all14238-fig-0002-m-d.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig2_HTML-c.png",
    "pa": "p58",
@@ -1567,7 +2005,7 @@
    "s": 0.93798828125
   },
   {
-   "p": 0.23692565119926232,
+   "p": 0.23693172768801024,
    "a": "ieee8023/covid-chestxray-dataset/images/covid-19-caso-82-1-8.png",
    "b": "ieee8023/covid-chestxray-dataset/images/296_2020_4584_Fig2_HTML-c.png",
    "pa": "p341",
@@ -1575,7 +2013,7 @@
    "s": 0.921875
   },
   {
-   "p": 0.2375336872977398,
+   "p": 0.23753977553066216,
    "a": "ieee8023/covid-chestxray-dataset/images/yxppt-2020-02-19_00-51-27_287214-day12.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/extubation-4.jpg",
    "pa": "p187",
@@ -1583,7 +2021,7 @@
    "s": 0.86962890625
   },
   {
-   "p": 0.23875367842866166,
+   "p": 0.23875979017408797,
    "a": "ieee8023/covid-chestxray-dataset/images/jkms-35-e79-g001-l-b.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-rapidly-progressive-admission.jpg",
    "pa": "p17",
@@ -1591,7 +2029,7 @@
    "s": 0.88671875
   },
   {
-   "p": 0.239365636188441,
+   "p": 0.23937175970202976,
    "a": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig3a.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/gr2_lrg-a.png",
    "pa": "p155",
@@ -1599,7 +2037,7 @@
    "s": 0.93212890625
   },
   {
-   "p": 0.239365636188441,
+   "p": 0.23937175970202976,
    "a": "ieee8023/covid-chestxray-dataset/images/000001-4.png",
    "b": "ieee8023/covid-chestxray-dataset/images/621f53af15cf08e6e13cb6812eead9_jumbo.jpg",
    "pa": "p417",
@@ -1607,7 +2045,7 @@
    "s": 0.88720703125
   },
   {
-   "p": 0.239365636188441,
+   "p": 0.23937175970202976,
    "a": "ieee8023/covid-chestxray-dataset/images/pneumocystis-carinii-pneumonia-1-PA.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000001-10.jpg",
    "pa": "p105",
@@ -1615,7 +2053,7 @@
    "s": 0.763671875
   },
   {
-   "p": 0.2405934828585424,
+   "p": 0.2405996299318545,
    "a": "ieee8023/covid-chestxray-dataset/images/16745_5_1.png",
    "b": "ieee8023/covid-chestxray-dataset/images/bd3ceeb6.jpg",
    "pa": "p213",
@@ -1623,7 +2061,7 @@
    "s": 0.81396484375
   },
   {
-   "p": 0.24368609346167489,
+   "p": 0.24369229956677807,
    "a": "ieee8023/covid-chestxray-dataset/images/10.1016-slash-j.anl.2020.04.002-b.png",
    "b": "ieee8023/covid-chestxray-dataset/images/68_2020_1364_Fig1_HTML-c.png",
    "pa": "p303",
@@ -1631,7 +2069,7 @@
    "s": 0.9052734375
   },
   {
-   "p": 0.24430856792349756,
+   "p": 0.2443147858569722,
    "a": "ieee8023/covid-chestxray-dataset/images/nejmoa2001017_f1-b.png",
    "b": "ieee8023/covid-chestxray-dataset/images/ajr.20.23034.pdf-001.png",
    "pa": "p288",
@@ -1639,7 +2077,7 @@
    "s": 0.86279296875
   },
   {
-   "p": 0.24493236286043973,
+   "p": 0.2449385926294167,
    "a": "ieee8023/covid-chestxray-dataset/images/483f2ad8.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/all14238-fig-0002-m-d.jpg",
    "pa": "p236",
@@ -1647,7 +2085,7 @@
    "s": 0.931640625
   },
   {
-   "p": 0.2455574795540704,
+   "p": 0.24556372116559075,
    "a": "ieee8023/covid-chestxray-dataset/images/000005-1.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/000003-6.jpg",
    "pa": "p420",
@@ -1655,7 +2093,7 @@
    "s": 0.88623046875
   },
   {
-   "p": 0.2474407728672705,
+   "p": 0.24744705004776027,
    "a": "ieee8023/covid-chestxray-dataset/images/gr2_lrg-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0889159120306851-gr2b_lrg.jpg",
    "pa": "p324b",
@@ -1663,7 +2101,7 @@
    "s": 0.927734375
   },
   {
-   "p": 0.2474407728672705,
+   "p": 0.24744705004776027,
    "a": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig2_HTML-c.png",
    "b": "ieee8023/covid-chestxray-dataset/images/41182_2020_203_Fig5_HTML.jpg",
    "pa": "p300",
@@ -1671,7 +2109,7 @@
    "s": 0.96240234375
   },
   {
-   "p": 0.2487029336491538,
+   "p": 0.2487092345758207,
    "a": "ieee8023/covid-chestxray-dataset/images/9fdd3c3032296fd04d2cad5d9070d4_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/kjr-21-e24-g001-l-a.jpg",
    "pa": "p95",
@@ -1679,7 +2117,7 @@
    "s": 0.90087890625
   },
   {
-   "p": 0.2499704115078448,
+   "p": 0.24997673620664512,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0929664620300449-gr2_lrg-a.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-evolution-over-a-week-1-day3.jpg",
    "pa": "p19",
@@ -1687,7 +2125,7 @@
    "s": 0.90576171875
   },
   {
-   "p": 0.2518816190970959,
+   "p": 0.25188797950110814,
    "a": "ieee8023/covid-chestxray-dataset/images/all14238-fig-0002-m-f.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/483f2ad8.jpg",
    "pa": "p58",
@@ -1695,7 +2133,7 @@
    "s": 0.9404296875
   },
   {
-   "p": 0.2518816190970959,
+   "p": 0.25188797950110814,
    "a": "ieee8023/covid-chestxray-dataset/images/nejmc2001573_f1b.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S0889159120306851-gr2b_lrg.jpg",
    "pa": "p4",
@@ -1703,7 +2141,7 @@
    "s": 0.9296875
   },
   {
-   "p": 0.2531624319814684,
+   "p": 0.25316881621917625,
    "a": "ieee8023/covid-chestxray-dataset/images/jkms-35-e79-g001-l-a.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig2c.jpeg",
    "pa": "p17",
@@ -1711,7 +2149,7 @@
    "s": 0.888671875
   },
   {
-   "p": 0.25509368652429104,
+   "p": 0.25510010655592136,
    "a": "ieee8023/covid-chestxray-dataset/images/da9e9aac-de8c-44c7-ba57-e7cc8e4caaba.annot.original.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/C6EA0BE5-B01E-4113-B194-18D956675E25.jpeg",
    "pa": "p147",
@@ -1719,7 +2157,7 @@
    "s": 0.9345703125
   },
   {
-   "p": 0.25638789312672833,
+   "p": 0.256394337048736,
    "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1341321X20301124-gr3_lrg-d.png",
    "b": "ieee8023/covid-chestxray-dataset/images/16747_1_1.jpg",
    "pa": "p318",
@@ -1727,7 +2165,7 @@
    "s": 0.890625
   },
   {
-   "p": 0.2603027887092274,
+   "p": 0.2603093044267121,
    "a": "ieee8023/covid-chestxray-dataset/images/21982772.jpg",
    "b": "ieee8023/covid-chestxray-dataset/images/8fc103ca.jpg",
    "pa": "p254",
@@ -1735,7 +2173,7 @@
    "s": 0.86181640625
   },
   {
-   "p": 0.260959989656025,
+   "p": 0.2609665173564724,
    "a": "ieee8023/covid-chestxray-dataset/images/071d06607edf81d70c940e043bce34_jumbo.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-14-PA.png",
    "pa": "p351",
@@ -1743,7 +2181,7 @@
    "s": 0.88818359375
   },
   {
-   "p": 0.2616185415496345,
+   "p": 0.26162508123763645,
    "a": "ieee8023/covid-chestxray-dataset/images/16669_1_1.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-evolution-over-a-week-1-day6.jpg",
    "pa": "p183",
@@ -1751,7 +2189,7 @@
    "s": 0.8994140625
   },
   {
-   "p": 0.2616185415496345,
+   "p": 0.26162508123763645,
    "a": "ieee8023/covid-chestxray-dataset/images/2C26F453-AF3B-4517-BB9E-802CF2179543.jpeg",
    "b": "ieee8023/covid-chestxray-dataset/images/c17cdd3972b233b97770bb57f7bba6_jumbo.jpeg",
    "pa": "p48",
@@ -1759,7 +2197,7 @@
    "s": 0.92236328125
   },
   {
-   "p": 0.2616185415496345,
+   "p": 0.26162508123763645,
    "a": "ieee8023/covid-chestxray-dataset/images/10.1016-slash-j.crad.2020.04.002-a.png",
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-evolution-over-a-week-1-day6.jpg",
    "pa": "p311a",

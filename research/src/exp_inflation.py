@@ -55,12 +55,15 @@ def one_run(F, y, g, seed, test_frac, kinds, fresh=None, orig=None):
 
 
 def cifar(backbone, seeds, kinds, out):
-    d = np.load(f"{FE}/cifaraug_{backbone}_112.npz")
+    d = np.load(f"{FE}/cifaraug_{backbone}_{224 if backbone.startswith('clip') else 112}.npz")
     meta = np.load("data/cifar_aug.npz")
     y0 = meta["y"]; fresh = (d["fresh"].astype(np.float32), meta["fresh_y"])
     for strength in ("weak", "medium", "strong"):
         X = d[strength].astype(np.float32)  # sources x variants x dim
-        for n_src, ks in ((2000, (1, 2, 4, 8, 16)), (500, (4, 16)), (1000, (4, 16))):
+        sweep = ((2000, (1, 2, 4, 8, 16)), (500, (4, 16)), (1000, (4, 16)))
+        if os.environ.get("AUGLEAK_SHORT"):   # foundation-model check: the full-size release only
+            sweep = ((2000, (1, 2, 4, 8, 16)),)
+        for n_src, ks in sweep:
             for k in ks:
                 for seed in range(seeds):
                     # pick sources balanced by class via fixed permutation per seed

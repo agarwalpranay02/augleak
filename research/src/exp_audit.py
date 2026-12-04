@@ -123,7 +123,22 @@ def main():
                 m = p_same < al
                 res["flags"][str(al)].update(acc_lp_flagged=float(c[m].mean()) if m.any() else None, acc_lp_clean=float(c[~m].mean()),
                                              acc_1nn_flagged=float(cn[m].mean()) if m.any() else None, acc_1nn_clean=float(cn[~m].mean()))
-            res.update(acc_lp_all=float(c.mean()), acc_1nn_all=float(cn.mean()))
+            res.update(acc_lp_all=float(c.mean()), acc_1nn_all=float(cn.mean()), probe_features=f[0])
+        # the same comparison for every backbone that has features (e.g. a CLIP ViT); p-values per test image are kept
+        res["p_same_test"] = [float(x) for x in p_same]
+        res["probes"] = {}
+        for bb in ("mobilenetv3", "effnet_b0", "clip_b32", "clip_b16"):
+            ff = sorted([x for x in os.listdir(FE) if x.startswith(f"{a.name}_{bb}_")])
+            if not ff:
+                continue
+            F = np.load(f"{FE}/{ff[0]}")["feat"].astype(np.float32)
+            c = linear_probe(F[tr], y[tr], F[te]) == y[te]; cn = knn_predict(F[tr], y[tr], F[te], 1) == y[te]
+            pr = dict(features=ff[0], acc_lp_all=float(c.mean()), acc_1nn_all=float(cn.mean()))
+            for al in alphas:
+                m = p_same < al
+                pr[str(al)] = dict(acc_lp_flagged=float(c[m].mean()) if m.any() else None, acc_lp_clean=float(c[~m].mean()),
+                                   acc_1nn_flagged=float(cn[m].mean()) if m.any() else None, acc_1nn_clean=float(cn[~m].mean()))
+            res["probes"][bb] = pr
     if a.name == "covidcxr":
         grp = np.array([r["group"] for r in rows])
         res.update(n_patients=int(len(set(grp))), imgs_per_patient_max=int(max(np.unique(grp, return_counts=True)[1])),
@@ -140,6 +155,19 @@ def main():
                 c = linear_probe(F[tr], y[tr], F[te], seed=seed) == y[te]; cn = knn_predict(F[tr], y[tr], F[te], 1) == y[te]
                 rec.append(dict(seed=seed, split=sname, acc_lp=float(c.mean()), acc_1nn=float(cn.mean()), q=float(leaked_mask(grp, tr, te).mean())))
         res["splits"] = rec
+        res["splits_features"] = [x for x in os.listdir(FE) if x.startswith("covidcxr_effnet_b0")][0]
+        res["splits_by_backbone"] = {}
+        for bb in ("mobilenetv3", "effnet_b0", "clip_b32", "clip_b16"):
+            ff = sorted([x for x in os.listdir(FE) if x.startswith(f"covidcxr_{bb}_")])
+            if not ff:
+                continue
+            F = np.load(f"{FE}/{ff[0]}")["feat"].astype(np.float32); recb = []
+            for seed in range(10):
+                rng = np.random.default_rng(seed)
+                for sname, (tr, te) in (("image-level", random_split(len(y), 0.2, rng)), ("patient-level", group_split(grp, 0.2, rng))):
+                    c = linear_probe(F[tr], y[tr], F[te], seed=seed) == y[te]; cn = knn_predict(F[tr], y[tr], F[te], 1) == y[te]
+                    recb.append(dict(seed=seed, split=sname, acc_lp=float(c.mean()), acc_1nn=float(cn.mean()), q=float(leaked_mask(grp, tr, te).mean())))
+            res["splits_by_backbone"][bb] = dict(features=ff[0], splits=recb)
         # near-duplicates across patients with AugLeak (all images vs all, same label)
         g = [D.gray64(Image.open(r["path"])) for r in rows]
         S = struct_matrix(g, g); Z = zscores(S, y, y).float()

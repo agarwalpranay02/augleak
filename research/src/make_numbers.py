@@ -70,7 +70,7 @@ if cov:
     M["numCovidKnnGap"] = f"{100 * (r['knn1'][0] - r['knn1'][2]):.1f}"
 
 with open(f"{P}/tables/real.tex", "w") as f:
-    f.write("\\begin{table}[t]\n\\centering\\small\n\\caption{\\textbf{Real releases.} Accuracy under a random split (what is usually reported) and under a split by true group (source photograph or patient), frozen MobileNetV3; mean $\\pm$ s.d.\\ over seeds. $q$: share of test images with a sibling in training under the random split.}\n\\label{tab:real}\n")
+    f.write("\\begin{table}[t]\n\\centering\\small\n\\caption{\\textbf{Real releases.} Accuracy under a random split (what is usually reported) and under a split by true group (source photograph or patient), frozen MobileNetV3 (COVID-CXR: frozen EfficientNet-B0); mean $\\pm$ s.d.\\ over seeds (5 for the leaf releases, 10 for COVID-CXR). $q$: share of test images with a sibling in training under the random split.}\n\\label{tab:real}\n")
     f.write("\\begin{tabular}{@{}lrrr cc cc@{}}\n\\toprule\n& & & & \\multicolumn{2}{c}{linear probe} & \\multicolumn{2}{c}{1-NN} \\\\\n\\cmidrule(lr){5-6}\\cmidrule(l){7-8}\n")
     f.write("release & images & groups & $q$ & random & group & random & group \\\\\n\\midrule\n")
     for r in rows:
@@ -87,13 +87,14 @@ print(len(M), "macros"); print(open(f"{P}/numbers.tex").read())
 # ---------------- detection table
 DS = [("leafA", "Leaf-A"), ("leafB", "Leaf-B"), ("cifaraug10-weak", "C-Aug weak"), ("cifaraug10-medium", "C-Aug medium"), ("cifaraug10-strong", "C-Aug strong")]
 ME = [("exact", "Exact bytes"), ("phash", "pHash"), ("phash_d4", "pHash, dihedral search"), ("sem", "ImageNet embedding"), ("inv", "invariant embedding"),
-      ("struct", "structure view"), ("pix", "AugLeak (structure + hash)"), ("all", "AugLeak (+ invariant)")]
+      ("struct", "structure view"), ("pix", "AugLeak (structure + hash)"), ("all", "AugLeak (+ invariant)"),
+      ("inv_clip_b32", "CLIP ViT-B/32 embedding"), ("all_clip_b32", "AugLeak (+ CLIP view)")]
 det = {k: json.load(open(f"{RES}/detect_{k}.json")) for k, _ in DS if os.path.exists(f"{RES}/detect_{k}.json")}
 if det:
     al = "0.001"
     with open(f"{P}/tables/detect.tex", "w") as f:
         f.write("\\begin{table}[t]\n\\centering\\small\n\\setlength{\\tabcolsep}{4pt}\n")
-        f.write("\\caption{\\textbf{Recovering siblings against known groups.} AP: average precision over all image pairs. Hit: share of images linked to at least one true sibling at $\\alpha=10^{-3}$. Best per column in bold. File-name groups in Leaf-A/B miss repeat shots of the same leaf (Section~\\ref{sec:audit}), so precision there is a lower bound.}\n\\label{tab:detect}\n")
+        f.write("\\caption{\\textbf{Recovering siblings against known groups.} AP: average precision over all image pairs. Hit: share of images linked to at least one true sibling at $\\alpha=10^{-3}$. Best per column in bold. File-name groups in Leaf-A/B miss repeat shots of the same leaf (Section~\\ref{sec:audit}), so precision there is a lower bound. --: not evaluated (the invariant view on Leaf-B exceeded our memory budget; the CLIP view was evaluated on CIFAR-Aug only).}\n\\label{tab:detect}\n")
         cols = [k for k, _ in DS if k in det]
         f.write("\\begin{tabular}{@{}l" + "cc" * len(cols) + "@{}}\n\\toprule\n")
         f.write(" & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{dict(DS)[c]}}}" for c in cols) + " \\\\\n")
@@ -223,6 +224,14 @@ if os.path.exists(bt):
              numBTflag=str(F2["n_flagged"]), numBTflagPct=pct(F2["frac_test_flagged"]), numBTflagHi=str(F3["n_flagged"]), numBTflagHiPct=pct(F3["frac_test_flagged"]),
              numBTyes=f"{yes}/{len(mm)}", numBTaccAll=pct(A["acc_lp_all"]), numBTaccFlag=pct(F2["acc_lp_flagged"]), numBTaccClean=pct(F2["acc_lp_clean"]),
              numBTnnFlag=pct(F2["acc_1nn_flagged"]), numBTnnClean=pct(F2["acc_1nn_clean"]), numBTcross=pct(F2["frac_crossclass_flagged"], 1))
+    # confirmed copies: byte-identical test images plus inspected near-duplicates whose bytes differ from every training file
+    import hashlib
+    md5 = lambda q: hashlib.md5(open(q, "rb").read()).hexdigest()
+    rows_bt = list(csv.DictReader(open("data/manifests/braintumor.csv")))
+    train_md5 = {md5(r["path"]) for r in rows_bt if r["split"] == "train"}
+    extra = {q["test"] for q in mm if q["near_duplicate"] and md5(q["test"]) not in train_md5}
+    M["numBTconfirmed"] = str(A["exact_test_in_train_same"] + len(extra))
+    M["numBTconfirmedPct"] = pct((A["exact_test_in_train_same"] + len(extra)) / A["n_test"])
     aud_rows.append(("Brain MRI", f"{A['n_test']} test", "test image byte-identical to a training image", str(A["exact_test_in_train_same"]), "byte-identical"))
     aud_rows.append(("Brain MRI", "", "test slice near-duplicated in train", f"{F2['n_flagged'] - A['exact_test_in_train_same']} flagged", f"{yes}/{len(mm)} top pairs"))
 fr = f"{RES}/audit_fruits360.json"
@@ -270,8 +279,8 @@ if C:
         for pr, pn in (("knn1", "1-NN"), ("linear", "linear")):
             g_ = lambda key: f"{100 * mean(C, key, strength=st, probe=pr, n_src=2000, k=16)[0]:.1f}"
             rows_.append((st, pn, g_("acc_random"), g_("acc_group"), g_("acc_group_orig"), g_("fresh_group_model")))
-    tab(f"{P}/tables/orig.tex", "CIFAR-Aug ($k=16$, 2{,}000 sources): scoring the group split only on the unedited member of each test group recovers the accuracy on fresh photographs. Accuracy in \\%, mean over 3 seeds.",
-        "tab:orig", ["edits", "probe", "random split", "group split", "group split, originals", "fresh photographs"], rows_, "@{}llrrrr@{}")
+    tab(f"{P}/tables/orig.tex", "CIFAR-Aug ($k=16$, 2{,}000 sources): scoring the group split only on the unedited member of each test group recovers the accuracy on fresh photographs. Every column except ``random split'' uses the model trained on the group split; the last column scores it on fresh CIFAR-10 test photographs. Accuracy in \\%, mean over 3 seeds.",
+        "tab:orig", ["edits", "probe", "random split", "group split", "group split, originals", "fresh (group-split model)"], rows_, "@{}llrrrr@{}")
 rows_ = []
 for nm, lab in (("leafA", "Leaf-A"), ("leafB", "Leaf-B")):
     for bb, bn in (("mobilenetv3", "MobileNetV3-L"), ("effnet_b0", "EfficientNet-B0")):
@@ -352,7 +361,7 @@ if C:
     g500 = 100 * (mean(C, "acc_random", strength="medium", probe="linear", n_src=500, k=16)[0] - mean(C, "fresh_random_model", strength="medium", probe="linear", n_src=500, k=16)[0])
     g2000 = 100 * (mean(C, "acc_random", strength="medium", probe="linear", n_src=2000, k=16)[0] - mean(C, "fresh_random_model", strength="medium", probe="linear", n_src=2000, k=16)[0])
     M["numSizeGapSmall"] = f"{g500:.0f}"; M["numSizeGapLarge"] = f"{g2000:.0f}"
-    tab(f"{P}/tables/datasize.tex", "CIFAR-Aug with $k=16$: reported (random split) / true (fresh photographs) accuracy in \\% as the number of source photographs grows; mean over 3 seeds. Smaller releases are inflated more.",
+    tab(f"{P}/tables/datasize.tex", "CIFAR-Aug with $k=16$: reported accuracy (random split) / true accuracy (the same random-split model on fresh CIFAR-10 photographs) in \\% as the number of source photographs grows; mean over 3 seeds. Smaller releases are inflated more.",
         "tab:datasize", ["edits", "probe", "500 sources", "1,000 sources", "2,000 sources"], rows_, "@{}llrrr@{}")
 with open(f"{P}/numbers.tex", "w") as f:
     for k, v in sorted(M.items()):

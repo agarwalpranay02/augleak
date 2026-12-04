@@ -1,0 +1,1892 @@
+[
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0668.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/3143.jpg",
+  "kind": "top",
+  "idx": 7,
+  "id": "P000"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn Gray leaf spot/rsz0803Figure6.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn Gray leaf spot/IMG_0004.JPG?itok=tv_vWPMi.jpg",
+  "kind": "top",
+  "idx": 37,
+  "id": "P001"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf yellow virus/tylcv-seminar-1-638.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf yellow virus/tylcv-seminar-1-638.jpg",
+  "kind": "top",
+  "idx": 2,
+  "id": "P002"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0434.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/2992.jpg",
+  "kind": "top",
+  "idx": 22,
+  "id": "P003"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf bacterial spot/Tomato%2BBacterial%2BSpot%2Bon%2BLeaves.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf bacterial spot/05-069f12.jpg",
+  "kind": "top",
+  "idx": 25,
+  "id": "P004"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Cherry leaf/fc729af279e9087d00bd32d89a1552a756a3ad9de7f2b_1260x1260.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Cherry leaf/2febe52cfac784c3191c804390d51ab756a3a7c8b9314_1260x1260.jpg",
+  "kind": "top",
+  "idx": 18,
+  "id": "P005"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Soyabean leaf/leaf-raspberry-isolated-on-a-white-stock-photography-image-10106222-1625198.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Soyabean leaf/stock-photo-fresh-soy-leaves-with-dew-isolated-on-white-416036248.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P006"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/grape leaf/depositphotos_6898486-stock-photo-grape-leaves.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/grape leaf/grape-leave-clipping-path-3817989.jpg",
+  "kind": "top",
+  "idx": 22,
+  "id": "P007"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Apple rust leaf/20130802_111632.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Apple rust leaf/PLPATH-FRU-02-cedar-apple-rust-figure-1.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P008"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(112).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(95).jpg",
+  "kind": "top",
+  "idx": 27,
+  "id": "P009"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(39).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(149).jpg",
+  "kind": "top",
+  "idx": 6,
+  "id": "P010"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Squash Powdery mildew leaf/Powdery-Mildew-on-squash.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Squash Powdery mildew leaf/Powdery-Mildew-on-Cucumber-Leaf.jpg",
+  "kind": "top",
+  "idx": 29,
+  "id": "P011"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0599.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/3179.jpg",
+  "kind": "top",
+  "idx": 29,
+  "id": "P012"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0943.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/1604.jpg",
+  "kind": "top",
+  "idx": 0,
+  "id": "P013"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0535.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/2706.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P014"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf bacterial spot/bact-spot-fig-1.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf bacterial spot/71c944d61b08f6373a9a38d3c250cb2e.jpg",
+  "kind": "top",
+  "idx": 39,
+  "id": "P015"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(17).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(127).jpg",
+  "kind": "top",
+  "idx": 24,
+  "id": "P016"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(107).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(90).jpg",
+  "kind": "top",
+  "idx": 35,
+  "id": "P017"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(62).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(170).jpg",
+  "kind": "top",
+  "idx": 4,
+  "id": "P018"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Cherry leaf/prunus-virginiana-le-gmittelhauser.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Cherry leaf/CHERRY_CHOKE2_leaves.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P019"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato Septoria leaf spot/55830b60a7cf2.image.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato Septoria leaf spot/tomato-plant-is-infected-with-septoria-leaf-spot-1.jpg",
+  "kind": "top",
+  "idx": 4,
+  "id": "P020"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/5CBC2E94-D358-401E-8928-965CCD965C5C.jpeg",
+  "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-24-day7.jpg",
+  "kind": "top",
+  "idx": 5,
+  "id": "P021"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/no_tumor/image(3).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/no_tumor/image (44).jpg",
+  "kind": "top",
+  "idx": 20,
+  "id": "P022"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/automobile/0006.jpg",
+  "b": "yoongikim/cifar-10-images/train/automobile/2002.jpg",
+  "kind": "top",
+  "idx": 42,
+  "id": "P023"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn rust leaf/80104747.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn rust leaf/rust.jpg",
+  "kind": "top",
+  "idx": 14,
+  "id": "P024"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(61).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(171).jpg",
+  "kind": "top",
+  "idx": 39,
+  "id": "P025"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Strawberry leaf/strawberry-leaves-collection-white-background-36684676.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Strawberry leaf/strawberry+leaf+3ds+max+texture.jpg",
+  "kind": "top",
+  "idx": 27,
+  "id": "P026"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf late blight/636368370164094909-late-blight-15-.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf late blight/gardening-moisture-lateblight-tomato-leaf.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P027"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn Gray leaf spot/strom5.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn Gray leaf spot/IMG_5251.jpg",
+  "kind": "top",
+  "idx": 7,
+  "id": "P028"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/16646_1_1.jpg",
+  "b": "ieee8023/covid-chestxray-dataset/images/000001-27.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P029"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/truck/0343.jpg",
+  "b": "yoongikim/cifar-10-images/train/truck/3956.jpg",
+  "kind": "top",
+  "idx": 18,
+  "id": "P030"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/truck/0215.jpg",
+  "b": "yoongikim/cifar-10-images/train/truck/2199.jpg",
+  "kind": "top",
+  "idx": 17,
+  "id": "P031"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(75).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(185).jpg",
+  "kind": "top",
+  "idx": 14,
+  "id": "P032"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0021.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/0740.jpg",
+  "kind": "top",
+  "idx": 43,
+  "id": "P033"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn leaf blight/corn-gray-leaf-spot-f4.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn leaf blight/Corn-gray-leaf-spot-8-21.jpg",
+  "kind": "top",
+  "idx": 8,
+  "id": "P034"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/automobile/0844.jpg",
+  "b": "yoongikim/cifar-10-images/train/automobile/3978.jpg",
+  "kind": "top",
+  "idx": 54,
+  "id": "P035"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/airplane/0008.jpg",
+  "b": "yoongikim/cifar-10-images/train/airplane/2776.jpg",
+  "kind": "top",
+  "idx": 55,
+  "id": "P036"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0321.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/0760.jpg",
+  "kind": "top",
+  "idx": 19,
+  "id": "P037"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0055.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/4221.jpg",
+  "kind": "top",
+  "idx": 8,
+  "id": "P038"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/horse/0521.jpg",
+  "b": "yoongikim/cifar-10-images/train/horse/1350.jpg",
+  "kind": "top",
+  "idx": 16,
+  "id": "P039"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/pituitary_tumor/image(10).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/pituitary_tumor/p (125).jpg",
+  "kind": "top",
+  "idx": 17,
+  "id": "P040"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn Gray leaf spot/show_picture.asp?id=aaaaaaaaaaogcqq&w2=420&h2=378&clip=center,420,378&meta=0.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn Gray leaf spot/rsz0803Figure5.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P041"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0171.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/0549.jpg",
+  "kind": "top",
+  "idx": 24,
+  "id": "P042"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/dog/0459.jpg",
+  "b": "yoongikim/cifar-10-images/train/dog/2688.jpg",
+  "kind": "top",
+  "idx": 35,
+  "id": "P043"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn leaf blight/2015070295153021.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn leaf blight/Corn020Fig2.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P044"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/airplane/0397.jpg",
+  "b": "yoongikim/cifar-10-images/train/airplane/3938.jpg",
+  "kind": "top",
+  "idx": 14,
+  "id": "P045"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0688.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/3554.jpg",
+  "kind": "top",
+  "idx": 52,
+  "id": "P046"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0580.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/2358.jpg",
+  "kind": "top",
+  "idx": 12,
+  "id": "P047"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Blueberry leaf/blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Blueberry leaf/blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg",
+  "kind": "top",
+  "idx": 1,
+  "id": "P048"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-23-day1.jpg",
+  "b": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig3b.jpeg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P049"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(14).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(124).jpg",
+  "kind": "top",
+  "idx": 33,
+  "id": "P050"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(38).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(148).jpg",
+  "kind": "top",
+  "idx": 38,
+  "id": "P051"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1059131120301151-gr2-f.png",
+  "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300372-gr1_lrg-a.png",
+  "kind": "top",
+  "idx": 4,
+  "id": "P052"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/automobile/0337.jpg",
+  "b": "yoongikim/cifar-10-images/train/automobile/4636.jpg",
+  "kind": "top",
+  "idx": 49,
+  "id": "P053"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/automobile/0108.jpg",
+  "b": "yoongikim/cifar-10-images/train/automobile/0498.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P054"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0219.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/4027.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P055"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/airplane/0803.jpg",
+  "b": "yoongikim/cifar-10-images/train/airplane/1206.jpg",
+  "kind": "top",
+  "idx": 41,
+  "id": "P056"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0312.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/1739.jpg",
+  "kind": "top",
+  "idx": 37,
+  "id": "P057"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf late blight/18c.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf late blight/late_blight1.jpg",
+  "kind": "top",
+  "idx": 11,
+  "id": "P058"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn rust leaf/12-19striprustJIM.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn rust leaf/sweetcorn_Rust-3_zoom.jpg",
+  "kind": "top",
+  "idx": 5,
+  "id": "P059"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(37).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(147).jpg",
+  "kind": "top",
+  "idx": 23,
+  "id": "P060"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0458.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/1394.jpg",
+  "kind": "top",
+  "idx": 27,
+  "id": "P061"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Apple rust leaf/9343310-small.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Apple rust leaf/cedar_apple_rust_on_jonagold_3.jpg",
+  "kind": "top",
+  "idx": 35,
+  "id": "P062"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0308.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/0139.jpg",
+  "kind": "top",
+  "idx": 6,
+  "id": "P063"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/automobile/0609.jpg",
+  "b": "yoongikim/cifar-10-images/train/automobile/0370.jpg",
+  "kind": "top",
+  "idx": 10,
+  "id": "P064"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/horse/0347.jpg",
+  "b": "yoongikim/cifar-10-images/train/horse/0769.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P065"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Cherry leaf/prunsero_leaf2.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Cherry leaf/cherry-tree-leaves.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P066"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/automobile/0243.jpg",
+  "b": "yoongikim/cifar-10-images/train/automobile/3897.jpg",
+  "kind": "top",
+  "idx": 32,
+  "id": "P067"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/dog/0739.jpg",
+  "b": "yoongikim/cifar-10-images/train/dog/1557.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P068"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(12).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(122).jpg",
+  "kind": "top",
+  "idx": 11,
+  "id": "P069"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0632.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/2547.jpg",
+  "kind": "top",
+  "idx": 36,
+  "id": "P070"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0290.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/4129.jpg",
+  "kind": "top",
+  "idx": 1,
+  "id": "P071"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Blueberry leaf/stock-photo-two-sides-of-blueberry-leaf-isolated-on-white-15582232.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Blueberry leaf/blueberry-leaves-5931369.jpg",
+  "kind": "top",
+  "idx": 9,
+  "id": "P072"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Strawberry leaf/wild-strawberry-leaf-top-view-rotated-KTBXCY.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Strawberry leaf/strawberry-leaf-stock-image-3663564.jpg",
+  "kind": "top",
+  "idx": 20,
+  "id": "P073"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(8).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(118).jpg",
+  "kind": "top",
+  "idx": 37,
+  "id": "P074"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn leaf blight/2013Corn_GrayLeafSpot_0815_0003.JPG.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn leaf blight/203725159.jpg",
+  "kind": "top",
+  "idx": 15,
+  "id": "P075"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0168.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/0658.jpg",
+  "kind": "top",
+  "idx": 39,
+  "id": "P076"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/ship/0188.jpg",
+  "b": "yoongikim/cifar-10-images/train/ship/4415.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P077"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(16).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(126).jpg",
+  "kind": "top",
+  "idx": 9,
+  "id": "P078"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0535.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/3811.jpg",
+  "kind": "top",
+  "idx": 45,
+  "id": "P079"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/cat/0327.jpg",
+  "b": "yoongikim/cifar-10-images/train/cat/1670.jpg",
+  "kind": "top",
+  "idx": 40,
+  "id": "P080"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0731.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/0929.jpg",
+  "kind": "top",
+  "idx": 4,
+  "id": "P081"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0642.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/3999.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P082"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn leaf blight/0796.20graylssymt.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn leaf blight/Figure%202.JPG.jpg",
+  "kind": "top",
+  "idx": 32,
+  "id": "P083"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Strawberry leaf/strawberry-leaf--stock-photo-1431216.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Strawberry leaf/stock-photo-fresh-green-strawberry-leaf-isolated-on-white-background-strawberry-leaf-with-clipping-path-630981155.jpg",
+  "kind": "top",
+  "idx": 38,
+  "id": "P084"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/pituitary_tumor/image(89).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/pituitary_tumor/p (135).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P085"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf/main-qimg-d9c2a93f60568485c989670d9bbf703b.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf/Tomato%2Bleaf.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P086"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day6-2.jpg",
+  "b": "ieee8023/covid-chestxray-dataset/images/81af553601a1bc1fdf81c99436a50b_jumbo.jpeg",
+  "kind": "top",
+  "idx": 7,
+  "id": "P087"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(50).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(160).jpg",
+  "kind": "top",
+  "idx": 8,
+  "id": "P088"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Strawberry leaf/strawberry-leaves-stock-picture-948708.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Strawberry leaf/green-strawberry-leaf-isolated-white-single-background-78801845.jpg",
+  "kind": "top",
+  "idx": 21,
+  "id": "P089"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0822.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/2473.jpg",
+  "kind": "top",
+  "idx": 34,
+  "id": "P090"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/dog/0231.jpg",
+  "b": "yoongikim/cifar-10-images/train/dog/3829.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P091"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(98).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(8).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P092"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(63).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(173).jpg",
+  "kind": "top",
+  "idx": 10,
+  "id": "P093"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/ship/0264.jpg",
+  "b": "yoongikim/cifar-10-images/train/ship/1806.jpg",
+  "kind": "top",
+  "idx": 51,
+  "id": "P094"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(42).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(152).jpg",
+  "kind": "top",
+  "idx": 30,
+  "id": "P095"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Potato leaf early blight/early-blight-alternaria-alternata-leaf-spotting-on-potato-leaf-X91XJE.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Potato leaf early blight/early-blight-alternaria-alternata-leaf-spotting-on-potato-leaf-ACG5WF.jpg",
+  "kind": "top",
+  "idx": 17,
+  "id": "P096"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/truck/0684.jpg",
+  "b": "yoongikim/cifar-10-images/train/truck/3722.jpg",
+  "kind": "top",
+  "idx": 48,
+  "id": "P097"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(47).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(157).jpg",
+  "kind": "top",
+  "idx": 26,
+  "id": "P098"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(11).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(121).jpg",
+  "kind": "top",
+  "idx": 5,
+  "id": "P099"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(6).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(116).jpg",
+  "kind": "top",
+  "idx": 0,
+  "id": "P100"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0875.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/3871.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P101"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0533.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/4127.jpg",
+  "kind": "top",
+  "idx": 58,
+  "id": "P102"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Apple Scab Leaf/apple-scab-5366820.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Apple Scab Leaf/Apple-Scab.jpg",
+  "kind": "top",
+  "idx": 10,
+  "id": "P103"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/klebsiella-pneumonia-1.jpg",
+  "b": "ieee8023/covid-chestxray-dataset/images/4c8dee3d9fe81567b98ed1b0b2b4c6_jumbo.JPG",
+  "kind": "top",
+  "idx": 0,
+  "id": "P104"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300682-main.pdf-002-a1.png",
+  "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig2_HTML-a.png",
+  "kind": "control",
+  "idx": -1,
+  "id": "P105"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0212.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/2418.jpg",
+  "kind": "top",
+  "idx": 3,
+  "id": "P106"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/dog/0162.jpg",
+  "b": "yoongikim/cifar-10-images/train/dog/0610.jpg",
+  "kind": "top",
+  "idx": 28,
+  "id": "P107"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf/2013-08-20-06.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf/mortgage-lifter-yellow-leaves-2.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P108"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0264.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/1770.jpg",
+  "kind": "top",
+  "idx": 47,
+  "id": "P109"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(80).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(135).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P110"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0459.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/3485.jpg",
+  "kind": "top",
+  "idx": 53,
+  "id": "P111"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0942.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/4663.jpg",
+  "kind": "top",
+  "idx": 38,
+  "id": "P112"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0059.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/2333.jpg",
+  "kind": "top",
+  "idx": 9,
+  "id": "P113"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(31).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(141).jpg",
+  "kind": "top",
+  "idx": 2,
+  "id": "P114"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0448.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/0989.jpg",
+  "kind": "top",
+  "idx": 33,
+  "id": "P115"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/grape leaf/P1130286.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/grape leaf/grape+leaves.JPG.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P116"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/glioma_tumor/image(29).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/glioma_tumor/gg (459).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P117"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Strawberry leaf/strawberry-leaves-stock-image-948674.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Strawberry leaf/green-strawberry-leaf-isolated-white-single-background-78801845.jpg",
+  "kind": "top",
+  "idx": 24,
+  "id": "P118"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/horse/0806.jpg",
+  "b": "yoongikim/cifar-10-images/train/horse/1564.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P119"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(73).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(183).jpg",
+  "kind": "top",
+  "idx": 13,
+  "id": "P120"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(60).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(170).jpg",
+  "kind": "top",
+  "idx": 3,
+  "id": "P121"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Soyabean leaf/stock-photo-soy-leaf-isolated-on-white-background-120961801.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Soyabean leaf/depositphotos_15928367-stock-photo-soy-leaf.jpg",
+  "kind": "top",
+  "idx": 34,
+  "id": "P122"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf yellow virus/8226402877_9abf151b5b_b.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf yellow virus/s-prasanth-kumar-young-scientist-awarded-presentation-2-728.jpg",
+  "kind": "top",
+  "idx": 31,
+  "id": "P123"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/automobile/0926.jpg",
+  "b": "yoongikim/cifar-10-images/train/automobile/1196.jpg",
+  "kind": "top",
+  "idx": 31,
+  "id": "P124"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0653.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/0132.jpg",
+  "kind": "top",
+  "idx": 15,
+  "id": "P125"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(36).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(146).jpg",
+  "kind": "top",
+  "idx": 29,
+  "id": "P126"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/pituitary_tumor/image(5).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/pituitary_tumor/p (124).jpg",
+  "kind": "top",
+  "idx": 21,
+  "id": "P127"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Cherry leaf/d7b79dbc0bca0eb3e63fbe5dfb256ccd53d90a4eb1413_1260x1260.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Cherry leaf/2febe52cfac784c3191c804390d51ab756a3a7c8b9314_1260x1260.jpg",
+  "kind": "top",
+  "idx": 13,
+  "id": "P128"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Peach leaf/00pe.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Peach leaf/Peach-Pixzee-tree.jpg",
+  "kind": "top",
+  "idx": 26,
+  "id": "P129"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/ship/0182.jpg",
+  "b": "yoongikim/cifar-10-images/train/ship/4592.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P130"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Potato leaf early blight/potato-early-blight-alternaria-alternata-lesion-on-a-potato-leaf-a1w1em.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Potato leaf early blight/potato-early-blight-alternaria-alternata-lesion-on-a-potato-leaf-X96EFD.jpg",
+  "kind": "top",
+  "idx": 12,
+  "id": "P131"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/pituitary_tumor/image(11).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/pituitary_tumor/p (126).jpg",
+  "kind": "top",
+  "idx": 18,
+  "id": "P132"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0645.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/4156.jpg",
+  "kind": "top",
+  "idx": 5,
+  "id": "P133"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0691.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/0660.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P134"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/a47dc73e.jpg",
+  "b": "ieee8023/covid-chestxray-dataset/images/9d36404d.jpg",
+  "kind": "top",
+  "idx": 6,
+  "id": "P135"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1931312820301852-gr1_lrg-a.png",
+  "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1203_Fig1_HTML-d.png",
+  "kind": "control",
+  "idx": -1,
+  "id": "P136"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/frog/0650.jpg",
+  "b": "yoongikim/cifar-10-images/train/frog/3264.jpg",
+  "kind": "top",
+  "idx": 59,
+  "id": "P137"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Raspberry leaf/depositphotos_1323551-stock-photo-raspberry-leaves.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Raspberry leaf/edible_weeds_raspberry_leaf.jpg",
+  "kind": "top",
+  "idx": 16,
+  "id": "P138"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/glioma_tumor/image(2).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/glioma_tumor/gg (613).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P139"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(84).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(194).jpg",
+  "kind": "top",
+  "idx": 12,
+  "id": "P140"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/pituitary_tumor/image(6).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/pituitary_tumor/p (124).jpg",
+  "kind": "top",
+  "idx": 22,
+  "id": "P141"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato Septoria leaf spot/early-blight-septoria-ls-fig-3.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato Septoria leaf spot/early-blight-septoria-ls-fig-3.jpg",
+  "kind": "top",
+  "idx": 3,
+  "id": "P142"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Potato leaf late blight/1421_0.jpeg?itok=FMtmgePj.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Potato leaf late blight/potato-late-blight-symptom-on-leaves-PGB5H9.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P143"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/cat/0745.jpg",
+  "b": "yoongikim/cifar-10-images/train/cat/0372.jpg",
+  "kind": "top",
+  "idx": 46,
+  "id": "P144"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(51).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(161).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P145"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(74).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(184).jpg",
+  "kind": "top",
+  "idx": 34,
+  "id": "P146"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(30).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(140).jpg",
+  "kind": "top",
+  "idx": 31,
+  "id": "P147"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/automobile/0765.jpg",
+  "b": "yoongikim/cifar-10-images/train/automobile/2990.jpg",
+  "kind": "top",
+  "idx": 56,
+  "id": "P148"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(79).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(189).jpg",
+  "kind": "top",
+  "idx": 32,
+  "id": "P149"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Strawberry leaf/strawberry-leaf-22360816.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Strawberry leaf/strawberry+leaf+eila+collage+obsession.jpg",
+  "kind": "top",
+  "idx": 30,
+  "id": "P150"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(18).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(128).jpg",
+  "kind": "top",
+  "idx": 28,
+  "id": "P151"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(97).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(7).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P152"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/pituitary_tumor/image(34).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/pituitary_tumor/p (136).jpg",
+  "kind": "top",
+  "idx": 36,
+  "id": "P153"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0674.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/3385.jpg",
+  "kind": "top",
+  "idx": 2,
+  "id": "P154"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/8781ac6b9589f3646d2bbfff8f9015_jumbo.jpeg",
+  "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-bilateral.jpg",
+  "kind": "top",
+  "idx": 2,
+  "id": "P155"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/pituitary_tumor/image(15).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/pituitary_tumor/p (128).jpg",
+  "kind": "top",
+  "idx": 25,
+  "id": "P156"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/glioma_tumor/image(38).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/glioma_tumor/gg (119).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P157"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/9a4e0141fd7681c4026b55b4e13914_jumbo-2.jpeg",
+  "b": "ieee8023/covid-chestxray-dataset/images/000001-27.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P158"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0423.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/1791.jpg",
+  "kind": "top",
+  "idx": 21,
+  "id": "P159"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf bacterial spot/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf bacterial spot/bacterial-canker3x2400-2ia1kgd.jpg",
+  "kind": "top",
+  "idx": 0,
+  "id": "P160"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato Early blight leaf/1234080-Early-Blight.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato Early blight leaf/early-blight-or-target-spot-alternaria-solani-lesions-on-a-tomato-BH3TH0.jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P161"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato Septoria leaf spot/RARZ4.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato Septoria leaf spot/2010-jul-5-jul-9-03.jpg",
+  "kind": "top",
+  "idx": 6,
+  "id": "P162"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/glioma_tumor/image(87).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/glioma_tumor/gg (62).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P163"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0088.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/2701.jpg",
+  "kind": "top",
+  "idx": 20,
+  "id": "P164"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0722.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/1912.jpg",
+  "kind": "top",
+  "idx": 23,
+  "id": "P165"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(9).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(119).jpg",
+  "kind": "top",
+  "idx": 7,
+  "id": "P166"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/glioma_tumor/image(81).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/glioma_tumor/gg (459).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P167"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Raspberry leaf/depositphotos_2795312-stock-photo-green-raspberry-leaf.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Raspberry leaf/raspberry-green-leaves-isolated-white-background-46020616.jpg",
+  "kind": "top",
+  "idx": 28,
+  "id": "P168"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(40).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(150).jpg",
+  "kind": "top",
+  "idx": 19,
+  "id": "P169"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/horse/0736.jpg",
+  "b": "yoongikim/cifar-10-images/train/horse/0972.jpg",
+  "kind": "top",
+  "idx": 26,
+  "id": "P170"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/bird/0268.jpg",
+  "b": "yoongikim/cifar-10-images/train/bird/4349.jpg",
+  "kind": "top",
+  "idx": 57,
+  "id": "P171"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0128.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/2759.jpg",
+  "kind": "top",
+  "idx": 50,
+  "id": "P172"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn rust leaf/1355.50commonrust.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn rust leaf/common-rust-in-field-300x200.jpg",
+  "kind": "top",
+  "idx": 33,
+  "id": "P173"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/pituitary_tumor/image(31).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/pituitary_tumor/p (135).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P174"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(48).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(158).jpg",
+  "kind": "top",
+  "idx": 15,
+  "id": "P175"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0052.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/0520.jpg",
+  "kind": "top",
+  "idx": 30,
+  "id": "P176"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Tomato leaf/Tomato59.JPG.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Tomato leaf/late_blight_tomato_leaf4x1200.jpg",
+  "kind": "top",
+  "idx": 36,
+  "id": "P177"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Soyabean leaf/stock-photo-fresh-soy-leaves-isolated-on-white-94700095.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Soyabean leaf/soy-leaf-27914090.jpg",
+  "kind": "top",
+  "idx": 23,
+  "id": "P178"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/cat/0065.jpg",
+  "b": "yoongikim/cifar-10-images/train/cat/3388.jpg",
+  "kind": "top",
+  "idx": 44,
+  "id": "P179"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/radiol.2020201160.fig3c.jpeg",
+  "b": "ieee8023/covid-chestxray-dataset/images/11547_2020_1200_Fig2_HTML-a.png",
+  "kind": "control",
+  "idx": -1,
+  "id": "P180"
+ },
+ {
+  "ds": "covid",
+  "title": "COVID chest X-rays (two patient IDs)",
+  "q": "Is this the same radiograph?",
+  "a": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day7.jpg",
+  "b": "ieee8023/covid-chestxray-dataset/images/f46a9bfc7222e61e099a25ab9267da_jumbo.jpeg",
+  "kind": "top",
+  "idx": 9,
+  "id": "P181"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(72).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(182).jpg",
+  "kind": "top",
+  "idx": 1,
+  "id": "P182"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/glioma_tumor/image(44).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/glioma_tumor/gg (142).jpg",
+  "kind": "control",
+  "idx": -1,
+  "id": "P183"
+ },
+ {
+  "ds": "braintumor",
+  "title": "Brain MRI (test vs train)",
+  "q": "Is this the same MRI slice (possibly re-encoded or slightly shifted)?",
+  "a": "sartajbhuvaji/brain-tumor-classification-dataset/Testing/meningioma_tumor/image(4).jpg",
+  "b": "sartajbhuvaji/brain-tumor-classification-dataset/Training/meningioma_tumor/m1(113).jpg",
+  "kind": "top",
+  "idx": 16,
+  "id": "P184"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/deer/0753.jpg",
+  "b": "yoongikim/cifar-10-images/train/deer/0107.jpg",
+  "kind": "top",
+  "idx": 11,
+  "id": "P185"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/horse/0970.jpg",
+  "b": "yoongikim/cifar-10-images/train/horse/2098.jpg",
+  "kind": "top",
+  "idx": 25,
+  "id": "P186"
+ },
+ {
+  "ds": "plantdoc",
+  "title": "PlantDoc (test vs train)",
+  "q": "Is this the same photograph (possibly re-cropped, resized, recoloured or watermarked)?",
+  "a": "pratikkayal/plantdoc-dataset/test/Corn rust leaf/5496239405_d95bdb97d1_z.jpg",
+  "b": "pratikkayal/plantdoc-dataset/train/Corn rust leaf/Common-rust-east-central-Indiana.jpg",
+  "kind": "top",
+  "idx": 19,
+  "id": "P187"
+ },
+ {
+  "ds": "cifar10",
+  "title": "CIFAR-10 (test vs train)",
+  "q": "Is this the same photograph (possibly cropped, recoloured or grayscale)?",
+  "a": "yoongikim/cifar-10-images/test/horse/0907.jpg",
+  "b": "yoongikim/cifar-10-images/train/horse/3720.jpg",
+  "kind": "top",
+  "idx": 13,
+  "id": "P188"
+ }
+]

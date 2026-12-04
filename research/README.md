@@ -45,13 +45,20 @@ Calibration is best on releases with many classes. With only two or three classe
 
 ## Reproducing the paper
 
+Weights: put the timm ImageNet weights and the open_clip LAION-400M weights in `weights/` (or set `AUGLEAK_WEIGHTS`). The CLIP files are the official open_clip GitHub release assets `vit_b_32-quickgelu-laion400m_e32-46683a32.pt` and `vit_b_16-laion400m_e32-55e67d44.pt`, saved without the hash suffix; `src/backbones.py` checks the hash on load.
+
+Foundation-model check: `AUGLEAK_SHORT=1 python src/exp_inflation.py --what cifar --backbone clip_b32 --seeds 3` and `python src/exp_detect.py --name cifaraug10-medium --methods inv,all --emb clip_b32` (also `weak`, `strong`); the audits pick up CLIP features automatically.
+
+Second judge: `results/second_judge_key.json` lists the inspected pairs (and lower-ranked controls) in the order they were shown, blind; `results/second_judge_answers.json` holds the second judgement; `src/make_numbers_fm.py` computes the agreement.
+
+
 Raw datasets go inside this folder, one folder per dataset as named in `src/manifests.py` (symlinks are fine); timm weights under `weights/` (or set `AUGLEAK_WEIGHTS`). `run_extract.sh`, `run_detect.sh` and the other `run_*.sh` scripts run the experiments in order; set `PY` to choose the Python interpreter. Extracted features (about 600 MB) are not in the repository: `src/extract.py` rebuilds them.
 
 
 ```
 src/manifests.py         build CSV manifests for every dataset
 src/cifar_aug.py         generate CIFAR-Aug (deterministic)
-src/extract.py           frozen MobileNetV3 / EfficientNet-B0 features (timm ImageNet weights)
+src/extract.py           frozen MobileNetV3 / EfficientNet-B0 (timm ImageNet) and CLIP ViT-B/32 (open_clip, LAION-400M) features
 src/exp_inflation.py     random vs group split, exposure, fresh-test accuracy      (Fig. 2, Tab. 3)
 src/exp_exploit.py       accuracy vs similarity of the closest training sibling     (Fig. 3)
 src/exp_detect.py        sibling recovery against known groups                     (Fig. 4, Tab. 1)
@@ -59,7 +66,7 @@ src/exp_protocol.py      evaluation protocols without metadata                  
 src/exp_audit.py         PlantDoc / COVID-CXR / CIFAR-10 / brain MRI / Fruits-360 audits (Sec. 8, Tab. 10)
 src/exp_repeats.py       repeat shots of one object filed as different sources
 src/finetune.py          end-to-end fine-tuning study                              (App. F)
-src/fig_*.py, src/make_numbers.py   every figure, table and in-text number
+src/fig_*.py, src/make_numbers.py, src/make_numbers_fm.py   every figure, table and in-text number
 ```
 
 `make_figures.sh` regenerates every figure (`output/figs/`), table (`output/tables/`) and in-text number (`output/numbers.tex`) from `results/`; nothing in the paper is typed by hand. `results/superseded/` keeps exploratory runs that the paper only mentions (the earlier three-class CIFAR-Aug subset, Appendix B).

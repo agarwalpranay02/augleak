@@ -42,8 +42,11 @@ class Src(torch.utils.data.Dataset):
 
 
 def run(model, items, size, from_array, use_d4, bs=64):
-    cfg = timm.data.resolve_data_config({}, model=model)
-    dl = torch.utils.data.DataLoader(Src(items, size, cfg["mean"], cfg["std"], from_array),
+    if hasattr(model, "mean"):   # CLIP towers carry their own normalisation
+        mean, std = model.mean, model.std
+    else:
+        cfg = timm.data.resolve_data_config({}, model=model); mean, std = cfg["mean"], cfg["std"]
+    dl = torch.utils.data.DataLoader(Src(items, size, mean, std, from_array),
                                      batch_size=bs, num_workers=1)
     base, orb = [], []
     t = time.time()

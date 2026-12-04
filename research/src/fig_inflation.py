@@ -45,7 +45,7 @@ def main(backbone="mobilenetv3"):
             if c_ == 0:
                 ax.set_ylabel(pname)
             if r_ == 1:
-                ax.set_xlabel("copies per source image, $k$")
+                ax.set_xlabel("versions per photograph, $k$")
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.01), columnspacing=2)
     fig.tight_layout(h_pad=0.6, w_pad=0.8, rect=(0, 0.06, 1, 1))

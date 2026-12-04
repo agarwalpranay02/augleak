@@ -82,10 +82,12 @@ export default function ResearchPage() {
               <tr><td>MobileNetV3 fine-tuned, weak (3 seeds)</td><td className="num">100.0%</td><td className="num">73.0%</td><td className="num">72.4%</td></tr>
               <tr><td>Frozen features, 1-NN, weak</td><td className="num">100%</td><td className="num">63%</td><td className="num">65%</td></tr>
               <tr><td>Frozen features, 1-NN, strong</td><td className="num">52%</td><td className="num">57%</td><td className="num">30%</td></tr>
+              <tr><td>Frozen CLIP ViT-B/32 (LAION-400M), 1-NN, weak</td><td className="num">100%</td><td className="num">70%</td><td className="num">–</td></tr>
+              <tr><td>Frozen CLIP ViT-B/32 (LAION-400M), linear, strong</td><td className="num">52%</td><td className="num">79%</td><td className="num">–</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-[14px] text-[var(--color-ink-3)]">With strong edits the random split understates accuracy: the distorted test images are harder than real photographs. On two real leaf-disease releases the random split overstates a linear probe by 6.3 and 8.4 points; on COVID-CXR an image-level split overstates patient-level accuracy by 5.6 points.</p>
+        <p className="mt-3 text-[14px] text-[var(--color-ink-3)]">With strong edits the random split understates accuracy: the distorted test images are harder than real photographs. A foundation model does not fix it: CLIP is better on real photographs, so the strong-edit understatement doubles. On two real leaf-disease releases the random split overstates a linear probe by 6.3 and 8.4 points; on COVID-CXR an image-level split overstates patient-level accuracy by 5.6 points.</p>
         <figure className="mt-8">
           <Image src="/research/fig_inflation.webp" alt="Charts of reported versus true accuracy across edit strengths, dataset sizes and copies per photograph." width={1166} height={606} className="w-full rounded-xl bg-white p-3 ring-1 ring-[var(--color-rule)]" />
           <figcaption className="mt-2 text-[14px] text-[var(--color-ink-3)]">Figure 2 of the paper: inflation on CIFAR-Aug by edit strength, dataset size and copies per photograph.</figcaption>
@@ -137,10 +139,10 @@ export default function ResearchPage() {
 
       <Section id="limits" title="Limits">
         <ul className="grid max-w-3xl gap-2 text-[16px] text-[var(--color-ink-2)]">
-          <li>The models are frozen ImageNet backbones and small networks fine-tuned on CPUs. Large or self-supervised models were not tested.</li>
+          <li>The models are frozen ImageNet backbones, a frozen CLIP ViT-B/32 foundation model, and small networks fine-tuned on CPUs. Large models were not fine-tuned.</li>
           <li>AugLeak&apos;s false-link rate is approximate. It depends on the views and on the number of classes; with two or three classes, read α as a lower bound.</li>
           <li>AugLeak never recovers complete groups, so a split by detected groups still leaks a little.</li>
-          <li>Duplicate pairs were judged by eye on top-ranked candidates, with AI assistance; all judgements are released.</li>
+          <li>Duplicate pairs were judged by eye on top-ranked candidates, twice: first with AI assistance, then blind by the author (93.7% agreement, Cohen&apos;s κ = 0.81). Both judgements are released.</li>
         </ul>
       </Section>
 

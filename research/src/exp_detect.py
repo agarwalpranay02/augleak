@@ -15,7 +15,7 @@ import detector as D
 FE = "features"; RES = "results"
 
 
-def load(name):
+def load(name, emb_backbone=None):
     if name.startswith("cifaraug"):
         strength = name.split("-")[1]
         meta = np.load("data/cifar_aug.npz")
@@ -27,7 +27,7 @@ def load(name):
         imgs = list(X.reshape(-1, 32, 32, 3))
         y = np.repeat(meta["y"][src], V); g = np.repeat(src, V).astype(str)
         variant = np.tile(np.arange(V), 500).astype(str)
-        d = np.load(f"{FE}/cifaraug_mobilenetv3_112.npz")   # base embeddings (no dihedral average for CIFAR)
+        d = np.load(f"{FE}/cifaraug_mobilenetv3_112.npz" if emb_backbone is None else f"{FE}/cifaraug_{emb_backbone}_224.npz")
         emb, emb4 = d[strength][src].reshape(len(y), -1), None
         md5 = [hashlib.md5(a.tobytes()).hexdigest() for a in imgs]
         return y, g, variant, emb, emb4, imgs, md5
@@ -119,8 +119,11 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--name", required=True)
     ap.add_argument("--alphas", default="0.01,0.001,0.0001")
     ap.add_argument("--methods", default="exact,phash,phash_d4,sem,struct,augleak")
+    ap.add_argument("--emb", default=None, help="use this backbone's embedding (e.g. clip_b32) as the semantic view, "
+                    "in place of the ImageNet embedding / invariant projection; results are stored as <method>_<emb>")
     a = ap.parse_args(); alphas = [float(x) for x in a.alphas.split(",")]
-    y, g, variant, emb, emb4, imgs, md5 = load(a.name)
+    y, g, variant, emb, emb4, imgs, md5 = load(a.name, a.emb)
+    sfx = "" if a.emb is None else "_" + a.emb
     n = len(y); t = time.time()
     g64 = [D.gray64(im) for im in imgs]
     out = {"name": a.name, "n": n, "groups": int(len(np.unique(g))), "methods": {}}
@@ -145,7 +148,9 @@ def main():
         size = 112 if a.name.startswith("cifar") else (128 if a.name.startswith("leaf") else 160)
         pil = [im if isinstance(im, Image.Image) else Image.fromarray(im) for im in imgs]
         inv = inv4 = None
-        if any(m in meths for m in ("inv", "fused", "all")):
+        if a.emb is not None:   # a foundation-model embedding plays the role of the semantic view
+            inv, inv4 = emb, emb4
+        elif any(m in meths for m in ("inv", "fused", "all")):
             mu, W = invariant.fit(backbones.load("mobilenetv3"), pil, size)
             inv = invariant.project(emb, mu, W); inv4 = None if emb4 is None else invariant.project(emb4, mu, W)
         print("invariant metric fitted", f"{time.time() - t:.0f}s", flush=True)
@@ -153,7 +158,7 @@ def main():
         base2 = D.Scorer(svb, svv, inv, inv4, H8=D.hash_views(g64) if "all" in meths or "pix" in meths else None).precompute().local_scale(y)
         for key, keep in (("inv", ["sem"]), ("fused", ["struct", "sem"]), ("hash", ["hash"]), ("pix", ["struct", "hash"]), ("all", ["struct", "hash", "sem"])):
             if key in meths and (inv is not None or "sem" not in keep):
-                out["methods"][key] = evaluate(ViewScorer(base2, keep), f"{a.name}_{key}", y, g, variant, alphas)
+                out["methods"][key + sfx] = evaluate(ViewScorer(base2, keep), f"{a.name}_{key}{sfx}", y, g, variant, alphas)
         del base2
     if any(m in meths for m in ("sem", "struct", "augleak")):
         svb, svv = D.lazy_structure_views(g64)
@@ -163,7 +168,7 @@ def main():
         print('scores cached', f'{time.time() - t:.0f}s', flush=True)
         for key, keep in (("sem", ["sem"]), ("struct", ["struct"]), ("augleak", ["struct", "sem"])):
             if key in meths:
-                out["methods"][key] = evaluate(ViewScorer(base, keep), f"{a.name}_{key}", y, g, variant, alphas)
+                out["methods"][key + sfx] = evaluate(ViewScorer(base, keep), f"{a.name}_{key}{sfx}", y, g, variant, alphas)
     fn = f"{RES}/detect_{a.name}.json"
     if os.path.exists(fn):                      # merge with methods from earlier runs
         old = json.load(open(fn)); old["methods"].update(out["methods"]); out = old
