@@ -1,13 +1,14 @@
 /** The AugLeak mark: a training frame and a test frame on either side of the film edge, joined by a grease-pencil loop. */
 export function Mark({ className = "h-8 w-8" }: { className?: string }) {
+  // The app icon: a training frame and a test frame joined by a link.
   return (
-    <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="14.5" y="3" width="3" height="26" rx="1" fill="var(--ink)" />
-      <circle cx="16" cy="8" r="0.9" fill="var(--table)" /><circle cx="16" cy="16" r="0.9" fill="var(--table)" /><circle cx="16" cy="24" r="0.9" fill="var(--table)" />
-      <rect x="2.5" y="9.5" width="9" height="13" rx="1.2" fill="var(--train)" />
-      <rect x="20.5" y="9.5" width="9" height="13" rx="1.2" fill="var(--test)" />
-      <path d="M7 7.2 C 12 2.6, 21 2.4, 25.6 7.4" fill="none" stroke="var(--mark)" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M24.2 5 l1.6 2.6 l-2.9 0.6" fill="none" stroke="var(--mark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className={className} viewBox="0 0 512 512" aria-hidden="true">
+      <rect width="512" height="512" rx="112" fill="#0b1524" />
+      <rect x="120" y="156" width="110" height="200" rx="34" fill="#1b2d4b" stroke="#5f95d6" strokeWidth="20" />
+      <rect x="282" y="156" width="110" height="200" rx="34" fill="#2b2414" stroke="#e0a43a" strokeWidth="20" />
+      <path d="M176 256H336" stroke="#ff3d74" strokeWidth="26" strokeLinecap="round" />
+      <circle cx="176" cy="256" r="24" fill="#ff3d74" />
+      <circle cx="336" cy="256" r="24" fill="#ff3d74" />
     </svg>
   );
 }

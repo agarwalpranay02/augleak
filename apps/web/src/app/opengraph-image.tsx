@@ -2,6 +2,8 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b1524"/><rect x="120" y="156" width="110" height="200" rx="34" fill="#1b2d4b" stroke="#5f95d6" stroke-width="20"/><rect x="282" y="156" width="110" height="200" rx="34" fill="#2b2414" stroke="#e0a43a" stroke-width="20"/><path d="M176 256H336" stroke="#ff3d74" stroke-width="26" stroke-linecap="round"/><circle cx="176" cy="256" r="24" fill="#ff3d74"/><circle cx="336" cy="256" r="24" fill="#ff3d74"/></svg>`;
+
 export const alt = "AugLeak: your test set has seen training before";
 
 /** Share card: the contact-sheet motif with two frames joined by a red grease-pencil arc. */
@@ -11,10 +13,8 @@ export default function OG() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#e5e9e6", color: "#14181b", padding: 72 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 38, fontWeight: 700 }}>
-          <div style={{ display: "flex", gap: 6 }}>
-            <div style={{ width: 20, height: 30, background: "#0f766a", borderRadius: 3 }} />
-            <div style={{ width: 20, height: 30, background: "#6d48d0", borderRadius: 3 }} />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img alt="" width={52} height={52} src={`data:image/svg+xml,${encodeURIComponent(ICON)}`} />
           AugLeak
         </div>
         <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2, marginTop: 48, maxWidth: 900 }}>Your test set has seen training before.</div>

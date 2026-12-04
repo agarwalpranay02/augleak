@@ -1,5 +1,5 @@
 /* AugLeak service worker: the audit works offline once its page and scripts are cached. */
-const VERSION = "augleak-v4";
+const VERSION = "augleak-v5";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const PRECACHE_PAGES = ["/offline", "/", "/audit", "/inspect", "/paper", "/paper/theory", "/install"];
