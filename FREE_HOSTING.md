@@ -1,6 +1,6 @@
 # Free hosting: Vercel and Neon
 
-The audit, the inspector, the registry, the research pages and the exposure endpoint need nothing but Vercel.
+The audit, the inspector, the research pages, the dataset audits and the exposure endpoint need nothing but Vercel (the free Hobby plan is enough).
 Sign-in and API keys also need a Postgres database (Neon's free plan is enough).
 
 ## 1. Vercel
@@ -11,6 +11,7 @@ Sign-in and API keys also need a Postgres database (Neon's free plan is enough).
    - `BETTER_AUTH_SECRET`: `openssl rand -hex 32`
    - `API_KEY_PEPPER`: `openssl rand -hex 24` (never change it later, or existing keys stop working)
 4. Deploy. Without a database the site works fully, and the account page says that sign-in is switched off.
+5. Visit statistics (optional, free): in the project, open **Analytics** and enable Web Analytics on the Hobby plan, then **Speed Insights**, and redeploy. The app loads both only on Vercel; they use no cookies.
 
 ## 2. Accounts and API keys (optional)
 1. Create a free Neon project and copy its pooled connection string into `DATABASE_URL`.
