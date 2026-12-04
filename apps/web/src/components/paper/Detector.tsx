@@ -79,14 +79,14 @@ export function EditHeatmap() {
   return (
     <div className="scroll-x">
       <table className="min-w-[760px] border-separate" style={{ borderSpacing: 2 }}>
-        <thead><tr><th className="w-44" />{edits.map((e) => <th key={e} className="tiny h-24 align-bottom font-medium"><span className="inline-block -rotate-45 origin-bottom-left translate-x-3 whitespace-nowrap">{nice(e)}</span></th>)}</tr></thead>
+        <thead><tr><th className="w-44"><span className="sr-only">Method</span></th>{edits.map((e) => <th key={e} className="tiny h-24 align-bottom font-medium"><span className="inline-block -rotate-45 origin-bottom-left translate-x-3 whitespace-nowrap">{nice(e)}</span></th>)}</tr></thead>
         <tbody>
           {keys.map((k) => (
             <tr key={k}>
               <th className="pr-3 text-left text-[14px] font-medium">{ms[k].name}</th>
               {edits.map((e) => {
                 const v = ms[k].variants![e] ?? 0;
-                return <td key={e} className="h-10 w-10 text-center text-[12.5px] font-semibold num" style={{ background: heat(v), color: v > 0.55 ? "#fff" : "var(--ink)" }}>{Math.round(100 * v)}</td>;
+                return <td key={e} className="h-10 w-10 text-center text-[12.5px] font-semibold num" style={{ background: heat(v), color: "var(--ink)" }}>{Math.round(100 * v)}</td>;
               })}
             </tr>
           ))}

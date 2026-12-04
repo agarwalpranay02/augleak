@@ -161,5 +161,5 @@ export function PRChart({ curves, title, highlight }: { curves: { id: string; la
 /** Scales a value 0..1 into a sequential teal ramp for heatmap cells (text stays ink). */
 export function heat(v: number): string {
   const a = Math.max(0, Math.min(1, v));
-  return `color-mix(in oklab, var(--train) ${Math.round(a * 85)}%, var(--sheet))`;
+  return `color-mix(in oklab, var(--train) ${Math.round(a * 48)}%, var(--sheet))`;
 }

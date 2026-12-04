@@ -53,7 +53,7 @@ export function FolderDrop({ tone, title, hint, images, onChange, disabled }: Pr
       }}
     >
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className={`text-[16px] font-semibold ${t.title}`}>{title}</h3>
+        <h2 className={`text-[16px] font-semibold ${t.title}`}>{title}</h2>
         {images && <span className="mono text-[13.5px] text-[var(--ink-2)]">{images.length.toLocaleString()} images · {classes.length} classes</span>}
       </div>
       {images ? (

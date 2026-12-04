@@ -11,7 +11,7 @@ export const SITE = {
   founderUrl: "https://pranay-agarwal.vercel.app",
   founderGithub: "https://github.com/agarwalpranay02",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
-  version: "2.0",
+  version: "1.0",
 } as const;
 
 /** Primary navigation. `tab` marks the four entries of the phone tab bar. */

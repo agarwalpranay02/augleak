@@ -125,7 +125,7 @@ function Drop({ label, tone, side, onFile }: { label: string; tone: "test" | "tr
       <div className="min-w-0">
         <p className={`text-[16px] font-semibold ${tone === "test" ? "text-[var(--test)]" : "text-[var(--train)]"}`}>{label}</p>
         {side && <p className="mono truncate text-[12.5px] text-[var(--ink-2)]" title={side.name}>{side.name} · {side.w}×{side.h}</p>}
-        <p className="mt-1 text-[13.5px] text-[var(--ink-3)]">Drop, paste or choose an image.</p>
+        <p className="mt-1 text-[13.5px] text-[var(--ink-2)]">Drop, paste or choose an image.</p>
         <button className="btn btn-sm btn-line mt-2" onClick={() => input.current?.click()}>Choose image</button>
         <input ref={input} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       </div>
@@ -156,7 +156,7 @@ function HashGrid({ hex, other }: { hex: string; other: string }) {
   const bits = (h: string) => h.split("").flatMap((c) => parseInt(c, 16).toString(2).padStart(4, "0").split("").map(Number));
   const a = bits(hex), b = bits(other);
   return (
-    <div className="mt-2 grid w-[160px] grid-cols-8 gap-[3px]" aria-label={`${a.filter((x, i) => x === b[i]).length} of 64 bits agree`}>
+    <div role="img" className="mt-2 grid w-[160px] grid-cols-8 gap-[3px]" aria-label={`${a.filter((x, i) => x === b[i]).length} of 64 bits agree`}>
       {a.map((x, i) => (
         <span key={i} className="aspect-square rounded-[2px]" style={{ background: x === b[i] ? (x ? "var(--ink)" : "var(--line)") : "var(--mark)" }} />
       ))}

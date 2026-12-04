@@ -115,7 +115,7 @@ export function Footer() {
       <div className="border-t border-[var(--line)]">
         <div className="wrap flex flex-col gap-1 py-5 tiny sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 <a className="underline" href={SITE.founderUrl} target="_blank" rel="noreferrer">{SITE.founder}</a></p>
-          <p>Version {SITE.version}. The browser detector gives the same results as the paper&apos;s Python code.</p>
+          <p>The browser detector gives the same results as the paper&apos;s Python code.</p>
         </div>
       </div>
     </footer>
