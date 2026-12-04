@@ -138,7 +138,7 @@ for c, lab in DS:
 if PR:
     with open(f"{P}/tables/protocol.tex", "w") as f:
         f.write("\\begin{table}[t]\n\\centering\\small\n\\setlength{\\tabcolsep}{4pt}\n")
-        f.write("\\caption{\\textbf{Evaluating without metadata.} Error relative to the oracle group split, in accuracy points (mean of 3 seeds). Exposed: share of evaluated test images with a true sibling in training. Kept: share of the test set surviving filtering. AugLeak (structure + hash), or with the invariant view (+ inv.); $\\alpha=10^{-2}$. CIFAR-Aug rows use the 500-source subset of Section~\\ref{sec:detect}.}\n\\label{tab:protocol}\n")
+        f.write("\\caption{\\textbf{Evaluating without metadata.} Error relative to the oracle group split, in accuracy points (mean of 3 seeds; Table~\\ref{tab:real} averages 5, so its random-split gaps differ slightly). Exposed: share of evaluated test images with a true sibling in training. Kept: share of the test set surviving filtering. AugLeak (structure + hash), or with the invariant view (+ inv.); $\\alpha=10^{-2}$. CIFAR-Aug rows use the 500-source subset of Section~\\ref{sec:detect}.}\n\\label{tab:protocol}\n")
         f.write("\\begin{tabular}{@{}l rr rrr rrr@{}}\n\\toprule\n")
         f.write(" & \\multicolumn{2}{c}{random split} & \\multicolumn{3}{c}{detected-group split} & \\multicolumn{3}{c}{random split + filter} \\\\\n")
         f.write("\\cmidrule(lr){2-3}\\cmidrule(lr){4-6}\\cmidrule(l){7-9}\n")
