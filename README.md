@@ -38,10 +38,10 @@ How much that matters, measured on a controlled release where fresh photographs 
 
 | | Reported on a random split | On fresh photographs |
 |---|---|---|
-| MobileNetV3, fine-tuned (16 copies per photo) | **98.2%** | **73.6%** |
+| MobileNetV3, fine-tuned (8 versions per photo) | **98.2%** | **73.6%** |
 | EfficientNet-B0, fine-tuned | 98.8% | 75.0% |
 
-With mild edits the reported number is up to 38 points too high. With strong edits it can be too low, because the test images are distorted. A frozen CLIP ViT-B/32 shows the same pattern.
+With weak or medium edits the reported number is up to 38 points too high. With strong edits it can be too low, because the test images are distorted. A frozen CLIP ViT-B/32 shows the same pattern.
 
 ## What AugLeak does
 
@@ -68,13 +68,13 @@ The app also presents the research behind it, with interactive figures:
 - **Theory:** the three results as calculators. You can work out how many test images a split exposes, what the reported accuracy is made of, and why a group that is split into pieces still leaks.
 - **Results:** every experiment as a chart. You can switch the backbone (MobileNetV3, EfficientNet-B0, CLIP ViT-B/32), the edit strength and the classifier.
 - **Detector:** precision–recall curves against perceptual hashing and ImageNet embeddings. On the Leaf-B release, AugLeak's average precision is 0.76 against 0.20 for the embedding baseline. Splitting by its groups cuts the leftover accuracy overstatement from +7.7 to +1.1 points.
-- **Dataset audits:** six public collections, each checked by eye and judged a second time, blind (93.7% agreement, Cohen's κ = 0.81). The audits found:
+- **Dataset audits:** six public collections, with the top-ranked pairs checked by eye. 147 pairs from PlantDoc, brain MRI, CIFAR-10 and COVID-CXR were judged a second time, blind (93.7% agreement, Cohen's κ = 0.81). The audits found:
   - at least 32% of a brain-MRI benchmark's test images are copies of training images, including 88 byte-identical files
   - 8.9% of PlantDoc's test set is compromised, some of it filed under another label
   - an image-level split of a COVID-19 chest X-ray collection overstates accuracy by 5.6 points
   - 8% of Fruits-360 test images are nearby frames of a training video
   - 2.7% of the CIFAR-10 test set is flagged
-  - two leaf-disease releases contain the same leaves photographed again (57 of the top 60 cross-source pairs)
+  - two leaf-disease releases contain the same leaves photographed again (57 and 52 of the top 60 cross-source pairs)
 
 <table>
 <tr>

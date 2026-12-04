@@ -47,7 +47,7 @@ export default function PaperPage() {
           <h2 className="head head-m mt-12">What is new, and what is not</h2>
           <div className="prose-site mt-4 measure">
             <p>That augmenting a dataset before splitting it inflates scores is known, and exact duplicates in public brain-MRI benchmarks were reported concurrently by Vangala et al. (2026), with the same 22.3% byte-identical share this study measures. The paper&apos;s contributions are the exposure and fragmentation results, the measurement of an error that can take either sign, the finding that inflation is carried by close copies, and a detector whose operating point is an error rate rather than a threshold.</p>
-            <p><strong>Limits.</strong> Heads are linear probes and nearest neighbours on frozen backbones, including a CLIP ViT-B/32, plus a small fine-tuning study of convolutional networks; large transformers were not fine-tuned. The detector&apos;s false-link rate is approximate and depends on its views and on the number of classes. No detector tested recovers complete groups. Inspected pairs were judged twice, the second time blind by the author (93.7% agreement, Cohen&apos;s κ = 0.81).</p>
+            <p><strong>Limits.</strong> Heads are linear probes and nearest neighbours on frozen backbones, including a CLIP ViT-B/32, plus a small fine-tuning study of convolutional networks; large transformers were not fine-tuned. The detector&apos;s false-link rate is approximate and depends on its views and on the number of classes. No detector tested recovers complete groups. 147 inspected pairs from PlantDoc, brain MRI, CIFAR-10 and COVID-CXR were judged a second time, blind, by the author (93.7% agreement, Cohen&apos;s κ = 0.81).</p>
           </div>
         </div>
 

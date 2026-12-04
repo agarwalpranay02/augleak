@@ -13,7 +13,6 @@ export default function OG() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#e5e9e6", color: "#14181b", padding: 72 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 38, fontWeight: 700 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="" width={52} height={52} src={`data:image/svg+xml,${encodeURIComponent(ICON)}`} />
           AugLeak
         </div>

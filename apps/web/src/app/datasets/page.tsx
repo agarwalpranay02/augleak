@@ -20,7 +20,7 @@ export default function DatasetsPage() {
   return (
     <>
       <PageTitle title="What AugLeak found in public datasets"
-        lede="The detector run on the official or customary splits of widely used image collections. Counts come from the paper's audit code; top-ranked pairs were inspected by eye and judged twice, the second time blind.">
+        lede="The detector run on the official or customary splits of widely used image collections. Counts come from the paper's audit code; top-ranked pairs were inspected by eye, and the PlantDoc, brain MRI, CIFAR-10 and COVID-CXR pairs were judged a second time, blind.">
         {sj && (
           <p className="small mt-4">Agreement between the two judgements: <strong className="text-[var(--ink)]">{(100 * sj.agreement).toFixed(1)}%</strong> of {sj.decided} pairs, Cohen&apos;s κ = {sj.kappa.toFixed(2)}. All pairs and both judgements are <a className="underline" href={`${SITE.github}/tree/main/research/results`} target="_blank" rel="noreferrer">in the repository</a>.</p>
         )}

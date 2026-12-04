@@ -118,7 +118,7 @@ export const AUDITS: Audit[] = [
   {
     id: "leaf", name: "Two public leaf-disease releases", short: "Leaf-A, Leaf-B",
     source: "Unnamed during review", url: "",
-    licence: "As stated by their creators", split: "Released with 15–16 edited copies per photograph", size: "9,000 and 13,600 images · 3 classes each",
+    licence: "As stated by their creators", split: "Released with 15–16 versions per photograph", size: "9,000 and 13,600 images · 3 classes each",
     headline: "57/60", headlineText: "top cross-source pairs are the same leaf, photographed again",
     findings: [
       "Distinct source photographs are often the same physical leaf shot again moments later, so even a split by file-name group leaks.",
