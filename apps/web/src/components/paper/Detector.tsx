@@ -119,7 +119,7 @@ export function Protocols() {
           ))}
         </tbody>
       </table>
-      <p className="tiny mt-2">Error of each protocol against the oracle split by true group, in points of linear-probe accuracy (mean of 3 seeds), α = 10⁻². Splitting by detected groups removes most of the inflation when the detector&apos;s views match the edits, even though most test images stay nominally exposed. Removing flagged test images is not a fix: what survives is small and unrepresentative.</p>
+      <p className="tiny mt-2">Error of each protocol against the oracle split by true group, in points of linear-probe accuracy (mean of 3 seeds; the real-release gaps on the Results page average 5, so they differ slightly), α = 10⁻². Splitting by detected groups removes most of the inflation when the detector&apos;s views match the edits, even though most test images stay nominally exposed. Removing flagged test images is not a fix: what survives is small and unrepresentative.</p>
     </div>
   );
 }
