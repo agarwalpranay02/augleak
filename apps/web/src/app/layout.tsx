@@ -1,6 +1,8 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
 import { Footer, Header, TabBar } from "@/components/Shell";
 import { THEME_SCRIPT } from "@/lib/theme";
@@ -65,6 +67,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <TabBar />
         <Toaster />
         <ServiceWorker />
+        {/* Cookieless visit statistics, only on Vercel deployments (they are served from the same origin under /_vercel). */}
+        {process.env.VERCEL ? <><Analytics /><SpeedInsights /></> : null}
       </body>
     </html>
   );

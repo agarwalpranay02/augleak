@@ -1,5 +1,5 @@
 /* AugLeak service worker: the audit works offline once its page and scripts are cached. */
-const VERSION = "augleak-v3";
+const VERSION = "augleak-v4";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const PRECACHE_PAGES = ["/offline", "/", "/audit", "/inspect", "/paper", "/paper/theory", "/install"];
@@ -41,7 +41,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/") || url.pathname.startsWith("/_vercel/")) return;
   // Never answer worker scripts from the cache: the bundler's worker bootstrap reads its config from the URL fragment,
   // and a cached response would carry the fragment of whichever worker was cached first.
   if (req.destination === "worker" || req.destination === "sharedworker" || url.pathname.includes("turbopack-worker")) return;

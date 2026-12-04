@@ -6,12 +6,13 @@ import { SITE } from "@/lib/site";
 const DOCS = {
   privacy: {
     title: "Privacy",
-    updated: "22 November 2026",
+    updated: "4 December 2026",
     body: [
       ["Your images stay on your device", "The audit and the pair inspector run entirely in your browser. Images you choose are read and compared in this tab and are never sent to our servers. Only summaries of your recent audits (counts, not images) are kept in your browser's storage, and you can clear them on the audit page."],
       ["The API", "Images you send to the API are processed in memory to compute the response and are not stored. We count calls per key to apply fair-use limits."],
       ["Accounts", "If you sign in, we store your name, email address and, for Google sign-in, your profile picture URL, plus the API keys you create (stored as salted hashes) and their monthly call counts. You can revoke keys at any time; to delete your account, open an issue on GitHub or write to us."],
       ["Logs and cookies", "Our host keeps standard request logs for security and reliability. We set only the cookies needed to keep you signed in. There are no advertising or tracking cookies."],
+      ["Visit statistics", "We count page views and measure page speed with Vercel Web Analytics and Speed Insights. They use no cookies and store no personal identifiers: we see totals such as pages viewed, referring sites, countries and device types, never who you are. Nothing about the images you audit is ever sent."],
     ],
   },
   terms: {
