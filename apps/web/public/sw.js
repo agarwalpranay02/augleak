@@ -1,8 +1,8 @@
 /* AugLeak service worker: the audit works offline once its page and scripts are cached. */
-const VERSION = "augleak-v2";
+const VERSION = "augleak-v3";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
-const PRECACHE_PAGES = ["/offline", "/audit", "/inspect"];
+const PRECACHE_PAGES = ["/offline", "/", "/audit", "/inspect", "/paper", "/paper/theory", "/install"];
 
 async function precache() {
   const pages = await caches.open(PAGES);
@@ -33,6 +33,7 @@ const isStatic = (url) =>
   url.pathname.startsWith("/demo/") ||
   url.pathname.startsWith("/registry/") ||
   url.pathname.startsWith("/research/") ||
+  url.pathname.startsWith("/sheet/") ||
   url.pathname.startsWith("/icons/") ||
   /\.(woff2|svg|png|jpg|webp)$/.test(url.pathname);
 

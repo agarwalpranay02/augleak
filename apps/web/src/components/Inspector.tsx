@@ -47,8 +47,8 @@ export function Inspector() {
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        <span className="self-center text-[14.5px] text-[var(--color-ink-2)]">Try a sample:</span>
-        {SAMPLES.map((s, i) => <button key={s.label} className="btn btn-sm btn-ghost" onClick={() => sample(i)}>{s.label}</button>)}
+        <span className="self-center text-[14.5px] text-[var(--ink-2)]">Try a sample:</span>
+        {SAMPLES.map((s, i) => <button key={s.label} className="btn btn-sm btn-line" onClick={() => sample(i)}>{s.label}</button>)}
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-[1fr_28px_1fr]">
@@ -56,7 +56,7 @@ export function Inspector() {
         <div className="seam hidden md:block" aria-hidden="true" />
         <Drop label="Image B" tone="train" side={B} onFile={async (f) => { try { setErr(null); setB(await load(f, f.name)); } catch { setErr("That file could not be decoded as an image."); } }} />
       </div>
-      {err && <p className="mt-4 rounded-xl bg-[var(--color-leak-soft)] px-4 py-3 text-[14.5px] text-[#8a1435]">{err}</p>}
+      {err && <p className="mt-4 rounded-xl bg-[var(--mark-soft)] px-4 py-3 text-[14.5px] text-[#8a1435]">{err}</p>}
 
       {rep && A && B && (
         <section className="mt-10" aria-label="Comparison">
@@ -66,29 +66,29 @@ export function Inspector() {
             <Fact k="Hash bits that agree" v={`${rep.hash.agreeingBits} / 64`} hi={rep.hash.agreeingBits >= 58} />
             <Fact k="Byte-identical files" v={A.sha === B.sha ? "yes" : "no"} hi={A.sha === B.sha} />
           </div>
-          <p className="mt-4 max-w-3xl text-[14.5px] text-[var(--color-ink-2)]">
+          <p className="mt-4 max-w-3xl text-[14.5px] text-[var(--ink-2)]">
             A correlation of 1 means identical structure. Copies usually score above 0.9, but whether a score is high enough depends on how alike a dataset&apos;s images are.
-            That is what the p-values of an <a className="text-[var(--color-train)] underline" href="/audit">audit</a> account for, using the dataset&apos;s other classes.
+            That is what the p-values of an <a className="text-[var(--train)] underline" href="/audit">audit</a> account for, using the dataset&apos;s other classes.
           </p>
 
           <h2 className="mt-10 text-[20px] font-semibold">What AugLeak compares</h2>
-          <p className="mt-1 max-w-3xl text-[14.5px] text-[var(--color-ink-2)]">
+          <p className="mt-1 max-w-3xl text-[14.5px] text-[var(--ink-2)]">
             Each image is reduced to a blurred 32 × 32 thumbnail inside a circle, mean-centred and normalised. One image is tried in 28 versions; each tile shows that version and its correlation with the other image as it is. The best one counts.
           </p>
           <div className="mt-5 grid gap-6 lg:grid-cols-[180px_1fr]">
             <div>
               <p className="text-[14px] font-semibold">Reference: {baseOf === A ? "A" : "B"} as it is</p>
-              <Thumb vec={baseOf!.f.base} off={0} size={160} ring="var(--color-train)" />
+              <Thumb vec={baseOf!.f.base} off={0} size={160} ring="var(--train)" />
               <p className="mt-4 text-[14px] font-semibold">Hashes (64 bits)</p>
               <HashGrid hex={hashHex(A.f)} other={hashHex(B.f)} />
-              <p className="mono mt-1 text-[12px] text-[var(--color-ink-3)]">A {hashHex(A.f)}<br />B {hashHex(B.f)}</p>
+              <p className="mono mt-1 text-[12px] text-[var(--ink-3)]">A {hashHex(A.f)}<br />B {hashHex(B.f)}</p>
             </div>
             <ol className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-7">
               {VIEW_NAMES.map((n, t) => (
-                <li key={n} className={`rounded-xl p-1.5 text-center ${t === top ? "bg-[var(--color-leak-soft)] ring-2 ring-[var(--color-leak)]" : "bg-[var(--color-card)] ring-1 ring-[var(--color-rule)]"}`}>
+                <li key={n} className={`rounded-xl p-1.5 text-center ${t === top ? "bg-[var(--mark-soft)] ring-2 ring-[var(--mark)]" : "bg-[var(--sheet)] ring-1 ring-[var(--line)]"}`}>
                   <Thumb vec={viewsOf!.f.views} off={t * DIM} size={84} />
-                  <p className={`mono mt-1 text-[13px] ${t === top ? "font-semibold text-[var(--color-leak)]" : ""}`}>{best[t].toFixed(3)}</p>
-                  <p className="text-[11.5px] leading-tight text-[var(--color-ink-3)]">{n}</p>
+                  <p className={`mono mt-1 text-[13px] ${t === top ? "font-semibold text-[var(--mark)]" : ""}`}>{best[t].toFixed(3)}</p>
+                  <p className="text-[11.5px] leading-tight text-[var(--ink-3)]">{n}</p>
                 </li>
               ))}
             </ol>
@@ -101,9 +101,9 @@ export function Inspector() {
 
 function Fact({ k, v, hi, small }: { k: string; v: string; hi?: boolean; small?: boolean }) {
   return (
-    <div className={`rounded-xl p-4 ${hi ? "bg-[var(--color-leak-soft)]" : "bg-[var(--color-card)] ring-1 ring-[var(--color-rule)]"}`}>
-      <p className="text-[13.5px] text-[var(--color-ink-2)]">{k}</p>
-      <p className={`mt-1 ${small ? "text-[18px] font-semibold leading-snug" : "display text-[34px] leading-none"} tnum ${hi ? "text-[var(--color-leak)]" : ""}`}>{v}</p>
+    <div className={`rounded-xl p-4 ${hi ? "bg-[var(--mark-soft)]" : "bg-[var(--sheet)] ring-1 ring-[var(--line)]"}`}>
+      <p className="text-[13.5px] text-[var(--ink-2)]">{k}</p>
+      <p className={`mt-1 ${small ? "text-[18px] font-semibold leading-snug" : "head text-[34px] leading-none"} tnum ${hi ? "text-[var(--mark)]" : ""}`}>{v}</p>
     </div>
   );
 }
@@ -113,7 +113,7 @@ function Drop({ label, tone, side, onFile }: { label: string; tone: "test" | "tr
   const [over, setOver] = useState(false);
   return (
     <div
-      className={`flex items-center gap-4 rounded-2xl border-2 border-dashed p-4 ${over ? "border-solid" : ""} ${tone === "test" ? "border-[var(--color-test)] bg-[var(--color-test-soft)]" : "border-[var(--color-train)] bg-[var(--color-train-soft)]"}`}
+      className={`flex items-center gap-4 rounded-2xl border-2 border-dashed p-4 ${over ? "border-solid" : ""} ${tone === "test" ? "border-[var(--test)] bg-[var(--test-soft)]" : "border-[var(--train)] bg-[var(--train-soft)]"}`}
       onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) onFile(f); }}
       onPaste={(e) => { const f = e.clipboardData.files[0]; if (f) onFile(f); }}
@@ -121,12 +121,12 @@ function Drop({ label, tone, side, onFile }: { label: string; tone: "test" | "tr
       {side
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={side.url} alt={label} className="h-28 w-28 shrink-0 rounded-xl bg-white object-contain" />
-        : <div className="grid h-28 w-28 shrink-0 place-items-center rounded-xl bg-white/60 text-[13px] text-[var(--color-ink-3)]">no image</div>}
+        : <div className="grid h-28 w-28 shrink-0 place-items-center rounded-xl bg-white/60 text-[13px] text-[var(--ink-3)]">no image</div>}
       <div className="min-w-0">
-        <p className={`text-[16px] font-semibold ${tone === "test" ? "text-[var(--color-test)]" : "text-[var(--color-train)]"}`}>{label}</p>
-        {side && <p className="mono truncate text-[12.5px] text-[var(--color-ink-2)]" title={side.name}>{side.name} · {side.w}×{side.h}</p>}
-        <p className="mt-1 text-[13.5px] text-[var(--color-ink-3)]">Drop, paste or choose an image.</p>
-        <button className="btn btn-sm btn-ghost mt-2" onClick={() => input.current?.click()}>Choose image</button>
+        <p className={`text-[16px] font-semibold ${tone === "test" ? "text-[var(--test)]" : "text-[var(--train)]"}`}>{label}</p>
+        {side && <p className="mono truncate text-[12.5px] text-[var(--ink-2)]" title={side.name}>{side.name} · {side.w}×{side.h}</p>}
+        <p className="mt-1 text-[13.5px] text-[var(--ink-3)]">Drop, paste or choose an image.</p>
+        <button className="btn btn-sm btn-line mt-2" onClick={() => input.current?.click()}>Choose image</button>
         <input ref={input} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); e.target.value = ""; }} />
       </div>
     </div>
@@ -158,7 +158,7 @@ function HashGrid({ hex, other }: { hex: string; other: string }) {
   return (
     <div className="mt-2 grid w-[160px] grid-cols-8 gap-[3px]" aria-label={`${a.filter((x, i) => x === b[i]).length} of 64 bits agree`}>
       {a.map((x, i) => (
-        <span key={i} className="aspect-square rounded-[2px]" style={{ background: x === b[i] ? (x ? "var(--color-ink)" : "var(--color-rule)") : "var(--color-leak)" }} />
+        <span key={i} className="aspect-square rounded-[2px]" style={{ background: x === b[i] ? (x ? "var(--ink)" : "var(--line)") : "var(--mark)" }} />
       ))}
     </div>
   );

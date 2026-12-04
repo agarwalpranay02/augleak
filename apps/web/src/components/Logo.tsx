@@ -1,21 +1,22 @@
-/** The AugLeak mark: a training tile and a test tile, joined by the link that should not exist. */
-export function Mark({ className = "h-7 w-7", night = false }: { className?: string; night?: boolean }) {
+/** The AugLeak mark: a training frame and a test frame on either side of the film edge, joined by a grease-pencil loop. */
+export function Mark({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="2.5" y="6" width="11" height="20" rx="2.5" fill={night ? "#1b2d4b" : "#e2ecf7"} stroke="#2a62a4" strokeWidth="2" />
-      <rect x="18.5" y="6" width="11" height="20" rx="2.5" fill={night ? "#2b2414" : "#f8edd8"} stroke="#b4730b" strokeWidth="2" />
-      <path d="M8 16 H24" stroke="#df2459" strokeWidth="2.6" strokeLinecap="round" />
-      <circle cx="8" cy="16" r="2.4" fill="#df2459" />
-      <circle cx="24" cy="16" r="2.4" fill="#df2459" />
+      <rect x="14.5" y="3" width="3" height="26" rx="1" fill="var(--ink)" />
+      <circle cx="16" cy="8" r="0.9" fill="var(--table)" /><circle cx="16" cy="16" r="0.9" fill="var(--table)" /><circle cx="16" cy="24" r="0.9" fill="var(--table)" />
+      <rect x="2.5" y="9.5" width="9" height="13" rx="1.2" fill="var(--train)" />
+      <rect x="20.5" y="9.5" width="9" height="13" rx="1.2" fill="var(--test)" />
+      <path d="M7 7.2 C 12 2.6, 21 2.4, 25.6 7.4" fill="none" stroke="var(--mark)" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M24.2 5 l1.6 2.6 l-2.9 0.6" fill="none" stroke="var(--mark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-export function Wordmark({ night = false }: { night?: boolean }) {
+export function Wordmark() {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <Mark night={night} />
-      <span className="display-wide text-[21px] leading-none">AugLeak</span>
+    <span className="inline-flex items-center gap-2">
+      <Mark />
+      <span className="head text-[23px] leading-none">AugLeak</span>
     </span>
   );
 }

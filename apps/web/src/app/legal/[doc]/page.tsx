@@ -44,14 +44,14 @@ export default async function LegalPage({ params }: { params: Promise<{ doc: str
   return (
     <div className="wrap">
       <PageHeader kicker="Legal" title={d.title}><p>Last updated {d.updated}.</p></PageHeader>
-      <div className="card max-w-3xl p-6 sm:p-8">
+      <div className="sheet max-w-3xl p-6 sm:p-8">
         {d.body.map(([h, t]) => (
           <section key={h} className="mt-6 first:mt-0">
             <h2 className="text-[18px] font-semibold">{h}</h2>
-            <p className="mt-2 text-[16px] text-[var(--color-ink-2)]">{t}</p>
+            <p className="mt-2 text-[16px] text-[var(--ink-2)]">{t}</p>
           </section>
         ))}
-        <p className="mt-8 text-[15px] text-[var(--color-ink-3)]">Questions: <a className="underline" href={SITE.issues}>open an issue on GitHub</a>.</p>
+        <p className="mt-8 text-[15px] text-[var(--ink-3)]">Questions: <a className="underline" href={SITE.issues}>open an issue on GitHub</a>.</p>
       </div>
     </div>
   );

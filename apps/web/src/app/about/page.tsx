@@ -21,7 +21,7 @@ export default function AboutPage() {
       </PageHeader>
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <section className="card p-6 sm:p-8">
+        <section className="sheet p-6 sm:p-8">
           <h2 className="text-[22px] font-semibold">What AugLeak is for</h2>
           <div className="prose-site mt-4 text-[16px]">
             <p><strong>Researchers</strong> can check a dataset before they report a number on it, and attach the audit to their paper.</p>
@@ -33,26 +33,26 @@ export default function AboutPage() {
             </p>
           </div>
         </section>
-        <section className="card h-fit p-6 sm:p-8">
+        <section className="sheet h-fit p-6 sm:p-8">
           <h2 className="text-[22px] font-semibold">Who built it</h2>
-          <p className="mt-4 text-[16px] text-[var(--color-ink-2)]">
-            <a className="font-semibold text-[var(--color-ink)] underline" href={SITE.founderUrl} target="_blank" rel="noreferrer">{SITE.founder}</a>, an AI/ML engineer working on computer vision,
+          <p className="mt-4 text-[16px] text-[var(--ink-2)]">
+            <a className="font-semibold text-[var(--ink)] underline" href={SITE.founderUrl} target="_blank" rel="noreferrer">{SITE.founder}</a>, an AI/ML engineer working on computer vision,
             edge AI and agricultural AI, and the author of the research behind AugLeak.
           </p>
           <h3 className="mt-6 text-[16px] font-semibold">Get in touch</h3>
           <ul className="mt-2 grid gap-2 text-[15.5px]">
-            <li><a className="text-[var(--color-train)] underline" href={SITE.issues} target="_blank" rel="noreferrer">Report a problem or suggest a dataset to audit</a></li>
-            <li><a className="text-[var(--color-train)] underline" href={SITE.founderGithub} target="_blank" rel="noreferrer">GitHub</a></li>
-            {SITE.email && <li><a className="text-[var(--color-train)] underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+            <li><a className="text-[var(--train)] underline" href={SITE.issues} target="_blank" rel="noreferrer">Report a problem or suggest a dataset to audit</a></li>
+            <li><a className="text-[var(--train)] underline" href={SITE.founderGithub} target="_blank" rel="noreferrer">GitHub</a></li>
+            {SITE.email && <li><a className="text-[var(--train)] underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
           </ul>
           <h3 className="mt-6 text-[16px] font-semibold">Licence</h3>
-          <p className="mt-2 text-[15px] text-[var(--color-ink-2)]">Free to use for research and education. See the <Link className="underline" href="/legal/terms">terms</Link> and the licence in the repository.</p>
+          <p className="mt-2 text-[15px] text-[var(--ink-2)]">Free to use for research and education. See the <Link className="underline" href="/legal/terms">terms</Link> and the licence in the repository.</p>
         </section>
       </div>
 
-      <section className="card mt-6 p-6 sm:p-8">
+      <section className="sheet mt-6 p-6 sm:p-8">
         <h2 className="text-[22px] font-semibold">Credits</h2>
-        <ul className="mt-4 grid gap-2 text-[15.5px] text-[var(--color-ink-2)] md:grid-cols-2">
+        <ul className="mt-4 grid gap-2 text-[15.5px] text-[var(--ink-2)] md:grid-cols-2">
           <li>Demo images: Fruits-360, Horea Mureșan and Mihai Oltean (MIT).</li>
           <li>Registry examples: Brain Tumor Classification (MRI), Bhuvaji et al. (CC0); CIFAR-10, Krizhevsky (2009).</li>
           <li>Typefaces: Archivo (Omnibus-Type) and IBM Plex (IBM), both under the SIL Open Font License.</li>

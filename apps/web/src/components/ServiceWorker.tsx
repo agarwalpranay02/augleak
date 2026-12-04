@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import "@/lib/install"; // listens for the browser's install prompt from the first page load
 
 /** Registers the offline service worker in production. */
 export function ServiceWorker() {

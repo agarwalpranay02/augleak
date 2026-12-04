@@ -3,14 +3,15 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "AugLeak: find the test images your model has already seen",
+    name: "AugLeak",
     short_name: "AugLeak",
     description: "Audit image datasets for augmented copies that leak across the train/test split, on your own device.",
     start_url: "/audit?source=pwa",
     scope: "/",
     display: "standalone",
-    background_color: "#f1f4f7",
-    theme_color: "#0b1524",
+    orientation: "any",
+    background_color: "#e5e9e6",
+    theme_color: "#e5e9e6",
     lang: "en",
     categories: ["developer", "education", "productivity", "utilities"],
     icons: [
@@ -22,7 +23,8 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: "Audit a split", url: "/audit?source=shortcut" },
       { name: "Find copy groups", url: "/audit?mode=groups&source=shortcut" },
-      { name: "Inspect a pair", url: "/inspect?source=shortcut" },
+      { name: "Score a model", url: "/audit?mode=model&source=shortcut" },
+      { name: "Compare two images", url: "/inspect?source=shortcut" },
     ],
   };
 }

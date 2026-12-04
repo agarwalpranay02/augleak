@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { ExploitChart, FinetuneTable, InflationExplorer, RealReleases, SizeTable } from "@/components/paper/Results";
+import { PageTitle } from "@/components/paper/PaperNav";
+
+export const metadata: Metadata = { title: "Results", description: "How far a random split of a pre-augmented dataset moves the reported accuracy, in both directions, for ImageNet backbones, a CLIP foundation model and fine-tuned networks.", alternates: { canonical: "/paper/results" } };
+
+function Block({ id, title, text, children }: { id: string; title: string; text: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-24 border-t border-[var(--line)] py-12" aria-labelledby={`${id}-h`}>
+      <div className="wrap">
+        <h2 id={`${id}-h`} className="head head-m">{title}</h2>
+        <div className="small mt-3 measure text-[16px]">{text}</div>
+        <div className="mt-8">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export default function ResultsPage() {
+  return (
+    <>
+      <PageTitle title="How wrong is the reported number?" lede="CIFAR-Aug is a controlled pre-augmented release: 2,000 CIFAR-10 photographs, each shipped with 15 edited copies at one of three strengths. Because the photographs are known, every model can also be scored on 3,000 fresh CIFAR-10 test photographs, the accuracy a deployment would see." />
+      <Block id="inflation" title="Reported against true accuracy"
+        text={<>Red is the number a paper would report. Teal is the same model on fresh photographs, and the dashed violet line a split by photograph. With weak and medium edits the report is far too high; with strong edits it is too low, because the test set is now full of distorted copies. A frozen CLIP ViT-B/32 is better on fresh photographs but no more reliable: with strong edits its error doubles. With medium edits its linear probe lands close to the truth by coincidence, as the two errors cancel.</>}>
+        <InflationExplorer />
+      </Block>
+      <Block id="size" title="Smaller releases are inflated more" text="The same experiment with fewer source photographs. Copies of a test image are a larger share of what the model sees when there is less else to learn from.">
+        <SizeTable />
+      </Block>
+      <Block id="real" title="Real releases" text="Two leaf-disease releases whose file names reveal the groups, and the COVID-19 radiograph collection with patients as groups. The random split overstates the accuracy of a split by true group in every case.">
+        <RealReleases />
+      </Block>
+      <Block id="exploit" title="Inflation comes from close copies" text="Test images of a random split, binned by how close their nearest training copy is in the model's own features. Distant copies (often heavy filters) do not help the model; close ones push accuracy towards 100%. So a detector does not need every copy, only the ones the model can use.">
+        <ExploitChart />
+      </Block>
+      <Block id="finetune" title="Fine-tuning does not remove it" text="End-to-end fine-tuning of ImageNet networks at low resolution on two CPU cores. A fine-tuned network memorises individual images, so the copies leak just as much.">
+        <FinetuneTable />
+      </Block>
+    </>
+  );
+}

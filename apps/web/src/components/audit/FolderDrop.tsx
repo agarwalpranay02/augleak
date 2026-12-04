@@ -4,9 +4,9 @@ import type { InputImage } from "@/lib/engine/engine";
 import { classCounts, fromDrop, fromFileList, fromZip } from "@/lib/engine/files";
 
 const TONE = {
-  train: { ring: "border-[var(--color-train)] bg-[var(--color-train-soft)]", title: "text-[var(--color-train)]" },
-  test: { ring: "border-[var(--color-test)] bg-[var(--color-test-soft)]", title: "text-[var(--color-test)]" },
-  all: { ring: "border-[var(--color-ink-2)] bg-[var(--color-paper-2)]", title: "text-[var(--color-ink)]" },
+  train: { ring: "border-[var(--train)] bg-[var(--train-soft)]", title: "text-[var(--train)]" },
+  test: { ring: "border-[var(--test)] bg-[var(--test-soft)]", title: "text-[var(--test)]" },
+  all: { ring: "border-[var(--ink-2)] bg-[var(--table-2)]", title: "text-[var(--ink)]" },
 } as const;
 
 interface Props {
@@ -41,7 +41,7 @@ export function FolderDrop({ tone, title, hint, images, onChange, disabled }: Pr
 
   return (
     <div
-      className={`flex min-h-[200px] flex-col gap-3 rounded-2xl border-2 border-dashed p-5 transition-colors ${images || over ? t.ring + " border-solid" : "border-[var(--color-rule)] bg-[var(--color-card)]"}`}
+      className={`flex min-h-[200px] flex-col gap-3 rounded-2xl border-2 border-dashed p-5 transition-colors ${images || over ? t.ring + " border-solid" : "border-[var(--line)] bg-[var(--sheet)]"}`}
       onDragOver={(e) => { e.preventDefault(); if (!disabled) setOver(true); }}
       onDragLeave={() => setOver(false)}
       onDrop={(e) => {
@@ -54,24 +54,24 @@ export function FolderDrop({ tone, title, hint, images, onChange, disabled }: Pr
     >
       <div className="flex items-baseline justify-between gap-3">
         <h3 className={`text-[16px] font-semibold ${t.title}`}>{title}</h3>
-        {images && <span className="mono text-[13.5px] text-[var(--color-ink-2)]">{images.length.toLocaleString()} images · {classes.length} classes</span>}
+        {images && <span className="mono text-[13.5px] text-[var(--ink-2)]">{images.length.toLocaleString()} images · {classes.length} classes</span>}
       </div>
       {images ? (
         <ul className="grid flex-1 grid-cols-1 content-start gap-x-6 text-[14px] sm:grid-cols-2">
           {classes.slice(0, 10).map(([c, n]) => (
             <li key={c} className="flex justify-between gap-3 border-b border-black/5 py-1">
-              <span className="truncate">{c}</span><span className="mono text-[var(--color-ink-2)]">{n}</span>
+              <span className="truncate">{c}</span><span className="mono text-[var(--ink-2)]">{n}</span>
             </li>
           ))}
-          {classes.length > 10 && <li className="py-1 text-[var(--color-ink-3)]">and {classes.length - 10} more classes</li>}
+          {classes.length > 10 && <li className="py-1 text-[var(--ink-3)]">and {classes.length - 10} more classes</li>}
         </ul>
       ) : (
-        <p className="flex-1 text-[14.5px] text-[var(--color-ink-3)]">{reading ?? hint}</p>
+        <p className="flex-1 text-[14.5px] text-[var(--ink-3)]">{reading ?? hint}</p>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className="btn btn-sm btn-ghost" disabled={disabled} onClick={() => folder.current?.click()}>{images ? "Choose another folder" : "Choose folder"}</button>
-        <button type="button" className="btn btn-sm btn-ghost" disabled={disabled} onClick={() => zip.current?.click()}>Open a ZIP</button>
-        {images && <button type="button" className="ml-auto text-[14px] text-[var(--color-ink-2)] underline" disabled={disabled} onClick={() => { onChange(null); setReading(null); }}>Clear</button>}
+        <button type="button" className="btn btn-sm btn-line" disabled={disabled} onClick={() => folder.current?.click()}>{images ? "Choose another folder" : "Choose folder"}</button>
+        <button type="button" className="btn btn-sm btn-line" disabled={disabled} onClick={() => zip.current?.click()}>Open a ZIP</button>
+        {images && <button type="button" className="ml-auto text-[14px] text-[var(--ink-2)] underline" disabled={disabled} onClick={() => { onChange(null); setReading(null); }}>Clear</button>}
       </div>
       <input
         ref={folder}

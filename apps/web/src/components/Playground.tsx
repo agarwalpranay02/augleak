@@ -34,7 +34,7 @@ export function Playground() {
   }
 
   return (
-    <div className="card p-6 sm:p-8">
+    <div className="sheet p-6 sm:p-8">
       <div className="grid gap-5 lg:grid-cols-2">
         <div>
           <label className="block"><span className="label">API key (for compare and features)</span>
@@ -44,14 +44,14 @@ export function Playground() {
             <label className="block"><span className="label">Image a</span><input type="file" accept="image/*" className="block w-full text-[14px]" onChange={(e) => setA(e.target.files?.[0] ?? null)} /></label>
             <label className="block"><span className="label">Image b</span><input type="file" accept="image/*" className="block w-full text-[14px]" onChange={(e) => setB(e.target.files?.[0] ?? null)} /></label>
           </div>
-          <p className="mt-2 text-[13.5px] text-[var(--color-ink-3)]">Leave the files empty to send a sample pair: a CIFAR-10 test image and its flipped training copy.</p>
+          <p className="mt-2 text-[13.5px] text-[var(--ink-3)]">Leave the files empty to send a sample pair: a CIFAR-10 test image and its flipped training copy.</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <button className="btn btn-primary" disabled={busy || !key.trim()} onClick={compare}>POST /api/v1/compare</button>
-            <button className="btn btn-ghost" disabled={busy} onClick={() => call(() => fetch("/api/v1/exposure?photos=1000&copies=16&test_share=0.2"))}>GET /api/v1/exposure</button>
+            <button className="btn btn-ink" disabled={busy || !key.trim()} onClick={compare}>POST /api/v1/compare</button>
+            <button className="btn btn-line" disabled={busy} onClick={() => call(() => fetch("/api/v1/exposure?photos=1000&copies=16&test_share=0.2"))}>GET /api/v1/exposure</button>
           </div>
         </div>
         <div>
-          <p className="label">Response {status && <span className="mono ml-2 text-[var(--color-ink-3)]">{status}</span>}</p>
+          <p className="label">Response {status && <span className="mono ml-2 text-[var(--ink-3)]">{status}</span>}</p>
           <pre className="code min-h-[240px] whitespace-pre-wrap" aria-live="polite">{out || "Send a request to see the response."}</pre>
         </div>
       </div>

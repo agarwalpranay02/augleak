@@ -30,10 +30,17 @@ const nextConfig: NextConfig = {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
+  async redirects() {
+    return [
+      { source: "/research", destination: "/paper", permanent: true },
+      { source: "/registry", destination: "/datasets", permanent: true },
+      { source: "/developers", destination: "/docs", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      { source: "/(demo|registry|research)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+      { source: "/(demo|registry|research|sheet)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
       {
         source: "/sw.js",
         headers: [

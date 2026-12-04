@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/audit", "/inspect", "/registry", "/research", "/developers", "/about", "/legal/privacy", "/legal/terms", "/account"];
+const PAGES = [
+  "/", "/audit", "/audit?mode=groups", "/audit?mode=model", "/inspect",
+  "/paper", "/paper/theory", "/paper/results", "/paper/detector", "/datasets",
+  "/docs", "/install", "/about", "/legal/privacy", "/legal/terms", "/account",
+];
 
 test.describe("pages", () => {
   for (const path of PAGES) {
@@ -17,6 +21,13 @@ test.describe("pages", () => {
     });
   }
 
+  test("old addresses redirect to their new pages", async ({ page }) => {
+    for (const [from, to] of [["/research", "/paper"], ["/registry", "/datasets"], ["/developers", "/docs"]]) {
+      await page.goto(from);
+      await expect(page).toHaveURL(new RegExp(`${to}$`));
+    }
+  });
+
   test("unknown pages return 404", async ({ page }) => {
     const res = await page.goto("/no-such-page");
     expect(res?.status()).toBe(404);
@@ -28,6 +39,21 @@ test("demo audit flags the same 29 of 75 test images as the Python reference", a
   await page.goto("/audit?demo=1");
   await expect(page.getByText(/test images \(38\.7%\) have a copy in the training set/)).toBeVisible({ timeout: 200_000 });
   await expect(page.locator("main")).toContainText(/29\s*of\s*75/);
+});
+
+test("theory calculator matches Proposition 1", async ({ page }) => {
+  await page.goto("/paper/theory");
+  await expect(page.locator("main")).toContainText("99.9987%");
+});
+
+test("the app can be installed: manifest and service worker", async ({ request }) => {
+  const m = await request.get("/manifest.webmanifest");
+  expect(m.ok()).toBeTruthy();
+  const j = await m.json();
+  expect(j.display).toBe("standalone");
+  expect(j.icons.length).toBeGreaterThan(0);
+  const sw = await request.get("/sw.js");
+  expect(sw.ok()).toBeTruthy();
 });
 
 test("inspector compares the sample pair", async ({ page }) => {

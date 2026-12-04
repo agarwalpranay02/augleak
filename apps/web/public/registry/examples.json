@@ -81,5 +81,79 @@
    "p": 1.1562189052832976e-07,
    "kind": "near-duplicate"
   }
+ ],
+ "plantdoc": [
+  {
+   "test": "07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg",
+   "train": "bacterial-canker3x2400-2ia1kgd.jpg",
+   "cls": "Tomato leaf bacterial spot",
+   "p": 1.6144229804153213e-10,
+   "kind": "same photograph"
+  },
+  {
+   "test": "blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg",
+   "train": "blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg",
+   "cls": "Blueberry leaf",
+   "p": 0.00010567324547552474,
+   "kind": "same photograph"
+  },
+  {
+   "test": "tylcv-seminar-1-638.jpg",
+   "train": "tylcv-seminar-1-638.jpg",
+   "cls": "Tomato leaf yellow virus",
+   "p": 0.00047808230492545187,
+   "kind": "same photograph"
+  },
+  {
+   "test": "early-blight-septoria-ls-fig-3.jpg",
+   "train": "early-blight-septoria-ls-fig-3.jpg",
+   "cls": "Tomato Septoria leaf spot",
+   "p": 0.0006804384443003862,
+   "kind": "same photograph"
+  },
+  {
+   "test": "tomato_V8.jpg",
+   "train": "tomato_V8.jpg",
+   "cls": "Tomato leaf bacterial spot (test) / Tomato Septoria leaf spot (train)",
+   "p": 0.0,
+   "kind": "identical file, different label"
+  },
+  {
+   "test": "IMG_42231.jpg",
+   "train": "IMG_42231.jpg",
+   "cls": "Corn Gray leaf spot (test) / Corn leaf blight (train)",
+   "p": 0.0,
+   "kind": "identical file, different label"
+  }
+ ],
+ "covid-cxr": [
+  {
+   "test": "patient 100",
+   "train": "patient 450",
+   "cls": "frontal X-ray",
+   "p": 0.0001752203096016383,
+   "kind": "same radiograph, two patient ids"
+  },
+  {
+   "test": "patient 448",
+   "train": "patient 176",
+   "cls": "frontal X-ray",
+   "p": 0.000843560968919468,
+   "kind": "same radiograph, two patient ids"
+  },
+  {
+   "test": "patient 142",
+   "train": "patient 446",
+   "cls": "frontal X-ray",
+   "p": 0.01373412077086227,
+   "kind": "same radiograph, two patient ids"
+  },
+  {
+   "test": "patient 142",
+   "train": "patient 446",
+   "cls": "frontal X-ray",
+   "p": 0.013895656288087819,
+   "kind": "same radiograph, two patient ids"
+  }
  ]
 }
