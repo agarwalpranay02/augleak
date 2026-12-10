@@ -1,5 +1,5 @@
 {
- "note": "Manual inspection of the 12 highest-ranked cross-patient pairs (same label). same_radiograph=True only when the two files are unambiguously the same radiograph.",
+ "note": "The author's judgement of the 7 highest-ranked COVID-CXR cross-patient pairs (same label), made by eye with the pairs shuffled together with lower-ranked control pairs (author_judgements_key.json, author_judgements_answers.json). same_radiograph=True only when judged the same radiograph; 'unsure' and 'different' count as False.",
  "pairs": [
   {
    "rank": 0,
@@ -8,7 +8,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/4c8dee3d9fe81567b98ed1b0b2b4c6_jumbo.JPG",
    "pa": "p100",
    "pb": "p450",
-   "same_radiograph": true
+   "same_radiograph": true,
+   "author_judgement": "same"
   },
   {
    "rank": 1,
@@ -17,7 +18,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/klebsiella-pneumonia-1.jpg",
    "pa": "p450",
    "pb": "p100",
-   "same_radiograph": true
+   "same_radiograph": true,
+   "author_judgement": "same"
   },
   {
    "rank": 2,
@@ -26,7 +28,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-bilateral.jpg",
    "pa": "p448",
    "pb": "p176",
-   "same_radiograph": true
+   "same_radiograph": true,
+   "author_judgement": "same"
   },
   {
    "rank": 3,
@@ -35,7 +38,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/8781ac6b9589f3646d2bbfff8f9015_jumbo.jpeg",
    "pa": "p176",
    "pb": "p448",
-   "same_radiograph": true
+   "same_radiograph": true,
+   "author_judgement": "same"
   },
   {
    "rank": 4,
@@ -44,7 +48,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/1-s2.0-S1684118220300372-gr1_lrg-a.png",
    "pa": "p325",
    "pb": "p319a",
-   "same_radiograph": false
+   "same_radiograph": true,
+   "author_judgement": "same"
   },
   {
    "rank": 5,
@@ -53,7 +58,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/covid-19-pneumonia-24-day7.jpg",
    "pa": "p52",
    "pb": "p116",
-   "same_radiograph": false
+   "same_radiograph": false,
+   "author_judgement": "unsure"
   },
   {
    "rank": 6,
@@ -62,7 +68,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/9d36404d.jpg",
    "pa": "p250",
    "pb": "p235",
-   "same_radiograph": false
+   "same_radiograph": false,
+   "author_judgement": "different"
   },
   {
    "rank": 7,
@@ -71,7 +78,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/81af553601a1bc1fdf81c99436a50b_jumbo.jpeg",
    "pa": "p142",
    "pb": "p446",
-   "same_radiograph": true
+   "same_radiograph": true,
+   "author_judgement": "same"
   },
   {
    "rank": 8,
@@ -80,7 +88,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day6-2.jpg",
    "pa": "p446",
    "pb": "p142",
-   "same_radiograph": true
+   "same_radiograph": true,
+   "author_judgement": "same"
   },
   {
    "rank": 9,
@@ -89,7 +98,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/f46a9bfc7222e61e099a25ab9267da_jumbo.jpeg",
    "pa": "p142",
    "pb": "p446",
-   "same_radiograph": true
+   "same_radiograph": true,
+   "author_judgement": "same"
   },
   {
    "rank": 10,
@@ -98,7 +108,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/a47dc73e.jpg",
    "pa": "p235",
    "pb": "p250",
-   "same_radiograph": false
+   "same_radiograph": false,
+   "author_judgement": "different"
   },
   {
    "rank": 11,
@@ -107,7 +118,8 @@
    "b": "ieee8023/covid-chestxray-dataset/images/post-intubuation-pneumomediastium-and-pneumothorax-background-covid-19-pneumonia-day7.jpg",
    "pa": "p446",
    "pb": "p142",
-   "same_radiograph": true
+   "same_radiograph": true,
+   "author_judgement": "same"
   }
  ]
 }

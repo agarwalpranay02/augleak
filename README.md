@@ -68,13 +68,14 @@ The app also presents the research behind it, with interactive figures:
 - **Theory:** the three results as calculators. You can work out how many test images a split exposes, what the reported accuracy is made of, and why a group that is split into pieces still leaks.
 - **Results:** every experiment as a chart. You can switch the backbone (MobileNetV3, EfficientNet-B0, CLIP ViT-B/32), the edit strength and the classifier.
 - **Detector:** precision–recall curves against perceptual hashing and ImageNet embeddings. On the Leaf-B release, AugLeak's average precision is 0.76 against 0.20 for the embedding baseline. Splitting by its groups cuts the leftover accuracy overstatement from +7.7 to +1.1 points.
-- **Dataset audits:** six public collections, with the top-ranked pairs checked by eye. 147 pairs from PlantDoc, brain MRI, CIFAR-10 and COVID-CXR were judged a second time, blind (93.7% agreement, Cohen's κ = 0.81). The audits found:
+- **Dataset audits:** seven public collections, checked on their official splits. The 147 top-ranked PlantDoc, brain-MRI, CIFAR-10 and COVID-CXR pairs were judged by eye, blind and shuffled with 42 lower-ranked controls; the leaf releases are checked against their own file numbering. The audits found:
   - at least 32% of a brain-MRI benchmark's test images are copies of training images, including 88 byte-identical files
-  - 8.9% of PlantDoc's test set is compromised, some of it filed under another label
-  - an image-level split of a COVID-19 chest X-ray collection overstates accuracy by 5.6 points
+  - 10.6% of PlantDoc's test set is compromised, some of it filed under another label
+  - an image-level split of a COVID-19 chest X-ray collection overstates accuracy by 5.6 points, and five radiographs are filed under two patient identifiers
   - 8% of Fruits-360 test images are nearby frames of a training video
-  - 2.7% of the CIFAR-10 test set is flagged
-  - two leaf-disease releases contain the same leaves photographed again (57 and 52 of the top 60 cross-source pairs)
+  - 2.7% of the CIFAR-10 test set is flagged, and 52 of the 60 top-ranked pairs are the same photograph
+  - two leaf-disease releases contain the same leaves photographed again (56 and 55 of the top 60 cross-source pairs join source numbers at most 5 apart)
+- **Full-resolution check:** on PlantDoc-Aug, the same edits applied to 2,342 PlantDoc field photographs at 160 pixels, a random split reports 97.9% (1-NN) where fresh photographs give 39.2%.
 
 <table>
 <tr>
@@ -82,7 +83,7 @@ The app also presents the research behind it, with interactive figures:
 <td width="50%"><img src="docs/screenshots/results.jpg" alt="Reported against true accuracy by backbone and edit strength" /></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/datasets.jpg" alt="Audits of six public datasets" /></td>
+<td width="50%"><img src="docs/screenshots/datasets.jpg" alt="Audits of seven public datasets" /></td>
 <td width="50%"><img src="docs/screenshots/inspect.jpg" alt="Pair inspector with the 28 transformed views" /></td>
 </tr>
 </table>

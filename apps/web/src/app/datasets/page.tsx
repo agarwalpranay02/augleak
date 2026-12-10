@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/paper/PaperNav";
-import { DATA } from "@/data/paper";
 import { fmtP } from "@/lib/format";
 import { share } from "@/lib/seo";
 import { AUDITS, SITE } from "@/lib/site";
@@ -16,14 +15,11 @@ type Ex = { test: string; train: string; cls: string; p: number; kind: string };
 
 export default function DatasetsPage() {
   const ex = examples as Record<string, Ex[]>;
-  const sj = DATA.second_judge;
   return (
     <>
       <PageTitle title="What AugLeak found in public datasets"
-        lede="The detector run on the official or customary splits of widely used image collections. Counts come from the paper's audit code; top-ranked pairs were inspected by eye, and the PlantDoc, brain MRI, CIFAR-10 and COVID-CXR pairs were judged a second time, blind.">
-        {sj && (
-          <p className="small mt-4">Agreement between the two judgements: <strong className="text-[var(--ink)]">{(100 * sj.agreement).toFixed(1)}%</strong> of {sj.decided} pairs, Cohen&apos;s κ = {sj.kappa.toFixed(2)}. All pairs and both judgements are <a className="underline" href={`${SITE.github}/tree/main/research/results`} target="_blank" rel="noreferrer">in the repository</a>.</p>
-        )}
+        lede="The detector run on the official or customary splits of widely used image collections. Counts come from the paper's audit code; the 147 top-ranked PlantDoc, brain MRI, CIFAR-10 and COVID-CXR pairs were judged by eye, blind and shuffled with 42 lower-ranked controls; the leaf releases are checked against their own file numbering.">
+        <p className="small mt-4">All pairs and judgements are <a className="underline" href={`${SITE.github}/tree/main/research/results`} target="_blank" rel="noreferrer">in the repository</a>.</p>
         <nav aria-label="Datasets" className="mt-6 flex flex-wrap gap-2">
           {AUDITS.map((a) => <a key={a.id} href={`#${a.id}`} className="btn btn-sm btn-line">{a.short}</a>)}
         </nav>

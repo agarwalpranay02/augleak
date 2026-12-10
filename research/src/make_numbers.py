@@ -179,13 +179,18 @@ import csv, sys as _s
 _s.path.insert(0, "src")
 aud_rows = []
 for nm, lab in (("leafA", "Leaf-A"), ("leafB", "Leaf-B")):
-    f = f"{RES}/repeats_{nm}_manual.json"
+    f = f"{RES}/repeats_{nm}.json"
     if os.path.exists(f):
-        man = json.load(open(f))["pairs"]; rep = json.load(open(f"{RES}/repeats_{nm}.json"))
-        yes = sum(q["same_leaf"] for q in man)
-        M[f"numRep{nm[-1]}yes"] = str(yes); M[f"numRep{nm[-1]}linked"] = str(rep["linked"]["0.01"])
+        rep = json.load(open(f))
+        M[f"numRep{nm[-1]}linked"] = str(rep["linked"]["0.01"])
+        # evidence from the releases' own numbering: source numbers of the 60 top-ranked cross-source pairs (src/leaf_numbering.py)
+        ver = "numbering"
+        if os.path.exists(f"{RES}/leaf_numbering.json"):
+            ln = json.load(open(f"{RES}/leaf_numbering.json"))[nm]
+            M[f"numRep{nm[-1]}near"] = str(ln["within_5"]); M[f"numRep{nm[-1]}median"] = f"{ln['median']:g}"
+            ver = f"numbering, {ln['within_5']}/{ln['n_pairs']}"
         aud_rows.append((lab, f"{rep['n_sources']} sources", "repeat shots of one leaf filed as different sources",
-                         f"{rep['linked']['0.01']} linked", f"{yes}/60 confirmed"))
+                         f"{rep['linked']['0.01']} linked", ver))
         aud_rows.append((lab, "", "source photo filed under two classes", f"{len(rep['exact_cross_class_sources'])}", "byte-identical"))
 pdm = f"{RES}/plantdoc_manual.json"
 if os.path.exists(pdm):
@@ -194,7 +199,7 @@ if os.path.exists(pdm):
     rows_pd = list(csv.DictReader(open("data/manifests/plantdoc.csv")))
     labs = sorted({r["label"] for r in rows_pd}); y = np.array([labs.index(r["label"]) for r in rows_pd])
     sp = np.array([r["split"] for r in rows_pd]); tr = np.where(sp == "train")[0]; te = np.where(sp == "test")[0]
-    F = np.load(f"features/plantdoc_effnet_b0_160.npz")["feat"].astype(np.float32)
+    F = np.load("features/" + sorted(x for x in os.listdir("features") if x.startswith("plantdoc_mobilenetv3_"))[0])["feat"].astype(np.float32)
     c = linear_probe(F[tr], y[tr], F[te]) == y[te]
     path2k = {rows_pd[i]["path"]: k for k, i in enumerate(te)}
     dup = np.zeros(len(te), bool)
@@ -204,17 +209,26 @@ if os.path.exists(pdm):
     M["numPDyes"] = str(len(yes)); M["numPDtotal"] = pct((len(yes) + n_cross) / len(te), 1)
     M["numPDaccDup"] = pct(c[dup].mean()); M["numPDaccRest"] = pct(c[~dup].mean())
     aud_rows.append(("PlantDoc", "236 test", "test image in train with another label", str(n_cross), "byte-identical"))
-    aud_rows.append(("PlantDoc", "", "test photograph also in train (same label)", str(len(yes)), "13/40 top pairs"))
+    aud_rows.append(("PlantDoc", "", "test photograph also in train (same label)", str(len(yes)), f"{len(yes)}/{len(man)} top pairs"))
 cvm = f"{RES}/covid_manual.json"
 if os.path.exists(cvm):
     aud_rows.append(("COVID-CXR", "699 images", "images sharing a patient with another image", "437", "metadata"))
-    aud_rows.append(("COVID-CXR", "", "same radiograph under two patient ids", "3 pairs", "3/6 top pairs"))
+    cvp = {}
+    for q in json.load(open(cvm))["pairs"]:
+        cvp[tuple(sorted((q["a"], q["b"])))] = (q["same_radiograph"], tuple(sorted((q["pa"], q["pb"]))))
+    n_same = sum(v[0] for v in cvp.values()); n_idpairs = len({v[1] for v in cvp.values() if v[0]})
+    M.update(numCovidTop=str(len(cvp)), numCovidSame=str(n_same), numCovidIdPairs=str(n_idpairs))
+    aud_rows.append(("COVID-CXR", "", "radiograph filed under two patient ids", str(n_same), f"{n_same}/{len(cvp)} top pairs"))
 c10 = f"{RES}/audit_cifar10.json"
 if os.path.exists(c10):
     A = json.load(open(c10)); man = f"{RES}/cifar10_manual.json"
     if os.path.exists(man):
         mm = json.load(open(man)); yes = sum(q["near_duplicate"] for q in mm["pairs"])
-        M["numCifarText"] = mm["text"]
+        F1, F3c = A["flags"]["0.01"], A["flags"]["0.001"]
+        uns = sum(q.get("author_judgement") == "unsure" for q in mm["pairs"])
+        M["numCifarText"] = (f"AugLeak flags {F3c['n_flagged']} CIFAR-10 test images ({pct(F3c['frac_test_flagged'], 1)}) at $\\alpha=10^{{-3}}$ and {F1['n_flagged']} at $\\alpha=10^{{-2}}$, "
+                             f"against the $3.3\\%$ that \\citet{{barz2020cifair}} found with learned retrieval and manual inspection; the judging author found {yes} of the ${len(mm['pairs'])}$ top-ranked pairs "
+                             f"to be the same photograph, and 1-NN scores {pct(F3c['acc_1nn_flagged'], 1)} on the {F3c['n_flagged']} flagged images against {pct(F3c['acc_1nn_clean'], 1)} on the rest.")
         aud_rows.append(("CIFAR-10", "10,000 test", "test image near-duplicated in train", f"{A['flags']['0.001']['n_flagged']} flagged", f"{yes}/{len(mm['pairs'])} top pairs"))
 bt = f"{RES}/audit_braintumor.json"
 if os.path.exists(bt):
@@ -236,13 +250,21 @@ if os.path.exists(bt):
     aud_rows.append(("Brain MRI", "", "test slice near-duplicated in train", f"{F2['n_flagged'] - A['exact_test_in_train_same']} flagged", f"{yes}/{len(mm)} top pairs"))
 fr = f"{RES}/audit_fruits360.json"
 if os.path.exists(fr):
-    A = json.load(open(fr)); mm = json.load(open(f"{RES}/fruits360_manual.json"))["pairs"]; yes = sum(q["same_object"] for q in mm)
+    A = json.load(open(fr))
+    # evidence from file names: a flagged test frame and its best training match come from the same capture sequence
+    import re as _re, statistics as _st
+    def _seq(pth):
+        m_ = _re.match(r"^(.*?)(\d+)_100\.jpg$", os.path.basename(pth)); return (os.path.dirname(pth).split("/")[-1], m_.group(1), int(m_.group(2))) if m_ else (pth, None, None)
+    mm = [q for q in A["top_pairs"] if q["p"] < 1e-3]
+    same_seq = [q for q in mm if _seq(q["test"])[:2] == _seq(q["train"])[:2] and _seq(q["test"])[2] is not None]
+    yes = len(same_seq); M["numFRgap"] = str(int(_st.median(abs(_seq(q["test"])[2] - _seq(q["train"])[2]) for q in same_seq))) if same_seq else "--"
     M.update(numFRntest=f"{A['n_test']:,}".replace(",", "{,}"), numFRflag=str(A["flags"]["0.001"]["n_flagged"]), numFRflagPct=pct(A["flags"]["0.001"]["frac_test_flagged"]),
              numFRyes=f"{yes}/{len(mm)}", numFRacc=pct(A["acc_lp_all"], 1))
-    aud_rows.append(("Fruits-360", f"{A['n_test']:,} test", "test frame of the same fruit, same capture sequence", f"{A['flags']['0.001']['n_flagged']} flagged", f"{yes}/{len(mm)} sampled pairs"))
-with open(f"{P}/tables/audit.tex", "w") as f:
-    f.write("\\begin{table}[t]\n\\centering\\small\n\\setlength{\\tabcolsep}{4pt}\n\\caption{\\textbf{Audit findings.} Counts of flagged items and how they were verified (byte identity, metadata, or our inspection of the top-ranked candidate pairs).}\n\\label{tab:audit}\n")
-    f.write("\\begin{tabular}{@{}llp{5.2cm}rl@{}}\n\\toprule\nrelease & size & finding & count & verified \\\\\n\\midrule\n")
+    aud_rows.append(("Fruits-360", f"{A['n_test']:,} test", "test frame of the same fruit, same capture sequence", f"{A['flags']['0.001']['n_flagged']} flagged", f"file names, {yes}/{len(mm)}"))
+with open(f"{P}/tables/audit_neurips.tex", "w") as f:
+    f.write("\\begin{table}[h]\n\\centering\\small\n\\setlength{\\tabcolsep}{4pt}\n\\caption{\\textbf{Audit findings.} Counts of flagged items and how they were verified: "
+            "byte identity, metadata, file names or numbering (top-ranked pairs whose source numbers differ by at most 5), or the author's inspection of the top-ranked candidate pairs.}\n\\label{tab:audit}\n")
+    f.write("\\begin{tabular}{@{}ll>{\\raggedright\\arraybackslash}p{4.6cm}rl@{}}\n\\toprule\nrelease & size & finding & count & verified \\\\\n\\midrule\n")
     for r in aud_rows:
         f.write(" & ".join(r) + " \\\\\n")
     f.write("\\bottomrule\n\\end{tabular}\n\\end{table}\n")
@@ -336,7 +358,7 @@ if FT:
         cr, mr = ms(rr["random"], "acc"); cg, mg = ms(rr["group"], "acc")
         fr, mfr = ms(rr["random"], "fresh_acc"); fg, mfg = ms(rr["group"], "fresh_acc")
         rows_.append((lab, an, cr, cg, fr, fg, str(nseeds)))
-        key = {"cifar-aug-medium-k8": "CMed", "cifar-aug-weak-k8": "CWeak", "leafB": "LeafB"}[ds] + ("Eff" if arch == "effnet_b0" else "")
+        key = {"cifar-aug-medium-k8": "CMed", "cifar-aug-weak-k8": "CWeak", "leafB": "LeafB"}[ds] + {"effnet_b0": "Eff", "clip_b32_vit": "Vit"}.get(arch, "")
         M[f"numFt{key}Random"] = f"{mr:.1f}\\%"; M[f"numFt{key}Group"] = f"{mg:.1f}\\%"
         if mfr is not None:
             M[f"numFt{key}RandomFresh"] = f"{mfr:.1f}\\%"

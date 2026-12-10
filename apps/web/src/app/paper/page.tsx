@@ -16,7 +16,7 @@ const PARTS = [
   { href: "/paper/theory", title: "Theory", text: "Why a random split of a pre-augmented release is almost all exposure, why pairwise de-duplication cannot remove it, and what the reported number really weighs. Three propositions, each with a calculator." },
   { href: "/paper/results", title: "Results", text: "How far the reported accuracy moves, in both directions, across edit strength, copies per photograph, data size, classifier and backbone, including a CLIP foundation model and fine-tuning." },
   { href: "/paper/detector", title: "Detector", text: "AugLeak against perceptual hashing, ImageNet, invariant and CLIP embeddings on releases with known groups, its calibration, and which evaluation protocol to use without metadata." },
-  { href: "/datasets", title: "Dataset audits", text: "Six public collections: brain MRI, PlantDoc, COVID-19 radiographs, Fruits-360, CIFAR-10 and two leaf-disease releases, with example pairs and how each finding was checked." },
+  { href: "/datasets", title: "Dataset audits", text: "Seven public collections: brain MRI, PlantDoc, COVID-19 radiographs, Fruits-360, CIFAR-10 and two leaf-disease releases, with example pairs and how each finding was checked." },
 ];
 
 export default function PaperPage() {
@@ -47,7 +47,7 @@ export default function PaperPage() {
           <h2 className="head head-m mt-12">What is new, and what is not</h2>
           <div className="prose-site mt-4 measure">
             <p>That augmenting a dataset before splitting it inflates scores is known, and exact duplicates in public brain-MRI benchmarks were reported concurrently by Vangala et al. (2026), with the same 22.3% byte-identical share this study measures. The paper&apos;s contributions are the exposure and fragmentation results, the measurement of an error that can take either sign, the finding that inflation is carried by close copies, and a detector whose operating point is an error rate rather than a threshold.</p>
-            <p><strong>Limits.</strong> Heads are linear probes and nearest neighbours on frozen backbones, including a CLIP ViT-B/32, plus a small fine-tuning study of convolutional networks; large transformers were not fine-tuned. The detector&apos;s false-link rate is approximate and depends on its views and on the number of classes. No detector tested recovers complete groups. 147 inspected pairs from PlantDoc, brain MRI, CIFAR-10 and COVID-CXR were judged a second time, blind, by the author (93.7% agreement, Cohen&apos;s κ = 0.81).</p>
+            <p><strong>Limits.</strong> Heads are mostly linear probes and nearest neighbours on frozen backbones, including a CLIP ViT-B/32, plus a fine-tuning study of convolutional networks; the controlled benchmarks use 32-pixel (CIFAR-Aug) and 160-pixel (PlantDoc-Aug) images. The detector&apos;s false-link rate is approximate and depends on its views and on the number of classes. No detector tested recovers complete groups, and Corollary 1 shows why that matters: the inflation a detected-group split leaves grows with the share of test images in fragmented groups. Audit pairs were judged blind by one author, and only top-ranked candidates were inspected, so confirmed counts are lower bounds.</p>
           </div>
         </div>
 

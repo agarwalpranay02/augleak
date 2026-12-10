@@ -49,7 +49,7 @@ Weights: put the timm ImageNet weights and the open_clip LAION-400M weights in `
 
 Foundation-model check: `AUGLEAK_SHORT=1 python src/exp_inflation.py --what cifar --backbone clip_b32 --seeds 3` and `python src/exp_detect.py --name cifaraug10-medium --methods inv,all --emb clip_b32` (also `weak`, `strong`); the audits pick up CLIP features automatically.
 
-Second judge: `results/second_judge_key.json` lists the inspected pairs (and lower-ranked controls) in the order they were shown, blind; `results/second_judge_answers.json` holds the second judgement; `src/make_numbers_fm.py` computes the agreement.
+Audit judgements: `results/author_judgements_key.json` lists the top-ranked PlantDoc, brain-MRI, CIFAR-10 and COVID-CXR pairs and the lower-ranked controls in the order they were shown; `results/author_judgements_answers.json` holds the author's judgement of each (same / different / unsure), and the `*_manual.json` files carry these judgements in the form the scripts read. `python src/plantdoc_confirmed.py mobilenetv3 effnet_b0 clip_b32` scores the probes on the PlantDoc copies the author confirmed (`results/plantdoc_confirmed_probes.json`). For the leaf releases, `python src/leaf_numbering.py` measures how far apart, in each release's numbering, the source photographs of the top-ranked cross-source pairs are (`results/leaf_numbering.json`).
 
 
 Raw datasets go inside this folder, one folder per dataset as named in `src/manifests.py` (symlinks are fine); timm weights under `weights/` (or set `AUGLEAK_WEIGHTS`). `run_extract.sh`, `run_detect.sh` and the other `run_*.sh` scripts run the experiments in order; set `PY` to choose the Python interpreter. Extracted features (about 600 MB) are not in the repository: `src/extract.py` rebuilds them.
@@ -66,15 +66,28 @@ src/exp_protocol.py      evaluation protocols without metadata                  
 src/exp_audit.py         PlantDoc / COVID-CXR / CIFAR-10 / brain MRI / Fruits-360 audits (Sec. 8, Tab. 10)
 src/exp_repeats.py       repeat shots of one object filed as different sources
 src/finetune.py          end-to-end fine-tuning study                              (App. F)
+src/plantdoc_aug.py      PlantDoc-Aug: full-resolution controlled release           (Sec. 3)
+src/leaf_numbering.py    source-number distance of top-ranked leaf pairs            (Sec. 7)
+src/plantdoc_confirmed.py probes on the PlantDoc copies confirmed by eye           (Sec. 7)
+src/rater_agreement.py   agreement between a second rater and the judging author
 src/fig_*.py, src/make_numbers.py, src/make_numbers_fm.py   every figure, table and in-text number
 ```
 
-`make_figures.sh` regenerates every figure (`output/figs/`), table (`output/tables/`) and in-text number (`output/numbers.tex`) from `results/`; nothing in the paper is typed by hand. `results/superseded/` keeps exploratory runs that the paper only mentions (the earlier three-class CIFAR-Aug subset, Appendix B).
+`make_figures.sh` regenerates every figure (`output/figs/`), table (`output/tables/`) and in-text number (`output/numbers.tex`) from `results/`; every number in the paper comes from these files. `results/superseded/` keeps exploratory runs that the paper only mentions (the earlier three-class CIFAR-Aug subset, Appendix B).
 
-Figures are drawn 5.5 in wide; set `AUGLEAK_COL2=6.5` for a 6.5 in text width. Manual judgements of candidate duplicate pairs are in `results/*_manual.json`.
+Figures are drawn 5.5 in wide; set `AUGLEAK_COL2=6.5` for a 6.5 in text width. Judgements of candidate duplicate pairs are in `results/*_manual.json` and `results/author_judgements_*.json`.
 
 Datasets: CIFAR-10 images (github.com/YoongiKim/CIFAR-10-images), PlantDoc (github.com/pratikkayal/PlantDoc-Dataset), COVID-19 image data collection (github.com/ieee8023/covid-chestxray-dataset), Brain Tumor Classification MRI (github.com/SartajBhuvaji/Brain-Tumor-Classification-DataSet), Fruits-360 (github.com/Horea94/Fruit-Images-Dataset, 15 classes), and two public leaf releases (named in the camera-ready version).
 
 ## Licence
 
 See [`../LICENSE`](../LICENSE). Datasets keep their own licences.
+
+## Second rater
+
+A second rater judges the pairs in `results/author_judgements_key.json` without opening `results/author_judgements_answers.json`, saves answers in the same format, and runs `python src/rater_agreement.py their_answers.json`. The script prints raw agreement and Cohen's kappa and writes `output/rater2.tex`.
+
+## PlantDoc-Aug
+
+    for s in weak medium strong; do for b in mobilenetv3 effnet_b0; do python src/plantdoc_aug.py --backbone $b --strength $s; done; done
+    python src/make_plantdoc_aug.py

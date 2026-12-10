@@ -39,7 +39,7 @@ export const PAPER = {
   year: 2026,
   status: "Manuscript under submission. A preprint link will be added here.",
   abstract:
-    "Many public image datasets are released already augmented: each photograph is shipped together with rotated, flipped, recoloured and filtered copies, and nothing records which files belong together. We study what a random train/test split of such a release measures. If each photograph appears in k versions and a fraction ρ of the images is held out, a test image has a version in training with probability ≈ 1 − ρ^(k−1) (99.2% at k = 4), so the reported accuracy is almost entirely an accuracy on photographs the model has seen. On a controlled release built from CIFAR-10, where fresh photographs give the truth, a random split overstates accuracy by up to 38 points, and with strong edits it understates it, because the test images are distorted; a frozen CLIP ViT-B/32 trained on 400 million images shows the same pattern. We prove that splitting by detected near-duplicate groups leaves test images exposed unless groups are recovered completely, since a group cut into m pieces still leaks with probability 1 − ρ^(m−1); yet inflation is concentrated on test images whose closest training copy is close in the model's own representation, so incomplete groups can still remove most of it. We introduce AugLeak, a metadata-free detector of hidden copies with an approximately calibrated error rate, built from a filter-robust structure view, transform search, hubness correction and an extreme-value null derived from class labels. On two real releases with known groups it has the highest average precision of the methods we tested, and splitting by its groups removes most of the inflation when its views match the edits. An audit of six public collections finds repeat shots filed as independent photographs, test images duplicated in training (some under another label), radiographs filed under two patient identifiers, and a brain-MRI benchmark in which at least 32% of test images are copies of training images.",
+    "Many public image datasets are released already augmented: each photograph is shipped together with rotated, flipped, recoloured and filtered copies, and nothing records which files belong together. We study what a random train/test split of such a release measures. If each photograph appears in k versions and a fraction ρ of the images is held out, a test image has a version in training with probability ≈ 1 − ρ^(k−1) (99.2% at k = 4), so the reported accuracy is almost entirely an accuracy on photographs the model has seen. On a controlled release built from CIFAR-10, where fresh photographs give the truth, a random split overstates accuracy by up to 38 points, and with strong edits it understates it, because the test images are distorted; a frozen CLIP ViT-B/32 trained on 400 million images shows the same pattern. We prove that splitting by detected near-duplicate groups leaves test images exposed unless groups are recovered completely, since a group cut into m pieces still leaks with probability 1 − ρ^(m−1); yet inflation is concentrated on test images whose closest training copy is close in the model's own representation, so incomplete groups can still remove most of it. We introduce AugLeak, a metadata-free detector of hidden copies with an approximately calibrated error rate, built from a filter-robust structure view, transform search, hubness correction and an extreme-value null derived from class labels. On two real releases with known groups it has the highest average precision of the methods we tested, and splitting by its groups removes most of the inflation when its views match the edits. An audit of seven public collections finds repeat shots filed as independent photographs, test images duplicated in training (some under another label), radiographs filed under two patient identifiers, and a brain-MRI benchmark in which at least 32% of test images are copies of training images.",
 } as const;
 
 export interface Audit {
@@ -56,10 +56,10 @@ export const AUDITS: Audit[] = [
     headline: "32%", headlineText: "of the official test set is confirmed to be copies of training images",
     findings: [
       "88 of the 394 test images (22%), all labelled no tumour, are byte-identical to training images.",
-      "AugLeak flags 200 test images (51%) at α = 10⁻²; all 40 top-ranked non-identical pairs show the same MRI slice. Flagged is not the same as confirmed: the confirmed share is at least 32%.",
+      "AugLeak flags 200 test images (51%) at α = 10⁻²; the judging author found that all 40 top-ranked non-identical pairs show the same MRI slice. Flagged is not the same as confirmed: the confirmed share is at least 32%.",
       "A linear probe scores 99% on flagged test images and 60% on the rest (CLIP ViT-B/32: 99% and 57%).",
     ],
-    verified: "Byte identity, plus 40 inspected pairs judged twice",
+    verified: "Byte identity, plus 40 top-ranked pairs inspected blind",
     note: "A concurrent audit (Vangala et al., 2026) reports the same 22.3% byte-identical share. Hubness correction buried three quarters of the verbatim copies inside the near-blank no-tumour class, which is why AugLeak links byte-identical files unconditionally.",
     examples: true,
   },
@@ -67,13 +67,13 @@ export const AUDITS: Audit[] = [
     id: "plantdoc", name: "PlantDoc", short: "PlantDoc",
     source: "Singh et al., CoDS-COMAD 2020", url: "https://github.com/pratikkayal/PlantDoc-Dataset",
     licence: "CC BY 4.0", split: "Official train / test", size: "2,342 train · 236 test · 28 classes",
-    headline: "8.9%", headlineText: "of the official test set is compromised",
+    headline: "10.6%", headlineText: "of the official test set is compromised",
     findings: [
       "8 test images (3.4%) are byte-identical to a training image filed under a different label.",
-      "Among the 40 top-ranked same-class pairs, 13 more test photographs (5.5%) also appear in training, often re-cropped or re-watermarked.",
-      "A linear probe scores 92% on these and 48% on the rest of the test set.",
+      "Among the 40 top-ranked same-class pairs, 17 more test photographs (7.2%) also appear in training, often re-cropped or re-watermarked.",
+      "A linear probe on MobileNetV3 features scores 88% on these 17 and 48% on the rest of the test set (CLIP ViT-B/32: 82% and 55%).",
     ],
-    verified: "Byte identity, plus 40 inspected pairs judged twice",
+    verified: "Byte identity, plus 40 top-ranked pairs inspected blind",
     examples: true,
   },
   {
@@ -84,9 +84,9 @@ export const AUDITS: Audit[] = [
     findings: [
       "62.5% of frontal radiographs share a patient with another image.",
       "An image-level split overstates patient-level accuracy by 5.6 points (linear probe, EfficientNet-B0) and 6.2 points with CLIP.",
-      "Patient identifiers are not complete groups either: three radiographs are filed under two patient identifiers.",
+      "Patient identifiers are not complete groups either: of the 7 top-ranked cross-patient pairs, 5 are one radiograph filed under two patient identifiers (4 pairs of identifiers); for two of these pairs the collection\u2019s own metadata names the same source case.",
     ],
-    verified: "Metadata, plus inspected cross-patient pairs",
+    verified: "Metadata, plus 7 top-ranked cross-patient pairs inspected blind",
     examples: true,
   },
   {
@@ -99,7 +99,7 @@ export const AUDITS: Audit[] = [
       "Every flagged pair comes from the same capture sequence of one rotating fruit, a median of six frames apart.",
       "Here the leak does not change the score: the task is saturated, and a linear probe exceeds 99.9% on flagged and unflagged images alike.",
     ],
-    verified: "40 sampled pairs inspected",
+    verified: "File names: every flagged pair is the same capture sequence",
     examples: true,
   },
   {
@@ -109,23 +109,23 @@ export const AUDITS: Audit[] = [
     headline: "2.7%", headlineText: "of test images flagged at α = 10⁻²",
     findings: [
       "AugLeak flags 274 test images at α = 10⁻² and 118 at α = 10⁻³, against the 3.3% that Barz and Denzler (2020) found with learned retrieval and manual inspection.",
-      "55 of the 60 top-ranked pairs are near-duplicates: re-crops, recolourings and grayscale copies.",
+      "52 of the 60 top-ranked pairs are the same photograph: re-crops, recolourings and grayscale copies.",
       "1-NN scores 94.9% on images flagged at α = 10⁻³ and 73.2% on the rest.",
     ],
-    verified: "60 inspected pairs judged twice",
+    verified: "60 top-ranked pairs inspected blind",
     examples: true,
   },
   {
     id: "leaf", name: "Two public leaf-disease releases", short: "Leaf-A, Leaf-B",
     source: "Unnamed during review", url: "",
     licence: "As stated by their creators", split: "Released with 15–16 versions per photograph", size: "9,000 and 13,600 images · 3 classes each",
-    headline: "57/60", headlineText: "top cross-source pairs are the same leaf, photographed again",
+    headline: "56/60", headlineText: "top cross-source pairs join neighbouring source numbers: repeat shots of one leaf",
     findings: [
       "Distinct source photographs are often the same physical leaf shot again moments later, so even a split by file-name group leaks.",
       "AugLeak links 113 of Leaf-A's 600 and 117 of Leaf-B's 850 sources to another source at α = 10⁻².",
       "In each release one source photograph appears, with all its copies, under two different classes.",
     ],
-    verified: "60 inspected pairs per release",
+    verified: "The releases\u2019 own file numbering (56/60 and 55/60 pairs at most 5 numbers apart)",
     examples: false,
   },
 ];

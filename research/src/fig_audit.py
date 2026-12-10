@@ -1,4 +1,4 @@
-"""Figure: examples found by the audit (all pairs verified by inspection)."""
+"""Figure: examples found by the audit."""
 import json, os, sys, csv, hashlib
 import numpy as np, matplotlib.pyplot as plt
 from PIL import Image, ImageOps
@@ -20,7 +20,8 @@ def short(lbl):
 
 def main():
     blocks = []
-    rA = [q for q in json.load(open(f"{RES}/repeats_leafA_manual.json"))["pairs"] if q["same_leaf"]]
+    # the top-ranked cross-source pair, and the top-ranked one from the healthy class (rank 6)
+    rA = json.load(open(f"{RES}/repeats_leafA_shown.json"))
     blocks.append(("a   Leaf-A: repeat shots", [(rA[0]["a"], rA[0]["b"], f"source {os.path.basename(rA[0]['a']).split('_')[1]}", f"source {os.path.basename(rA[0]['b']).split('_')[1]}"), (rA[6]["a"], rA[6]["b"], f"source {os.path.basename(rA[6]['a']).split('_')[1]}", f"source {os.path.basename(rA[6]['b']).split('_')[1]}")]))
     pd = [q for q in json.load(open(f"{RES}/plantdoc_manual.json"))["pairs"] if q["same_photo"]]
     rows = list(csv.DictReader(open("data/manifests/plantdoc.csv")))

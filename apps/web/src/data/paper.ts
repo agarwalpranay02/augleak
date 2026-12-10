@@ -19,7 +19,6 @@ export interface PaperData {
   protocols: ProtRow[];
   audits: Record<string, Record<string, unknown>>;
   finetune: FtRow[];
-  second_judge?: { pairs: number; decided: number; agreement: number; kappa: number };
 }
 
 export const DATA = raw as unknown as PaperData;

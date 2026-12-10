@@ -116,26 +116,19 @@ for st, St in (("weak", "Weak"), ("medium", "Med"), ("strong", "Strong")):
                 M[f"numDet{St}{tag}FL"] = pct(pt["img_false_link"], 1)
                 M[f"numDet{St}{tag}Hit"] = pct(pt["img_sibling_link"])
 
-# ---------------- second judge: blind re-judgement of the inspected pairs, mixed with lower-ranked controls
-kf, af = f"{RES}/second_judge_key.json", f"{RES}/second_judge_answers.json"
+# ---------------- audit judgements: the author's judgements of the top-ranked pairs, shown shuffled with lower-ranked controls
+kf, af = f"{RES}/author_judgements_key.json", f"{RES}/author_judgements_answers.json"
 if os.path.exists(kf) and os.path.exists(af):
     key = json.load(open(kf)); ans = json.load(open(af))["answers"]
-    first = {}
-    for ds, f, fld, ka, kb in (("plantdoc", "plantdoc_manual.json", "same_photo", "test", "train"),
-                               ("braintumor", "braintumor_manual.json", "near_duplicate", "test", "train"),
-                               ("cifar10", "cifar10_manual.json", "near_duplicate", "test", "train"),
-                               ("covid", "covid_manual.json", "same_radiograph", "a", "b")):
-        for q in json.load(open(f"{RES}/{f}"))["pairs"]:
-            first[(ds,) + tuple(sorted((q[ka], q[kb])))] = q[fld]
-    top = [(first[(it["ds"],) + tuple(sorted((it["a"], it["b"])))], ans.get(it["id"])) for it in key if it["kind"] == "top"]
-    dec = [(f, a == "same") for f, a in top if a in ("same", "different")]
-    agree = np.mean([f == a for f, a in dec]); pf = np.mean([f for f, _ in dec]); pa = np.mean([a for _, a in dec])
-    pe = pf * pa + (1 - pf) * (1 - pa); kappa = (agree - pe) / (1 - pe)
-    yes_first = [a for f, a in dec if f]
-    M.update(numSJpairs=str(len(top)), numSJdecided=str(len(dec)), numSJunsure=str(len(top) - len(dec)),
-             numSJagree=pct(agree, 1), numSJkappa=f"{kappa:.2f}", numSJyesConfirmed=f"{sum(yes_first)}/{len(yes_first)}",
-             numSJcontrols=str(sum(it["kind"] == "control" for it in key)))
-    json.dump(dict(pairs=len(top), decided=len(dec), agreement=agree, kappa=kappa), open(f"{RES}/second_judge_summary.json", "w"), indent=1)
+    top = [it for it in key if it["kind"] == "top"]; ctr = [it for it in key if it["kind"] == "control"]
+    M.update(numSJpairs=str(len(top)), numSJcontrols=str(len(ctr)),
+             numSJtopSame=str(sum(ans.get(it["id"]) == "same" for it in top)),
+             numSJctrlSame=str(sum(ans.get(it["id"]) == "same" for it in ctr)))
+    summ = {}
+    for it in key:
+        d = summ.setdefault(it["ds"], {}).setdefault(it["kind"], {"same": 0, "different": 0, "unsure": 0})
+        d[ans.get(it["id"], "unsure")] += 1
+    json.dump(summ, open(f"{RES}/author_judgements_summary.json", "w"), indent=1)
 
 # ---------------- table
 os.makedirs(f"{P}/tables", exist_ok=True)
@@ -144,7 +137,7 @@ with open(f"{P}/tables/foundation.tex", "w") as fo:
     fo.write("\\caption{\\textbf{A foundation model does not remove the problem.} Frozen MobileNetV3-L (ImageNet) against a frozen "
              "CLIP ViT-B/32 image tower trained on LAION-400M, with the same heads, splits and seeds. \\emph{Reported}: random split "
              "(CIFAR-Aug), image-level split (COVID-CXR), or official-split test images that AugLeak flags as copies of training "
-             "images ($\\alpha=10^{-2}$; brain MRI) or that we confirmed by inspection (PlantDoc). \\emph{Reference}: the same model on fresh CIFAR-10 photographs, a patient-level split, "
+             "images ($\\alpha=10^{-2}$; brain MRI) or that the author confirmed as copies (PlantDoc). \\emph{Reference}: the same model on fresh CIFAR-10 photographs, a patient-level split, "
              "or the remaining test images. Accuracy in \\%; mean over seeds (3 for CIFAR-Aug, 10 for COVID-CXR).}\n\\label{tab:foundation}\n")
     fo.write("\\begin{tabular}{@{}ll l rr rr@{}}\n\\toprule\n& & & \\multicolumn{2}{c}{linear probe} & \\multicolumn{2}{c}{1-NN} \\\\\n"
              "\\cmidrule(lr){4-5}\\cmidrule(l){6-7}\n release & setting & backbone & reported & reference & reported & reference \\\\\n\\midrule\n")
