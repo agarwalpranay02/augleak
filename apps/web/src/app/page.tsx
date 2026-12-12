@@ -96,11 +96,11 @@ export default function Home() {
           </div>
         </div>
         <div className="sheet p-6">
-          <p className="tiny">The paper</p>
+          <p className="tiny">Research</p>
           <h2 className="head head-m mt-2">{PAPER.title}</h2>
-          <p className="small mt-3">{PAPER.author}. {PAPER.status}</p>
+          <p className="small mt-3">{PAPER.status}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/paper" className="btn btn-line btn-sm">Read the summary</Link>
+            <Link href="/paper" className="btn btn-line btn-sm">Explore the experiments</Link>
             <Link href="/paper/theory" className="btn btn-line btn-sm">Try the theory</Link>
           </div>
         </div>

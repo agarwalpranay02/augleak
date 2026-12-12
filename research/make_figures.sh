@@ -1,10 +1,11 @@
-#!/bin/bash
-# Regenerate every figure, table and in-text number reported in the paper from results/.
-# Output goes to ./output (set AUGLEAK_OUT to change it).
-set -e
-PY=${PY:-python}
+#!/usr/bin/env bash
+set -euo pipefail
 cd "$(dirname "$0")"
-for f in fig_inflation fig_exploit fig_detect fig_audit; do $PY src/$f.py; done
-$PY src/make_numbers.py
-$PY src/make_numbers_fm.py
-echo "figures in ${AUGLEAK_OUT:-output}/figs, tables and numbers in ${AUGLEAK_OUT:-output}"
+PY="${PY:-python}"
+out="${AUGLEAK_OUT:-output}"
+export AUGLEAK_FIGDIR="$out/figs"
+mkdir -p "$AUGLEAK_FIGDIR" "$out/tables"
+"$PY" src/paper_tables.py "$out/tables"
+"$PY" src/fig_inflation.py
+"$PY" src/fig_paired.py "$AUGLEAK_FIGDIR/fig_paired.pdf"
+"$PY" src/fig_replication.py "$AUGLEAK_FIGDIR/fig_replication.pdf"

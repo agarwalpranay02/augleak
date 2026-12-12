@@ -1,14 +1,11 @@
 # AugLeak research code
 
-The research behind [augleak.vercel.app](https://augleak.vercel.app): the code and data recipes behind the paper **"Copies Across the Split: When Augmented Images Change Which Classifier Wins"**.
+This directory contains the public implementation, evaluation protocols and measurements for [AugLeak](https://augleak.vercel.app). Start with the saved results before downloading weights.
 
-Many public image datasets ship every photograph together with rotated, flipped, recoloured and filtered copies, and do not record which files belong together. A random train/test split of such a release puts a copy of almost every test image in the training set. This repository contains:
+    python src/paper_tables.py output/tables
+    python src/selection_summary.py results
 
-- `augleak_cli.py`, a command-line auditor that finds hidden copies without metadata and produces a leak-aware evaluation;
-- every experiment in the paper (CPU studies and RTX 3050 experiments), with its results in `results/`;
-- scripts for the paper's tables and figures.
-
-Generate the replication plot with python src/fig_replication.py output/fig_replication.pdf. Generate the other figures with `python src/fig_inflation.py` and `python src/fig_paired.py output/fig_paired.pdf`. For all eleven numerical tables run `python src/paper_tables.py output/tables`. See [GPU experiments](README_GPU.md) for the matched baselines, source recovery and original-image retrieval protocols.
+Both commands use the Python standard library. The first produces eleven tables. The second checks validation winners, test loss and removal counts for 1,260 records. Run bash make_figures.sh with the plotting dependencies installed for the three figures. See [GPU experiments](README_GPU.md) for feature extraction and hardware requirements.
 
 Run everything from this folder (`cd research`). The browser and API versions of the detector live in [`../apps/web/src/lib/engine`](../apps/web/src/lib/engine) and reproduce this code's results (see [`../apps/web/tests/parity.test.ts`](../apps/web/tests/parity.test.ts)).
 
@@ -41,7 +38,7 @@ Each image is compared with every other image of the same class in two pixel vie
 
 We standardise the scores at both endpoints and fit a Gumbel reference distribution to cross-class maxima. The detector combines tail scores with a Bonferroni correction. The CLI also links byte-identical files within class and flags label conflicts. A cross-class match can itself be a copy. Same-class backgrounds can create many false links, so a nominal threshold does not guarantee an error rate.
 
-## Reproducing the paper
+## Reproducing the benchmarks
 
 Weights: put the timm ImageNet weights and the open_clip LAION-400M weights in `weights/` (or set `AUGLEAK_WEIGHTS`). The CLIP files are the official open_clip GitHub release assets `vit_b_32-quickgelu-laion400m_e32-46683a32.pt` and `vit_b_16-laion400m_e32-55e67d44.pt`, saved without the hash suffix; `src/backbones.py` checks the hash on load.
 
@@ -68,10 +65,11 @@ src/plantdoc_aug.py      PlantDoc-Aug: full-resolution controlled release
 src/leaf_numbering.py    source-number distance of top-ranked leaf pairs
 src/plantdoc_confirmed.py probes on the PlantDoc copies confirmed by eye
 src/rater_agreement.py   agreement between a second rater and the judging author
-src/fig_*.py, src/make_numbers.py, src/make_numbers_fm.py   historical figures and summaries
+src/selection.py         validation filtering with separate test sources
+src/selection_summary.py check policy records and compute selection loss
+src/paper_tables.py      regenerate the eleven benchmark tables
 ```
 
-`make_figures.sh` regenerates the historical figures (`output/figs/`), table (`output/tables/`) and in-text number (`output/numbers.tex`) from `results/`; revised manuscript tables use src/paper_tables.py. `results/superseded/` keeps exploratory runs on the earlier three-class CIFAR-Aug subset.
 
 Figures are drawn 5.5 in wide; set `AUGLEAK_COL2=6.5` for a 6.5 in text width. Judgements of candidate duplicate pairs are in `results/*_manual.json` and `results/author_judgements_*.json`.
 

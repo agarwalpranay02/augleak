@@ -97,3 +97,16 @@ test("replication changes the leader with exposure and neighbourhood size", asyn
   await panel.getByRole("slider").press("Home");
   await expect(panel).toContainText("DINOv2 leads by 27.70 points");
 });
+
+test("research overview and model selection controls", async ({ page }) => {
+  await page.goto("/paper");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Testing for image leakage");
+  await expect(page.locator("main")).not.toContainText(/BibTeX|manuscript/i);
+  await page.goto("/paper/results#selection");
+  const panel = page.locator("#selection");
+  await expect(panel).toContainText("29.20");
+  await panel.getByLabel("Dataset").selectOption("Ridge gourd");
+  await expect(panel).toContainText("1.42");
+  await panel.getByLabel("Validation images with copies").selectOption("50");
+  await expect(panel).toContainText("1.75");
+});

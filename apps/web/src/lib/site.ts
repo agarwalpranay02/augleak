@@ -1,4 +1,4 @@
-/** Single source of truth for brand, links and the paper facts quoted on the site. */
+/** Single source of truth for brand, links and the experiment summaries. */
 export const SITE = {
   name: "AugLeak",
   tagline: "Find the test images your model has already seen",
@@ -18,7 +18,7 @@ export const SITE = {
 export const NAV = [
   { href: "/audit", label: "Audit", tab: true },
   { href: "/inspect", label: "Inspect", tab: true },
-  { href: "/paper", label: "Paper", tab: true },
+  { href: "/paper", label: "Research", tab: true },
   { href: "/datasets", label: "Datasets", tab: false },
   { href: "/docs", label: "Docs", tab: false },
   { href: "/install", label: "Install", tab: true },
@@ -33,13 +33,8 @@ export const PAPER_NAV = [
 ] as const;
 
 export const PAPER = {
-  title: "Copies Across the Split: When Augmented Images Change Which Classifier Wins",
-  author: "Pranay Agarwal",
-  affiliation: "Department of Computer Science and Engineering, Birla Institute of Technology Mesra, Ranchi, India",
-  year: 2026,
-  status: "Research manuscript · experimental results and code available",
-  abstract:
-    "On a random split of CIFAR photographs released in eight versions, a fully fine-tuned CLIP ViT-B/32 scores 98.85%. The same models average 87.03% on 3,000 held-out photographs. AugLeak measures how well pixel and learned descriptors recover the original photographs from their copies. On medium edits, SSCD reaches 0.914 average precision using cosine similarity. Combining it with pixel views gives 0.913, but only 41.2% of source groups are recovered exactly at a nominal threshold of 0.001. On 12,750 brinjal variants, the pixel detector reaches 0.732 average precision. The study reports which files were evaluated, whether an entire source stayed together and how far the reported accuracy moved.",
+  title: "Testing for image leakage",
+  status: "Interactive experiments and open-source tools",
 } as const;
 
 export interface Audit {
@@ -47,7 +42,7 @@ export interface Audit {
   headline: string; headlineText: string; findings: string[]; verified: string; note?: string; examples: boolean;
 }
 
-/** Findings of the public-dataset audits (Section 8 of the paper), worded as in the paper. */
+/** Findings of the public-dataset audits. */
 export const AUDITS: Audit[] = [
   {
     id: "brain-mri", name: "Brain Tumor Classification (MRI)", short: "Brain MRI",
