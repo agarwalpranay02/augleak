@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""augleak: find hidden augmented copies in an image dataset and evaluate without leakage.
+"""augleak: find hidden augmented copies in an image dataset and assess possible train/test leakage.
 
 Layout expected: one sub-folder per class (ImageFolder style), e.g. data/healthy/*.jpg, data/rust/*.jpg.
 
@@ -16,7 +16,7 @@ Layout expected: one sub-folder per class (ImageFolder style), e.g. data/healthy
       Writes a group-aware split (train.txt / test.txt) from the detected groups.
 
 Views: structure (blurred grey, transform search) and perceptual hash, each hubness-corrected and
-calibrated against a label-derived null (a copy never changes class). Memory grows as N^2; up to
+calibrated against a label-derived null (assuming consistent labels). Memory grows as N^2; up to
 ~6k images per call on an 8 GB machine.
 """
 import argparse, csv, hashlib, os, sys, time
@@ -160,8 +160,8 @@ def cmd_scan(a):
            f"- detected groups: {len(sizes)} (largest {sizes.max()}, median size of linked groups {k_med})",
            f"- byte-identical sets: {len(dups)} ({sum(len({c for _, c in v}) > 1 for v in dups)} with conflicting labels)",
            f"- predicted share of test images with a detected copy in train under a random 80/20 split: "
-           f"{np.mean([exposure(len(paths), n_tr, int(sizes[gid])) for gid in part]):.1%} (a lower bound)",
-           "", "Detected groups are a lower bound on the true grouping (copies that the detector cannot match stay separate).",
+           f"{np.mean([exposure(len(paths), n_tr, int(sizes[gid])) for gid in part]):.1%} (estimate from detected groups)",
+           "", "Detected groups may miss copies and link unrelated images. Check important matches manually.",
            f"Elapsed: {time.time() - t:.0f}s"]
     open(f"{a.out}/report.md", "w").write("\n".join(rep) + "\n"); print("\n".join(rep))
 
@@ -190,9 +190,9 @@ def cmd_test(a):
             w.writerow([te[k][0], te[k][1], tr[int(arg[k])][0], f"{float(best[k]):.3g}"])
     open(f"{a.out}/clean_test.txt", "w").write("\n".join(te[k][0] for k in np.where(~flag)[0]) + "\n")
     rep = [f"# augleak test", "", f"- train {len(tr)}, test {len(te)}",
-           f"- test images with a copy in train (alpha={a.alpha}): {flag.sum()} ({flag.mean():.1%})",
+           f"- test images with a candidate training match (alpha={a.alpha}): {flag.sum()} ({flag.mean():.1%})",
            f"- test images byte-identical to a train image with a different label: {len(cross)}",
-           f"- clean test set: {(~flag).sum()} images (clean_test.txt). Report accuracy on it, and its size."]
+           f"- unflagged test set: {(~flag).sum()} images (clean_test.txt). Missed copies may remain. Report its size alongside accuracy."]
     open(f"{a.out}/report.md", "w").write("\n".join(rep) + "\n"); print("\n".join(rep))
 
 

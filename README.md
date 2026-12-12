@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Find the test images your model has already seen.</b><br />
-  AugLeak checks an image dataset for flipped, rotated, cropped and filtered copies that ended up on both sides of a train/test split. It works from the pixels alone, runs entirely on your device and reports every copy with a p-value.
+  AugLeak checks an image dataset for flipped, rotated, cropped and filtered copies that ended up on both sides of a train/test split. The browser checks pixels and class labels on your device, then shows likely matches for review.
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 
 Many public image datasets are released already augmented. Each photograph comes with rotated, flipped, recoloured and filtered copies, and nothing in the file list says which files belong together. Split such a release at random and almost every test image has a copy in training: with 4 versions per photograph and a 20% test set, **99.2%** of test images do. The test score then gives little weight to photographs from unseen sources.
 
-How much that matters, measured on a controlled release where fresh photographs give the true answer:
+We evaluated each CIFAR-Aug model on its random test split and on 3,000 held-out CIFAR-10 images.
 
 | CIFAR-Aug model (medium edits) | Reported on a random split | On fresh photographs |
 |---|---|---|
@@ -71,15 +71,15 @@ The brinjal v2 release contains 850 original photographs in addition to the vari
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/audit.jpg" alt="Audit result: 29 of 75 test images have a copy in training" /></td>
+<td width="50%"><img src="docs/screenshots/audit.jpg" alt="Audit result: 29 of 75 test images have a potential training match" /></td>
 <td width="50%"><img src="docs/screenshots/pair.jpg" alt="A test image next to its training copy, with p-value and the matching transform" /></td>
 </tr>
 </table>
 
-- **Check a split.** Drop a training folder and a test folder (one sub-folder per class), or ZIP files of them. AugLeak lists every test image that has a copy in training. Each one is shown next to its copy, with a blend slider, the matching transform and a p-value. You can switch the false-link rate (α = 10⁻², 10⁻³, 10⁻⁴) and the list updates instantly.
+- **Check a split.** Drop a training folder and a test folder (one sub-folder per class), or ZIP files of them. AugLeak lists flagged test images. Each one is shown next to its closest training match, with a blend slider, the matching transform and a p-value. You can switch the link threshold (α = 10⁻², 10⁻³, 10⁻⁴) and the list updates instantly.
 - **Find copy groups before you split.** Give it one folder and it links the copies into groups. It then downloads a train/test split with a fixed seed that keeps every detected group on one side.
 - **Score a model.** Upload your model's predictions as a CSV. AugLeak shows the model's accuracy on the whole test set, on the test images that have a copy in training and on the rest.
-- **Export reports.** Download the flagged pairs as CSV, the clean test list, a JSON report or a Markdown report, or print a PDF.
+- **Export reports.** Download the flagged pairs as CSV, the unflagged test list, a JSON report or a Markdown report, or print a PDF.
 - **Catch labelling errors.** Byte-identical files are always linked, so the same file filed under two class labels shows up.
 - **Inspect a pair.** Compare any two images and see all 28 transformed views, their correlations and both 64-bit hashes.
 
@@ -93,7 +93,7 @@ The app also presents the research behind it, with interactive figures:
 - **Results:** every experiment as a chart. You can switch the backbone (MobileNetV3, EfficientNet-B0, CLIP ViT-B/32), the edit strength and the classifier.
 - **Detector:** precision–recall curves against perceptual hashing and ImageNet embeddings. On the Leaf-B release, AugLeak's average precision is 0.76 against 0.20 for the embedding baseline. Splitting by its groups cuts the leftover accuracy overstatement from +7.7 to +1.1 points.
 - **Dataset audits:** seven public collections, evaluated with official splits or constructed splits as documented. The 147 top-ranked PlantDoc, brain-MRI, CIFAR-10 and COVID-CXR pairs were judged by eye, blind and shuffled with 42 lower-ranked controls; the leaf releases are checked against their own file numbering. The audits found:
-  - at least 32% of a brain-MRI benchmark's test images are copies of training images, including 88 byte-identical files
+  - 88 of 394 MRI test images match training files byte for byte. One reviewer marked 40 additional matches as the same slice
   - 10.6% of PlantDoc's test set is compromised, some of it filed under another label
   - an image-level split of a COVID-19 chest X-ray collection overstates accuracy by 5.6 points, and five radiographs are filed under two patient identifiers
   - 8% of Fruits-360 test images are nearby frames of a training video
@@ -140,7 +140,7 @@ The installed app opens in its own window, works offline and updates itself. It 
 3. **Calibrated p-values.** Scores are corrected for hubness: two images only match if each singles out the other. An edited copy never changes class, so an image's best match in another class must be an unrelated image. Those best matches form the null distribution. A Gumbel fit to them gives every pair a p-value, and the two views are combined by Bonferroni. Pairs below α are linked, and byte-identical files are always linked.
 4. **The same answer everywhere.** The browser engine is a line-by-line port of the Python reference. It reproduces Pillow's bilinear resampling, SciPy's Gaussian filter and rotation, Python's round-half-even crops and float16 rounding. On the demo split, both flag the same 29 of 75 test images, and [`apps/web/tests/parity.test.ts`](apps/web/tests/parity.test.ts) checks features, scores and p-values against the Python output.
 
-Detected copies are a lower bound: AugLeak can miss copies, so a clean result does not prove a split is leak-free. The false-link rate is approximate on datasets with only two or three classes.
+AugLeak can miss copies and link unrelated images. The threshold is nominal. Check flagged pairs before excluding files and retain source IDs whenever available.
 
 ## Command line and API
 
@@ -149,7 +149,7 @@ For datasets too large for a browser tab:
 ```bash
 cd research
 pip install -r requirements.txt
-python augleak_cli.py test path/to/train path/to/test --out report/   # which test images have a copy in training?
+python augleak_cli.py test path/to/train path/to/test --out report/   # which test images have a potential training match?
 python augleak_cli.py scan path/to/data --out report/                 # copy groups inside one release
 python augleak_cli.py split path/to/data --test-frac 0.2 --out split/ # a group-aware split
 ```

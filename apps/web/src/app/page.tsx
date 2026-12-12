@@ -8,7 +8,7 @@ const STEPS = [
   ["Structure view", "A blurred grey thumbnail inside a centred disc. It survives recolouring, CLAHE, thresholding and gamma, which fool ImageNet and CLIP embeddings."],
   ["Transform search", "Each image is matched against flips, quarter-turns, rotations up to 45° and crops of the other, so geometric copies line up."],
   ["Hubness correction", "Dark or low-texture images resemble everything. A pair only counts if each image singles out the other."],
-  ["A null built from labels", "An edited copy never changes class, so an image's best match in another class is an unrelated image. A Gumbel fit to those matches turns any score into a p-value."],
+  ["A null built from labels", "The best matches across classes give a reference for unusually similar images. Label errors or repeated backgrounds can make this reference unreliable."],
 ] as const;
 
 export default function Home() {

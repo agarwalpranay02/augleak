@@ -106,7 +106,7 @@ export function Footer() {
       <div className="wrap grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Wordmark />
-          <p className="small mt-4 max-w-sm">Finds augmented copies that cross a train/test split, from the pixels alone. Audits run on your device; your images are never uploaded.</p>
+          <p className="small mt-4 max-w-sm">Finds augmented copies that cross a train/test split, using pixels and class labels. Audits run on your device; your images are never uploaded.</p>
         </div>
         <FooterCol title="Use it" links={[["/audit", "Check a split"], ["/audit?mode=groups", "Find copy groups"], ["/audit?mode=model", "Score a model on clean images"], ["/inspect", "Compare two images"], ["/install", "Install the app"]]} />
         <FooterCol title="The research" links={[["/paper", "Paper"], ["/paper/theory", "Theory"], ["/paper/results", "Results"], ["/paper/detector", "Detector"], ["/datasets", "Dataset audits"]]} />

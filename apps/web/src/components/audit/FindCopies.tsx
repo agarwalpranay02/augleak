@@ -28,7 +28,7 @@ export function FindCopies({ onHistory }: { onHistory: () => void }) {
   const problem = useMemo(() => {
     if (!items) return null;
     if (items.length > MAX_IMAGES) return `That is ${items.length.toLocaleString()} images. The browser handles up to ${MAX_IMAGES.toLocaleString()} per run; for more, use the command-line tool in the repository.`;
-    if (classCounts(items).length < 2) return "AugLeak needs at least two classes (one sub-folder per class): it calibrates its false-link rate on matches between classes.";
+    if (classCounts(items).length < 2) return "AugLeak needs at least two classes (one sub-folder per class): it uses matches across classes as a reference.";
     return null;
   }, [items]);
 
@@ -77,7 +77,7 @@ export function FindCopies({ onHistory }: { onHistory: () => void }) {
         images={items} onChange={(x) => { setItems(x); setResult(null); }} disabled={busy} />
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-[14.5px] text-[var(--ink-2)]">
-          False-link rate
+          Link threshold
           <select className="field w-auto py-2" value={alpha} onChange={(e) => setAlpha(Number(e.target.value))} disabled={busy}>
             {ALPHAS.map((a) => <option key={a} value={a}>α = {alphaLabel(a)}</option>)}
           </select>
@@ -97,7 +97,7 @@ export function FindCopies({ onHistory }: { onHistory: () => void }) {
             <p className="head text-[clamp(72px,10vw,120px)] leading-[0.85] text-[var(--mark)] tnum">{pct(r.predictedExposure)}</p>
             <div className="pb-2">
               <p className="text-[19px] font-medium">of test images would have a detected copy in training under a random 80/20 split of these {r.n.toLocaleString()} images.</p>
-              <p className="mt-1 text-[15px] text-[var(--ink-2)]">A lower bound: copies the detector cannot match stay in separate groups. Finished in {result.seconds.toFixed(1)} s on this device.</p>
+              <p className="mt-1 text-[15px] text-[var(--ink-2)]">These groups may miss copies or include unrelated images. Finished in {result.seconds.toFixed(1)} s on this device.</p>
             </div>
           </div>
           {result.demo && (
@@ -116,7 +116,7 @@ export function FindCopies({ onHistory }: { onHistory: () => void }) {
 
           <div className="sheet mt-8 p-5 sm:p-6">
             <h3 className="text-[17px] font-semibold">Download a group-aware split</h3>
-            <p className="mt-1 text-[14.5px] text-[var(--ink-2)]">Whole groups go to one side, so no detected copy crosses the split. Groups are a lower bound, so report this split as an estimate, not a clean test.</p>
+            <p className="mt-1 text-[14.5px] text-[var(--ink-2)]">Whole groups go to one side, so no detected copy crosses the split. Missed copies can still cross the split. Check source IDs where possible.</p>
             <div className="mt-4 flex flex-wrap items-end gap-3">
               <label><span className="label">Test share (%)</span><input className="field w-28" type="number" min={5} max={50} value={testFrac} onChange={(e) => setTestFrac(Math.max(5, Math.min(50, Number(e.target.value) || 20)))} /></label>
               <label><span className="label">Seed</span><input className="field w-28" type="number" min={0} value={seed} onChange={(e) => setSeed(Math.max(0, Number(e.target.value) || 0))} /></label>

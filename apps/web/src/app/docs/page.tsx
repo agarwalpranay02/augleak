@@ -35,7 +35,7 @@ python augleak_cli.py test data/train data/test --out report/
 
 # make a group-aware split from the detected groups
 python augleak_cli.py split data/ --test-frac 0.2 --out split/`}</pre>
-        <p className="small mt-3 measure text-[16px]"><span className="kbd">--alpha</span> is the per-image false-link rate the detector is calibrated to; lower means fewer, surer links. With only two or three classes, read it as a lower bound.</p>
+        <p className="small mt-3 measure text-[16px]"><span className="kbd">--alpha</span> sets the link threshold. Lower values retain fewer candidates. Check matches manually, especially in datasets with few classes or similar backgrounds.</p>
       </section>
 
       <h2 className="head head-m">HTTPS API</h2>

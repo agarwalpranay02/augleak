@@ -32,7 +32,7 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
     const total = train.length + test.length;
     if (total > MAX_IMAGES) return `That is ${total.toLocaleString()} images. The browser handles up to ${MAX_IMAGES.toLocaleString()} per run; for more, use the command-line tool in the repository.`;
     const names = new Set([...classCounts(train), ...classCounts(test)].map(([c]) => c));
-    if (names.size < 2) return "AugLeak needs at least two classes (one sub-folder per class): it calibrates its false-link rate on matches between classes.";
+    if (names.size < 2) return "AugLeak needs at least two classes (one sub-folder per class): it uses matches across classes as a reference.";
     const tr = new Set(classCounts(train).map(([c]) => c));
     const missing = classCounts(test).map(([c]) => c).filter((c) => !tr.has(c));
     if (missing.length) return `These test classes have no training folder: ${missing.slice(0, 4).join(", ")}${missing.length > 4 ? "…" : ""}. Their images can't be flagged.`;
@@ -49,7 +49,7 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
       setResult({ ...r, demo, seconds });
       const n = r.report.best.filter((b) => b.exact || b.p < alpha).length;
       await addHistory({ id: crypto.randomUUID(), at: Date.now(), mode: "split", name, images: tr.length + te.length, classes: classCounts([...tr, ...te]).length, alpha,
-        headline: `${n} of ${r.report.nTest} test images have a copy in training`, share: n / Math.max(1, r.report.nTest), seconds });
+        headline: `${n} of ${r.report.nTest} test images have a potential training match`, share: n / Math.max(1, r.report.nTest), seconds });
       onHistory();
       setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } catch (e) {
@@ -101,11 +101,11 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
     return [
       `# AugLeak audit`,
       ``,
-      `- Training images: ${r.train_images}; test images: ${r.test_images}; false-link rate α = ${alpha}`,
-      `- **${r.flagged} test images (${pct(r.flagged_share, 1)}) have a copy in the training set**, ${r.byte_identical} of them byte-identical.`,
+      `- Training images: ${r.train_images}; test images: ${r.test_images}; link threshold α = ${alpha}`,
+      `- **${r.flagged} test images (${pct(r.flagged_share, 1)}) have a potential match in the training set**, ${r.byte_identical} of them byte-identical.`,
       `- Identical files filed under a different label: ${r.identical_file_other_label.length}`,
       ``,
-      `| Class | Test images | With a copy in training |`,
+      `| Class | Test images | Flagged for review |`,
       `|---|---:|---:|`,
       ...r.per_class.map((c) => `| ${c.class} | ${c.test_images} | ${c.flagged} (${pct(c.flagged / Math.max(1, c.test_images), 1)}) |`),
       ``,
@@ -126,7 +126,7 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
 
       <div className="mt-5 flex flex-wrap items-center gap-3 no-print">
         <label className="flex items-center gap-2 text-[14.5px] text-[var(--ink-2)]">
-          False-link rate
+          Link threshold
           <select className="field w-auto py-2" value={alpha} onChange={(e) => setAlpha(Number(e.target.value))} disabled={busy}>
             {ALPHAS.map((a) => <option key={a} value={a}>α = {alphaLabel(a)}</option>)}
           </select>
@@ -144,16 +144,16 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
         <section ref={resultsRef} className="mt-10 scroll-mt-24" aria-label="Results">
           <div className="print-only mb-6">
             <p className="text-[22px] font-semibold">AugLeak audit report</p>
-            <p className="text-[13px]">{new Date().toLocaleString()} · {result.report.nTrain} training and {result.report.nTest} test images · false-link rate α = {alphaLabel(alpha)} · augleak.vercel.app</p>
+            <p className="text-[13px]">{new Date().toLocaleString()} · {result.report.nTrain} training and {result.report.nTest} test images · link threshold α = {alphaLabel(alpha)} · augleak.vercel.app</p>
           </div>
           <div className="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-end">
             <p className="head text-[clamp(72px,10vw,120px)] leading-[0.85] text-[var(--mark)] tnum">
               {flagged.length}<span className="ml-3 text-[0.32em] text-[var(--ink-2)]">of {result.report.nTest}</span>
             </p>
             <div className="pb-2">
-              <p className="text-[19px] font-medium">test images ({pct(flagged.length / Math.max(1, result.report.nTest), 1)}) have a copy in the training set at α = {alphaLabel(alpha)}.</p>
+              <p className="text-[19px] font-medium">test images ({pct(flagged.length / Math.max(1, result.report.nTest), 1)}) have a potential match in the training set at α = {alphaLabel(alpha)}.</p>
               <p className="mt-1 text-[15px] text-[var(--ink-2)]">
-                {flagged.length ? "A model can score well on these by recognising the copy, so accuracy on this test set is optimistic." : "No copies found at this false-link rate."} Finished in {result.seconds.toFixed(1)} s on this device.
+                {flagged.length ? "Check the matches below. True copies can inflate accuracy, and similar backgrounds can trigger false alarms." : "No matches at this threshold. Some copies may still be present."} Finished in {result.seconds.toFixed(1)} s on this device.
               </p>
             </div>
           </div>
@@ -166,12 +166,12 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Fact k="Byte-identical to a training image" v={flagged.filter((f) => f.exact).length} />
             <Fact k="Identical file under another label" v={result.report.crossLabelExact.length} warn={result.report.crossLabelExact.length > 0} />
-            <Fact k="Test images left after removing copies" v={(result.report.nTest - flagged.length).toLocaleString()} />
+            <Fact k="Unflagged test images" v={(result.report.nTest - flagged.length).toLocaleString()} />
             <Fact k="Files that could not be read" v={result.failed.length} warn={result.failed.length > 0} />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-2 no-print">
-            <span className="mr-1 text-[14.5px] text-[var(--ink-2)]">False-link rate</span>
+            <span className="mr-1 text-[14.5px] text-[var(--ink-2)]">Link threshold</span>
             {ALPHAS.map((a) => (
               <button key={a} onClick={() => setAlpha(a)} aria-pressed={a === alpha}
                 className={`rounded-full border px-3 py-1 text-[14px] ${a === alpha ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-2)]"}`}>α = {alphaLabel(a)}</button>
@@ -187,7 +187,7 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
             <button className="btn btn-sm btn-line" onClick={() => {
               const bad = new Set(flagged.map((f) => f.test));
               download("augleak-clean-test.txt", result.test.filter((_, i) => !bad.has(i)).map((t) => t.name).join("\n") + "\n");
-            }}>Clean test list</button>
+            }}>Unflagged test list</button>
             <button className="btn btn-sm btn-line" onClick={() => download("augleak-report.json", JSON.stringify(report(), null, 2), "application/json")}>Full report (JSON)</button>
             <button className="btn btn-sm btn-line" onClick={async () => { await navigator.clipboard.writeText(markdown()); toast("Summary copied as Markdown"); }}>Copy summary (Markdown)</button>
             <button className="btn btn-sm btn-line" onClick={() => download("augleak-report.md", markdown(), "text/markdown")}>Report (Markdown)</button>
@@ -198,7 +198,7 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
             <div className="sheet mt-8 overflow-x-auto">
               <table className="tbl">
                 <caption className="px-4 pt-4 text-left text-[15px] font-semibold">By class</caption>
-                <thead><tr><th>Class</th><th className="n">Test images</th><th className="n">With a copy in training</th><th className="w-[40%]"><span className="sr-only">Share</span></th></tr></thead>
+                <thead><tr><th>Class</th><th className="n">Test images</th><th className="n">Flagged for review</th><th className="w-[40%]"><span className="sr-only">Share</span></th></tr></thead>
                 <tbody>
                   {perClass.map(([c, v]) => (
                     <tr key={c}>
@@ -218,7 +218,7 @@ export function CheckSplit({ autoDemo, onHistory, focusModel = false }: { autoDe
           {flagged.length > 0 && (
             <>
               <div className="mt-10 flex flex-wrap items-end justify-between gap-3">
-                <h3 className="text-[20px] font-semibold">Each test image and its closest training copy</h3>
+                <h3 className="text-[20px] font-semibold">Each test image and its closest training match</h3>
                 {perClass.length > 1 && (
                   <label className="flex items-center gap-2 text-[14.5px] text-[var(--ink-2)]">Class
                     <select className="field w-auto py-1.5" value={cls} onChange={(e) => { setCls(e.target.value); setShown(24); }}>

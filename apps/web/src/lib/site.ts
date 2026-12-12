@@ -3,7 +3,7 @@ export const SITE = {
   name: "AugLeak",
   tagline: "Find the test images your model has already seen",
   description:
-    "AugLeak audits image datasets for augmented copies that cross the train/test split: flips, rotations, crops, filters, repeat shots and exact duplicates, found from the pixels alone at a threshold you choose. It runs on your device; your images are never uploaded.",
+    "AugLeak audits image datasets for augmented copies that cross the train/test split: flips, rotations, crops, filters, repeat shots and exact duplicates, found using pixels and class labels at a threshold you choose. It runs on your device; your images are never uploaded.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://augleak.vercel.app",
   github: "https://github.com/agarwalpranay02/augleak",
   issues: "https://github.com/agarwalpranay02/augleak/issues",

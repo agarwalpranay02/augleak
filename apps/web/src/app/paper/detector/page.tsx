@@ -9,7 +9,7 @@ const PARTS = [
   ["Structure view", "Each image becomes a blurred 64 × 64 grey thumbnail, resampled to 32 × 32, inside a centred disc so rotations move nothing in or out; mean-centred and normalised. Filters that rewrite intensities (CLAHE, thresholding, gamma, grayscale) leave this geometry in place."],
   ["Transform search", "The pair score is the best correlation over 28 query transforms: the 8 flips and quarter-turns, rotations by ±15°, ±30° and ±45° of the image and its mirror, and centre and corner crops."],
   ["Hubness correction", "Each score is standardised by the querying image's own scores against other classes, in both directions, and the weaker direction is kept, so a pair only counts if each image singles out the other."],
-  ["Label-calibrated null", "An edited copy never changes class, so each image's best other-class match is a draw of the strongest unrelated match. A Gumbel fit to those maxima turns any score into a p-value; two same-class images are linked when p < α. A 64-bit perceptual hash searched over the 8 flips and turns is a second view, combined by Bonferroni."],
+  ["Label-calibrated null", "The strongest cross-class matches form a reference distribution. It can fail when labels disagree or similar backgrounds recur. We fit a Gumbel distribution and link same-class images when the adjusted tail score falls below α. A 64-bit perceptual hash searched over the 8 flips and turns is a second view, combined by Bonferroni."],
   ["Exact copies", "Byte-identical same-class files are always linked: hubness correction can otherwise bury verbatim copies in a class whose images all look alike, as on a brain-MRI benchmark."],
 ] as const;
 

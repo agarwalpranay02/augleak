@@ -20,7 +20,7 @@ const DOCS = {
     updated: "22 November 2026",
     body: [
       ["Use", "AugLeak is free to use for research, education and personal projects. For commercial use of the code, see the licence in the repository."],
-      ["No warranty", "AugLeak gives statistical evidence, not certainty. Detected groups are a lower bound and the false-link rate is approximate. Check important conclusions yourself; the site and API are provided as they are, without warranty of any kind."],
+      ["No warranty", "AugLeak gives statistical evidence, not certainty. Detected groups can miss copies or contain unrelated images. Check important conclusions yourself; the site and API are provided as they are, without warranty of any kind."],
       ["Fair use of the API", "Don't try to get around the rate limits, share keys publicly, or send content you have no right to process. We may revoke keys that are abused."],
       ["Datasets", "You are responsible for having the right to use the images you audit. The datasets shown on this site belong to their creators and keep their own licences."],
     ],

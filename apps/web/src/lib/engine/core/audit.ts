@@ -1,5 +1,5 @@
 // The two audits of the AugLeak command-line tool, on precomputed score matrices.
-//  - checkSplit: which test images have a copy in the training set (augleak test)
+//  - checkSplit: which test images have a potential match in the training set (augleak test)
 //  - scanRelease: which images of one release are copies of one photograph (augleak scan / split)
 import { combinedPvalues, exposure } from "./stats";
 
@@ -63,7 +63,7 @@ export interface ScanReport {
   groupSizes: number[];
   duplicateSets: { members: number[]; conflicting: boolean }[];
   linkedShare: number;
-  predictedExposure: number;       // random 80/20 split, from detected groups (a lower bound)
+  predictedExposure: number;       // random 80/20 split, from detected groups (estimate from detected groups)
 }
 
 function find(p: Int32Array, i: number): number {

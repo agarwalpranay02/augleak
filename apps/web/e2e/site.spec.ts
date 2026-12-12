@@ -37,7 +37,7 @@ test.describe("pages", () => {
 test("demo audit flags the same 29 of 75 test images as the Python reference", async ({ page }) => {
   test.setTimeout(240_000);
   await page.goto("/audit?demo=1");
-  await expect(page.getByText(/test images \(38\.7%\) have a copy in the training set/)).toBeVisible({ timeout: 200_000 });
+  await expect(page.getByText(/test images \(38\.7%\) have a potential match in the training set/)).toBeVisible({ timeout: 200_000 });
   await expect(page.locator("main")).toContainText(/29\s*of\s*75/);
 });
 
@@ -76,4 +76,14 @@ test.describe("API", () => {
     const r = await request.post("/api/v1/compare", { multipart: { a: "x", b: "y" } });
     expect(r.status()).toBe(401);
   });
+});
+
+test("paired gallery comparison switches between edit strengths", async ({ page }) => {
+  await page.goto("/paper/results");
+  const chart = page.locator("#paired");
+  await expect(chart).toContainText("+55.45 pts");
+  await chart.getByRole("button", { name: "Strong" }).click();
+  await expect(chart).toContainText("+31.40 pts");
+  await chart.getByRole("button", { name: "Weak" }).click();
+  await expect(chart).toContainText("+48.87 pts");
 });

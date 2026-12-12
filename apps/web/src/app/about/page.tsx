@@ -28,7 +28,7 @@ export default function AboutPage() {
             <p><strong>Reviewers</strong> can check a split that a paper claims is clean, without asking the authors for metadata.</p>
             <p><strong>Dataset creators</strong> can find repeat shots, exact duplicates and label conflicts before they publish, and release a group-aware split with the data.</p>
             <p>
-              It is deliberately conservative. Copies it cannot match stay unlinked, so its numbers are lower bounds, and it says so. Every result on this site can be reproduced from the code and data in the
+              A match is a reason to inspect the pair. The detector can miss copies and flag unrelated images. Explore the code and measurements in the
               <a href={SITE.github}> repository</a>.
             </p>
           </div>
