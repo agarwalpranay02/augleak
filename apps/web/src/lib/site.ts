@@ -53,10 +53,10 @@ export const AUDITS: Audit[] = [
     id: "brain-mri", name: "Brain Tumor Classification (MRI)", short: "Brain MRI",
     source: "Bhuvaji et al., Kaggle 2020", url: "https://github.com/SartajBhuvaji/Brain-Tumor-Classification-DataSet",
     licence: "CC0 (Kaggle) / MIT", split: "Official Training / Testing folders", size: "2,870 train · 394 test · 4 classes",
-    headline: "32%", headlineText: "of the official test set is confirmed to be copies of training images",
+    headline: "32%", headlineText: "of test images match training files when single-rater judgements are included",
     findings: [
       "88 of the 394 test images (22%), all labelled no tumour, are byte-identical to training images.",
-      "AugLeak flags 200 test images (51%) at α = 10⁻²; the judging author found that all 40 top-ranked non-identical pairs show the same MRI slice. Flagged is not the same as confirmed: the confirmed share is at least 32%.",
+      "AugLeak flags 200 test images (51%) at α = 10⁻²; the judging author found that all 40 top-ranked non-identical pairs show the same MRI slice. The 32% figure includes these visual judgements. Byte identity alone accounts for 22.3%.",
       "A linear probe scores 99% on flagged test images and 60% on the rest (CLIP ViT-B/32: 99% and 57%).",
     ],
     verified: "Byte identity, plus 40 top-ranked pairs inspected blind",

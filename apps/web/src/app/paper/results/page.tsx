@@ -1,3 +1,4 @@
+import { Replication } from "@/components/paper/Replication";
 import { PairedExposure } from "@/components/paper/PairedExposure";
 import type { Metadata } from "next";
 import { ExploitChart, FinetuneTable, InflationExplorer, RealReleases, SizeTable } from "@/components/paper/Results";
@@ -21,10 +22,11 @@ export default function ResultsPage() {
   return (
     <>
       <PageTitle title="How wrong is the reported number?" lede="CIFAR-Aug is a controlled pre-augmented release: 2,000 CIFAR-10 photographs, each shipped with 15 edited copies at one of three strengths. Because the photographs are known, every model can also be scored on 3,000 fresh CIFAR-10 test photographs, a fixed external benchmark." />
-      <Block id="inflation" title="Reported against true accuracy"
+      <Block id="inflation" title="Internal and held-out accuracy"
         text={<>Red is the number a paper would report. Teal is the same model on fresh photographs, and the dashed violet line a split by photograph. With weak and medium edits the report is far too high; with strong edits it is too low, because the test set is now full of distorted copies. A frozen CLIP ViT-B/32 is better on fresh photographs but no more reliable: with strong edits its error doubles. With medium edits its linear probe lands close to the truth by coincidence, as the two errors cancel.</>}>
         <InflationExplorer />
       </Block>
+      <Replication />
       <PairedExposure />
       <Block id="size" title="Smaller releases are inflated more" text="The same experiment with fewer source photographs. Copies of a test image are a larger share of what the model sees when there is less else to learn from.">
         <SizeTable />

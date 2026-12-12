@@ -1,5 +1,23 @@
 # Reproducing the GPU experiments
 
+## New replication
+
+For an existing prepared GPU folder on Windows, open a terminal in the extracted supplement or research directory. Run the launcher with the GPU directory as its first argument.
+
+    run_replication.bat "PATH_TO_GPU_FOLDER"
+
+It selects the Python environment inside that folder if present. Each invocation creates a fresh output directory. It leaves all archived scores unchanged. The three-model run used a 4 GB RTX 3050 laptop GPU, batches of 32 and about 27 minutes for feature extraction and scoring. Elapsed time depends on the machine. Allow extra time for file verification and the brinjal transfer test. To reproduce from scratch, complete the preparation below first. This requires the CIFAR JPEG mirror, the original manifest and source arrays, SSCD, the CLIP B/32 checkpoint and the DINOv2 ViT-S/14 hub model. For the field test retain Raw, the augmented-only leafB manifest and both corresponding feature arrays. To run the CIFAR study alone or resume in a known directory use the first two commands below.
+
+    python src/replicate.py --root PATH_TO_GPU_FOLDER --out replication
+    python src/check_panels.py --root PATH_TO_GPU_FOLDER --out replication
+    python src/field_transfer.py --root PATH_TO_GPU_FOLDER --out replication
+
+Use an empty output folder if the images, feature code or weights have changed. The checker verifies decoded images, manifest alignment and all 420 aggregate panel counts using an independent vote implementation. Compare the resulting JSON files with their counterparts under results. Device details, runtimes and occasional numerical ties may differ. The check compares outputs to caches, so a fresh run is necessary to test feature extraction. To rebuild the new figure from archived results use the following command.
+
+    python src/fig_replication.py fig_replication.pdf
+
+## Original training and detection
+
 Run commands from the research directory with Python 3.12. The saved paper tables can be regenerated without models or a GPU.
 
     python src/paper_tables.py output/tables

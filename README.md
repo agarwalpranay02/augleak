@@ -55,6 +55,19 @@ We replaced 400 training images with edited versions of the test photographs, ke
 
 [Explore the paired experiment](https://augleak.vercel.app/paper/results#paired) · [Reproduce it](research/README_GPU.md)
 
+## Does the reversal replicate?
+
+We used 18,000 additional CIFAR-10 files in ten disjoint panels. Each panel included 300 queries and 1,500 gallery images. We replaced same-class examples with edited siblings using identical edit parameters. The table reports mean accuracy on 3,000 fixed queries.
+
+| Decision rule | Encoder | No exposure | 80% exposure | Full exposure |
+|---|---|---:|---:|---:|
+| 1 neighbour | SSCD | 42.17% | 87.67% | **98.50%** |
+| 1 neighbour | DINOv2 | **71.17%** | **89.30%** | 93.00% |
+| 5 neighbours | SSCD | 47.53% | 70.73% | 75.33% |
+| 5 neighbours | DINOv2 | **75.23%** | **84.10%** | **85.80%** |
+
+The one-neighbour ranking reversed in all ten panels at full exposure. With five neighbours DINOv2 kept its lead. On the 850 brinjal originals, the two one-neighbour methods nearly tied at full exposure. [Explore all six exposure levels and CLIP](https://augleak.vercel.app/paper/results#replication).
+
 ## Copy detection on matched images
 
 | Evaluation | Pixel views | SSCD cosine | DINOv2 cosine |

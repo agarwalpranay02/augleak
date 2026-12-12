@@ -87,3 +87,13 @@ test("paired gallery comparison switches between edit strengths", async ({ page 
   await chart.getByRole("button", { name: "Weak" }).click();
   await expect(chart).toContainText("+48.87 pts");
 });
+
+test("replication changes the leader with exposure and neighbourhood size", async ({ page }) => {
+  await page.goto("/paper/results");
+  const panel = page.locator("#replication");
+  await expect(panel).toContainText("SSCD leads by 5.50 points");
+  await panel.getByRole("button", { name: "5 neighbours" }).click();
+  await expect(panel).toContainText("DINOv2 leads by 10.47 points");
+  await panel.getByRole("slider").press("Home");
+  await expect(panel).toContainText("DINOv2 leads by 27.70 points");
+});

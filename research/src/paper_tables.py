@@ -87,6 +87,7 @@ def main():
                       f"{100 * mean(r['exposed'] for r in sample):.2f}",
                       f"{mean(delta):.2f} $\\pm$ {stdev(delta):.2f}"])
     table(out, "paired", ["Features", "Edits", "Other sources", "With siblings", "Paired change"], swaps)
+    replicate_tables(out)
     field = lines("inflation_plantdoc_aug")
     plant = []
     for bb,name in (("mobilenetv3","MobileNetV3"),("effnet_b0","EfficientNet")):
@@ -96,6 +97,25 @@ def main():
             cells=[100*mean(r[k] for r in samples[i]) for probe in ("lp","1nn") for i,k in [(0,"acc_"+probe),(1,"acc_"+probe),(0,"fresh_"+probe)]]
             plant.append([name,strength]+[f"{v:.1f}" for v in cells])
     table(out,"field",["Backbone","Edits","LP rand.","Group","Holdout","1-NN rand.","Group","Holdout"],plant)
+
+
+def replicate_tables(out):
+    names = {"sscd":"SSCD", "dinov2_s14":"DINOv2", "clip_b32":"CLIP"}
+    runs = {m:load("replication_"+m) for m in names}
+    assert len({r["manifest"] for r in runs.values()}) == 1
+    rows, field = [], load("field_transfer")
+    for k in (1,5):
+        for model, label in names.items():
+            panels = runs[model]["panels"]
+            assert len(panels) == 10
+            vals = [mean(p[f"k{k}_{l}"] for p in panels)/3 for l in (0,20,40,60,80,100,"own")]
+            rows.append([label,k]+[f"{v:.2f}" for v in vals])
+    table(out,"replication",["Encoder","$k$","0","20","40","60","80","100","Own"],rows)
+    rows = []
+    for model in ("sscd","dinov2_s14"):
+        assert len(field[model]) == 10
+        rows.append([names[model]]+[f"{mean(p[key] for p in field[model])/8.5:.2f}" for key in ("k1_0","k1_100","k5_0","k5_100")])
+    table(out,"transfer",["Encoder","1-NN control","1-NN exposed","5-NN control","5-NN exposed"],rows)
 
 
 if __name__ == "__main__":

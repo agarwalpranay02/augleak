@@ -33,8 +33,8 @@ export default function PaperPage() {
           <p className="mt-4 text-[17.5px] leading-[1.7] measure">{PAPER.abstract}</p>
 
           <h2 className="head head-m mt-12">What happens when only training changes?</h2>
-          <p className="mt-4 measure">We kept all 2,000 test photographs fixed. Replacing unrelated training images with edited siblings reversed the ranking of two nearest-neighbour classifiers under medium edits. DINOv2 led on unseen sources. SSCD led when copies were available.</p>
-          <Link className="btn btn-line mt-5" href="/paper/results#paired">Compare the two galleries</Link>
+          <p className="mt-4 measure">A replication used 18,000 additional CIFAR files, including 3,000 fixed queries. When every query had an edited sibling in training, SSCD overtook DINOv2 in all ten panels with one neighbour. With five neighbours, DINOv2 kept its lead.</p>
+          <Link className="btn btn-line mt-5" href="/paper/results#replication">Explore the replication</Link>
           <h2 className="head head-m mt-12">The paper in four parts</h2>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-md border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">
             {PARTS.map((p) => (
