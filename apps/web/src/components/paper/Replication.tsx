@@ -17,6 +17,7 @@ export function Replication() {
         <h2 className="head head-l">When does the lead change?</h2>
         <p className="lede mt-5">We repeated the experiment on 3,000 new queries in ten separate groups. Each group had 300 queries and 1,500 training images.</p>
         <p className="small mt-4">Move the slider to change how many queries have an edited copy in training. Switch from one neighbour to five to see how voting changes the result.</p>
+        <p className="small mt-4">We also trained linear classifiers on these features. DINOv2 led at both endpoints with all three regularisation strengths.</p>
       </div>
       <div className="sheet min-w-0 p-5 sm:p-8">
         <div className="seg" role="group" aria-label="Neighbour vote">

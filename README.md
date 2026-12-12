@@ -68,6 +68,8 @@ We used 18,000 additional CIFAR-10 files in ten disjoint panels. Each panel incl
 
 The one-neighbour ranking reversed in all ten panels at full exposure. With five neighbours DINOv2 kept its lead. On the 850 brinjal originals, the two one-neighbour methods nearly tied at full exposure. [Explore all six exposure levels and CLIP](https://augleak.vercel.app/paper/results#replication).
 
+We also fit ridge classifiers on the same panels at three regularisation strengths. DINOv2 led SSCD at both exposure endpoints under every penalty. [Linear sensitivity results](research/results/ridge_panels.json)
+
 ## Copy detection on matched images
 
 | Evaluation | Pixel views | SSCD cosine | DINOv2 cosine |

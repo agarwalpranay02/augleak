@@ -10,7 +10,10 @@ It selects the Python environment inside that folder if present. Each invocation
 
     python src/replicate.py --root PATH_TO_GPU_FOLDER --out replication
     python src/check_panels.py --root PATH_TO_GPU_FOLDER --out replication
+    python src/ridge_panels.py --out replication
     python src/field_transfer.py --root PATH_TO_GPU_FOLDER --out replication
+
+The linear sensitivity run uses the saved panel arrays and fits a ridge classifier on unit-normalised embeddings with a free intercept. All three penalties are reported in results/ridge_panels.json. No penalty was selected for test accuracy.
 
 Use an empty output folder if the images, feature code or weights have changed. The checker verifies decoded images, manifest alignment and all 420 aggregate panel counts using an independent vote implementation. Compare the resulting JSON files with their counterparts under results. Device details, runtimes and occasional numerical ties may differ. The check compares outputs to caches, so a fresh run is necessary to test feature extraction. To rebuild the new figure from archived results use the following command.
 

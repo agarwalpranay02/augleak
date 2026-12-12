@@ -12,5 +12,6 @@ if exist "%ROOT%\.venv\Scripts\python.exe" set "PY=%ROOT%\.venv\Scripts\python.e
 set "OUT=%CD%\replication_%RANDOM%_%RANDOM%"
 "%PY%" -u src\replicate.py --root "%ROOT%" --out "%OUT%" || exit /b 1
 "%PY%" -u src\check_panels.py --root "%ROOT%" --out "%OUT%" || exit /b 1
+"%PY%" -u src\ridge_panels.py --out "%OUT%" || exit /b 1
 "%PY%" -u src\field_transfer.py --root "%ROOT%" --out "%OUT%" || exit /b 1
 echo Results saved under "%OUT%"
