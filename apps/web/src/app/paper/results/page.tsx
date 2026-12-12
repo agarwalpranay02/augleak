@@ -1,3 +1,4 @@
+import { Selection } from "@/components/paper/Selection";
 import { Replication } from "@/components/paper/Replication";
 import { PairedExposure } from "@/components/paper/PairedExposure";
 import type { Metadata } from "next";
@@ -27,6 +28,7 @@ export default function ResultsPage() {
         <InflationExplorer />
       </Block>
       <Replication />
+      <Selection />
       <PairedExposure />
       <Block id="size" title="Smaller releases are inflated more" text="The same experiment with fewer source photographs. Copies of a test image are a larger share of what the model sees when there is less else to learn from.">
         <SizeTable />

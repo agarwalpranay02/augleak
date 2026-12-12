@@ -33,7 +33,7 @@ export const PAPER_NAV = [
 ] as const;
 
 export const PAPER = {
-  title: "Copies Across the Split: Measuring Exposure and Accuracy on Pre-Augmented Image Datasets",
+  title: "Copies Across the Split: When Augmented Images Change Which Classifier Wins",
   author: "Pranay Agarwal",
   affiliation: "Department of Computer Science and Engineering, Birla Institute of Technology Mesra, Ranchi, India",
   year: 2026,

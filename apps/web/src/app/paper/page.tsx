@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Paper", description: "Copies Across 
 
 const BIB = `@misc{agarwal2026augleak,
   author = {Agarwal, Pranay},
-  title  = {Copies Across the Split: Measuring Exposure and Accuracy on Pre-Augmented Image Datasets},
+  title  = {Copies Across the Split: When Augmented Images Change Which Classifier Wins},
   year   = {2026},
   note   = {Manuscript. Code: ${SITE.github}}
 }`;
@@ -34,6 +34,7 @@ export default function PaperPage() {
 
           <h2 className="head head-m mt-12">What happens when only training changes?</h2>
           <p className="mt-4 measure">A replication used 18,000 additional CIFAR files, including 3,000 fixed queries. When every query had an edited sibling in training, SSCD overtook DINOv2 in all ten panels with one neighbour. With five neighbours, DINOv2 kept its lead.</p>
+          <p className="mt-4 measure"><a className="underline" href="/paper/results#selection">Test the cost of choosing the wrong classifier</a> on separate photographs, with and without copy filtering.</p>
           <Link className="btn btn-line mt-5" href="/paper/results#replication">Explore the replication</Link>
           <h2 className="head head-m mt-12">The paper in four parts</h2>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-md border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">

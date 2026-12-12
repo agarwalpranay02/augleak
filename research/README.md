@@ -1,6 +1,6 @@
 # AugLeak research code
 
-The research behind [augleak.vercel.app](https://augleak.vercel.app): the code and data recipes behind the paper **"Copies Across the Split: Measuring Exposure and Accuracy on Pre-Augmented Image Datasets"**.
+The research behind [augleak.vercel.app](https://augleak.vercel.app): the code and data recipes behind the paper **"Copies Across the Split: When Augmented Images Change Which Classifier Wins"**.
 
 Many public image datasets ship every photograph together with rotated, flipped, recoloured and filtered copies, and do not record which files belong together. A random train/test split of such a release puts a copy of almost every test image in the training set. This repository contains:
 
@@ -8,7 +8,7 @@ Many public image datasets ship every photograph together with rotated, flipped,
 - every experiment in the paper (CPU studies and RTX 3050 experiments), with its results in `results/`;
 - scripts for the paper's tables and figures.
 
-Generate both figures with `python src/fig_inflation.py` and `python src/fig_paired.py output/fig_paired.pdf`. For the numerical tables run `python src/paper_tables.py output/tables`. See [GPU experiments](README_GPU.md) for the matched baselines, source recovery and original-image retrieval protocols.
+Generate the replication plot with python src/fig_replication.py output/fig_replication.pdf. Generate the other figures with `python src/fig_inflation.py` and `python src/fig_paired.py output/fig_paired.pdf`. For all eleven numerical tables run `python src/paper_tables.py output/tables`. See [GPU experiments](README_GPU.md) for the matched baselines, source recovery and original-image retrieval protocols.
 
 Run everything from this folder (`cd research`). The browser and API versions of the detector live in [`../apps/web/src/lib/engine`](../apps/web/src/lib/engine) and reproduce this code's results (see [`../apps/web/tests/parity.test.ts`](../apps/web/tests/parity.test.ts)).
 

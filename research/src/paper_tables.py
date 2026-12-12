@@ -88,6 +88,8 @@ def main():
                       f"{mean(delta):.2f} $\\pm$ {stdev(delta):.2f}"])
     table(out, "paired", ["Features", "Edits", "Other sources", "With siblings", "Paired change"], swaps)
     replicate_tables(out)
+    from selection_summary import make_tables
+    make_tables(RESULTS,out,table)
     field = lines("inflation_plantdoc_aug")
     plant = []
     for bb,name in (("mobilenetv3","MobileNetV3"),("effnet_b0","EfficientNet")):

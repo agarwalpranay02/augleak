@@ -1,5 +1,15 @@
 # Reproducing the GPU experiments
 
+## Validation and test split experiment
+
+After feature extraction run the following from the research folder. The output folder must contain the 30 replication arrays. The data root must have both leaf manifests and their SSCD and DINOv2 features in manifest order. Keep the raw brinjal photos outside leafB. No new model training is required. The full Windows launcher includes this step.
+
+    python src/selection.py --root PATH_TO_GPU_FOLDER --out replication
+    python src/selection_summary.py replication
+
+For archived scores use python src/selection_summary.py results. Each of the three JSON files contains 30 panel and exposure combinations with 14 policies each. A policy filters only the validation gallery. Selection loss is the gap to the best candidate on separate test sources with the original gallery, averaged uniformly over tied validation winners. CIFAR images were used in an earlier analysis. These tests are exploratory. Leaf splits reuse sources. Thresholds are sensitivity checks. No setting is chosen by test score.
+
+
 ## New replication
 
 For an existing prepared GPU folder on Windows, open a terminal in the extracted supplement or research directory. Run the launcher with the GPU directory as its first argument.

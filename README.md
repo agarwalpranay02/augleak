@@ -70,6 +70,21 @@ The one-neighbour ranking reversed in all ten panels at full exposure. With five
 
 We also fit ridge classifiers on the same panels at three regularisation strengths. DINOv2 led SSCD at both exposure endpoints under every penalty. [Linear sensitivity results](research/results/ridge_panels.json)
 
+## Can filtering recover the better classifier?
+
+We reused each CIFAR panel for an exploratory follow-up. Half of its queries selected a one-neighbour classifier from SSCD, DINOv2 and CLIP. The other half measured the choice on 150 separate photographs. With one training copy per validation image, the unfiltered split chose SSCD every time. DINOv2 scored higher on the separate test in all ten panels.
+
+| Validation procedure | Mean test accuracy lost to model choice | Panels with zero loss |
+| --- | ---: | ---: |
+| No filtering | 29.20 points | 0/10 |
+| Pixel filtering | 17.47 points | 4/10 |
+| SSCD filtering | 0.00 points | 10/10 |
+| Random, matched to SSCD by class and count | 22.73 points | 2/10 |
+
+Both detectors used a nominal threshold of 0.001. SSCD missed 356 of 1,500 copies despite restoring the winner. At 0% and 50% exposure, unfiltered selection already had zero loss. On ridge gourd, pixel filtering at full exposure increased loss from 0.58 to 1.42 points. The public browser tool uses pixels. SSCD is a separate Python baseline.
+
+[Explore all three datasets and the controls](https://augleak.vercel.app/paper/results#selection) · [Check the arithmetic](research/src/selection_summary.py)
+
 ## Copy detection on matched images
 
 | Evaluation | Pixel views | SSCD cosine | DINOv2 cosine |
