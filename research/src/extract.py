@@ -46,17 +46,19 @@ def run(model, items, size, from_array, use_d4, bs=64):
         mean, std = model.mean, model.std
     else:
         cfg = timm.data.resolve_data_config({}, model=model); mean, std = cfg["mean"], cfg["std"]
+    dev = "cuda" if torch.cuda.is_available() else "cpu"; model = model.to(dev)
     dl = torch.utils.data.DataLoader(Src(items, size, mean, std, from_array),
-                                     batch_size=bs, num_workers=1)
+                                     batch_size=bs, num_workers=0 if os.name == "nt" else 1)
     base, orb = [], []
     t = time.time()
     with torch.inference_mode():
         for j, x in enumerate(dl):
+            x = x.to(dev)
             if use_d4:
                 fs = [model(v) for v in d4(x)]
-                base.append(fs[0].half().numpy()); orb.append(torch.stack(fs).mean(0).half().numpy())
+                base.append(fs[0].half().cpu().numpy()); orb.append(torch.stack(fs).mean(0).half().cpu().numpy())
             else:
-                base.append(model(x).half().numpy())
+                base.append(model(x).float().half().cpu().numpy())
             if j % 50 == 0:
                 print(f"  {j * bs}/{len(items)} {time.time() - t:.0f}s", flush=True)
     return np.concatenate(base), (np.concatenate(orb) if use_d4 else None)

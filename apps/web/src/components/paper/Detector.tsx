@@ -4,10 +4,11 @@ import { heat, PRChart } from "@/components/charts/Charts";
 import { DATA } from "@/data/paper";
 
 const COLORS: Record<string, string> = {
+  sem_sscd: "#995413", all_sscd: "#0c7567", sem_dinov2_s14: "#655dad", all_dinov2_s14: "#416d98",
   pix: "var(--mark)", all: "var(--test)", struct: "color-mix(in oklab, var(--mark) 55%, var(--sheet))", phash: "var(--ink-3)", phash_d4: "var(--ink-2)",
   sem: "#d08a1c", inv: "var(--train)", inv_clip_b32: "#2f7fd8", all_clip_b32: "#7aa7e6",
 };
-const ORDER = ["pix", "all", "struct", "phash_d4", "phash", "inv", "sem", "inv_clip_b32", "all_clip_b32"];
+const ORDER = ["pix", "all", "struct", "phash_d4", "phash", "inv", "sem", "inv_clip_b32", "all_clip_b32", "sem_sscd", "all_sscd", "sem_dinov2_s14", "all_dinov2_s14"];
 const DS = Object.keys(DATA.detect);
 const ALPHA = ["0.01", "0.001", "0.0001"] as const;
 const AL: Record<string, string> = { "0.01": "10⁻²", "0.001": "10⁻³", "0.0001": "10⁻⁴" };
@@ -41,7 +42,7 @@ export function Benchmark() {
               })}
             </tbody>
           </table>
-          <p className="tiny mt-2">Linked and false-link shares at α = 10⁻³: images joined to at least one true copy, and images joined to a same-class image of another photograph. On the leaf releases many &ldquo;false&rdquo; links are repeat shots of the same leaf, so precision there is a lower bound. Hover or focus a row to highlight its curve.</p>
+          <p className="tiny mt-2">Linked and false-link shares at α = 10⁻³: images joined to at least one true copy, and images joined to a same-class image of another photograph. On the leaf releases, reference identity is the source photograph. Some distinct photographs may show the same leaf. Hover or focus a row to highlight its curve.</p>
         </div>
         <PRChart title={`Precision and recall of copy pairs, ${ds}`} highlight={hl}
           curves={keys.map((k) => ({ id: k, label: ms[k].name, color: COLORS[k], pts: ms[k].curve, width: k === "pix" ? 2.6 : 1.6, dashed: k.endsWith("clip_b32") }))} />
@@ -66,7 +67,7 @@ export function Calibration() {
           ))}
         </tbody>
       </table>
-      <p className="tiny mt-2">Share of images AugLeak (structure + hash) links to a same-class image of another photograph, against the nominal α. Red: above α. On ten-class CIFAR-Aug the rate stays at or below α; on the three-class leaf releases it is far higher, mostly because distinct &ldquo;sources&rdquo; are repeat shots of one leaf.</p>
+      <p className="tiny mt-2">Share of images AugLeak (structure + hash) links to a same-class image of another photograph, against the nominal α. Red: above α. On ten-class CIFAR-Aug the rate stays at or below α; on the three-class leaf releases it is far higher, indicating that cross-class calibration can underestimate within-class false links.</p>
     </div>
   );
 }

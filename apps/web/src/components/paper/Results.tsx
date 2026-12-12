@@ -124,7 +124,7 @@ export function FinetuneTable() {
             const g = DATA.finetune.find((x) => x.dataset === ds && x.backbone === bb && x.split === "group")!;
             return (
               <tr key={k}>
-                <td>{label[ds] ?? ds}</td><td>{bb === "effnet_b0" ? "EfficientNet-B0" : "MobileNetV3-L"}</td>
+                <td>{label[ds] ?? ds}</td><td>{bb === "clip_b32_vit" ? "CLIP ViT-B/32" : bb === "effnet_b0" ? "EfficientNet-B0" : "MobileNetV3-L"}</td>
                 <td className="n font-semibold text-[var(--mark)]">{f(r.acc)}</td><td className="n">{f(g.acc)}</td><td className="n text-[var(--train)]">{f(r.fresh)}</td><td className="n">{r.seeds}</td>
               </tr>
             );

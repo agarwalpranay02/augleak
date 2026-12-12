@@ -1,0 +1,434 @@
+{
+  "sscd/weak": [
+    {
+      "seed": 0,
+      "clean": 0.511,
+      "exposed": 1.0,
+      "gained": 978,
+      "lost": 0
+    },
+    {
+      "seed": 1,
+      "clean": 0.509,
+      "exposed": 1.0,
+      "gained": 982,
+      "lost": 0
+    },
+    {
+      "seed": 2,
+      "clean": 0.5135,
+      "exposed": 1.0,
+      "gained": 973,
+      "lost": 0
+    },
+    {
+      "seed": 3,
+      "clean": 0.506,
+      "exposed": 1.0,
+      "gained": 988,
+      "lost": 0
+    },
+    {
+      "seed": 4,
+      "clean": 0.5095,
+      "exposed": 1.0,
+      "gained": 981,
+      "lost": 0
+    },
+    {
+      "seed": 5,
+      "clean": 0.51,
+      "exposed": 1.0,
+      "gained": 980,
+      "lost": 0
+    },
+    {
+      "seed": 6,
+      "clean": 0.509,
+      "exposed": 1.0,
+      "gained": 982,
+      "lost": 0
+    },
+    {
+      "seed": 7,
+      "clean": 0.521,
+      "exposed": 1.0,
+      "gained": 958,
+      "lost": 0
+    },
+    {
+      "seed": 8,
+      "clean": 0.5075,
+      "exposed": 1.0,
+      "gained": 985,
+      "lost": 0
+    },
+    {
+      "seed": 9,
+      "clean": 0.5165,
+      "exposed": 1.0,
+      "gained": 967,
+      "lost": 0
+    }
+  ],
+  "sscd/medium": [
+    {
+      "seed": 0,
+      "clean": 0.433,
+      "exposed": 0.982,
+      "gained": 1102,
+      "lost": 4
+    },
+    {
+      "seed": 1,
+      "clean": 0.429,
+      "exposed": 0.985,
+      "gained": 1113,
+      "lost": 1
+    },
+    {
+      "seed": 2,
+      "clean": 0.421,
+      "exposed": 0.9825,
+      "gained": 1125,
+      "lost": 2
+    },
+    {
+      "seed": 3,
+      "clean": 0.44,
+      "exposed": 0.986,
+      "gained": 1094,
+      "lost": 2
+    },
+    {
+      "seed": 4,
+      "clean": 0.427,
+      "exposed": 0.981,
+      "gained": 1117,
+      "lost": 9
+    },
+    {
+      "seed": 5,
+      "clean": 0.42,
+      "exposed": 0.983,
+      "gained": 1129,
+      "lost": 3
+    },
+    {
+      "seed": 6,
+      "clean": 0.4325,
+      "exposed": 0.985,
+      "gained": 1110,
+      "lost": 5
+    },
+    {
+      "seed": 7,
+      "clean": 0.4505,
+      "exposed": 0.983,
+      "gained": 1068,
+      "lost": 3
+    },
+    {
+      "seed": 8,
+      "clean": 0.424,
+      "exposed": 0.9825,
+      "gained": 1123,
+      "lost": 6
+    },
+    {
+      "seed": 9,
+      "clean": 0.4125,
+      "exposed": 0.984,
+      "gained": 1144,
+      "lost": 1
+    }
+  ],
+  "sscd/strong": [
+    {
+      "seed": 0,
+      "clean": 0.2925,
+      "exposed": 0.605,
+      "gained": 695,
+      "lost": 70
+    },
+    {
+      "seed": 1,
+      "clean": 0.3055,
+      "exposed": 0.6135,
+      "gained": 699,
+      "lost": 83
+    },
+    {
+      "seed": 2,
+      "clean": 0.3005,
+      "exposed": 0.625,
+      "gained": 732,
+      "lost": 83
+    },
+    {
+      "seed": 3,
+      "clean": 0.2955,
+      "exposed": 0.6075,
+      "gained": 706,
+      "lost": 82
+    },
+    {
+      "seed": 4,
+      "clean": 0.289,
+      "exposed": 0.6185,
+      "gained": 729,
+      "lost": 70
+    },
+    {
+      "seed": 5,
+      "clean": 0.3125,
+      "exposed": 0.618,
+      "gained": 678,
+      "lost": 67
+    },
+    {
+      "seed": 6,
+      "clean": 0.314,
+      "exposed": 0.6125,
+      "gained": 670,
+      "lost": 73
+    },
+    {
+      "seed": 7,
+      "clean": 0.2955,
+      "exposed": 0.603,
+      "gained": 706,
+      "lost": 91
+    },
+    {
+      "seed": 8,
+      "clean": 0.309,
+      "exposed": 0.62,
+      "gained": 693,
+      "lost": 71
+    },
+    {
+      "seed": 9,
+      "clean": 0.294,
+      "exposed": 0.625,
+      "gained": 748,
+      "lost": 86
+    }
+  ],
+  "dinov2_s14/weak": [
+    {
+      "seed": 0,
+      "clean": 0.7855,
+      "exposed": 1.0,
+      "gained": 429,
+      "lost": 0
+    },
+    {
+      "seed": 1,
+      "clean": 0.776,
+      "exposed": 1.0,
+      "gained": 448,
+      "lost": 0
+    },
+    {
+      "seed": 2,
+      "clean": 0.782,
+      "exposed": 1.0,
+      "gained": 436,
+      "lost": 0
+    },
+    {
+      "seed": 3,
+      "clean": 0.775,
+      "exposed": 1.0,
+      "gained": 450,
+      "lost": 0
+    },
+    {
+      "seed": 4,
+      "clean": 0.7755,
+      "exposed": 1.0,
+      "gained": 449,
+      "lost": 0
+    },
+    {
+      "seed": 5,
+      "clean": 0.769,
+      "exposed": 1.0,
+      "gained": 462,
+      "lost": 0
+    },
+    {
+      "seed": 6,
+      "clean": 0.7775,
+      "exposed": 1.0,
+      "gained": 445,
+      "lost": 0
+    },
+    {
+      "seed": 7,
+      "clean": 0.7735,
+      "exposed": 1.0,
+      "gained": 453,
+      "lost": 0
+    },
+    {
+      "seed": 8,
+      "clean": 0.775,
+      "exposed": 1.0,
+      "gained": 450,
+      "lost": 0
+    },
+    {
+      "seed": 9,
+      "clean": 0.772,
+      "exposed": 1.0,
+      "gained": 456,
+      "lost": 0
+    }
+  ],
+  "dinov2_s14/medium": [
+    {
+      "seed": 0,
+      "clean": 0.717,
+      "exposed": 0.935,
+      "gained": 463,
+      "lost": 27
+    },
+    {
+      "seed": 1,
+      "clean": 0.7305,
+      "exposed": 0.9395,
+      "gained": 439,
+      "lost": 21
+    },
+    {
+      "seed": 2,
+      "clean": 0.722,
+      "exposed": 0.928,
+      "gained": 437,
+      "lost": 25
+    },
+    {
+      "seed": 3,
+      "clean": 0.7295,
+      "exposed": 0.93,
+      "gained": 426,
+      "lost": 25
+    },
+    {
+      "seed": 4,
+      "clean": 0.7365,
+      "exposed": 0.9315,
+      "gained": 419,
+      "lost": 29
+    },
+    {
+      "seed": 5,
+      "clean": 0.7265,
+      "exposed": 0.936,
+      "gained": 444,
+      "lost": 25
+    },
+    {
+      "seed": 6,
+      "clean": 0.7285,
+      "exposed": 0.934,
+      "gained": 434,
+      "lost": 23
+    },
+    {
+      "seed": 7,
+      "clean": 0.7315,
+      "exposed": 0.9245,
+      "gained": 415,
+      "lost": 29
+    },
+    {
+      "seed": 8,
+      "clean": 0.7325,
+      "exposed": 0.939,
+      "gained": 438,
+      "lost": 25
+    },
+    {
+      "seed": 9,
+      "clean": 0.731,
+      "exposed": 0.928,
+      "gained": 424,
+      "lost": 30
+    }
+  ],
+  "dinov2_s14/strong": [
+    {
+      "seed": 0,
+      "clean": 0.6145,
+      "exposed": 0.6925,
+      "gained": 272,
+      "lost": 116
+    },
+    {
+      "seed": 1,
+      "clean": 0.6205,
+      "exposed": 0.711,
+      "gained": 274,
+      "lost": 93
+    },
+    {
+      "seed": 2,
+      "clean": 0.59,
+      "exposed": 0.6795,
+      "gained": 293,
+      "lost": 114
+    },
+    {
+      "seed": 3,
+      "clean": 0.5945,
+      "exposed": 0.68,
+      "gained": 290,
+      "lost": 119
+    },
+    {
+      "seed": 4,
+      "clean": 0.605,
+      "exposed": 0.696,
+      "gained": 282,
+      "lost": 100
+    },
+    {
+      "seed": 5,
+      "clean": 0.5985,
+      "exposed": 0.692,
+      "gained": 279,
+      "lost": 92
+    },
+    {
+      "seed": 6,
+      "clean": 0.6085,
+      "exposed": 0.695,
+      "gained": 294,
+      "lost": 121
+    },
+    {
+      "seed": 7,
+      "clean": 0.5905,
+      "exposed": 0.716,
+      "gained": 325,
+      "lost": 74
+    },
+    {
+      "seed": 8,
+      "clean": 0.6255,
+      "exposed": 0.7105,
+      "gained": 258,
+      "lost": 88
+    },
+    {
+      "seed": 9,
+      "clean": 0.605,
+      "exposed": 0.709,
+      "gained": 307,
+      "lost": 99
+    }
+  ]
+}

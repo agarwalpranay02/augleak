@@ -36,11 +36,30 @@ def _sha_ok(path, prefix):
     return h.hexdigest().startswith(prefix)
 
 
+IMAGENET_MEAN = (0.485, 0.456, 0.406)
+IMAGENET_STD = (0.229, 0.224, 0.225)
+
+
+class Wrapped(torch.nn.Module):
+    """A model that maps normalised images to an embedding, with its own normalisation."""
+    def __init__(self, m, mean, std):
+        super().__init__(); self.m = m; self.mean, self.std = mean, std
+
+    def forward(self, x):
+        return self.m(x)
+
+
 def load(name):
+    if name == "sscd":      # SSCD copy-detection descriptor (Pizzi et al., 2022), disc_mixup TorchScript model
+        path = os.environ.get("AUGLEAK_WEIGHTS", "weights") + "/sscd_disc_mixup.torchscript.pt"
+        return Wrapped(torch.jit.load(path, map_location="cpu"), IMAGENET_MEAN, IMAGENET_STD).eval()
+    if name == "dinov2_s14":  # DINOv2 ViT-S/14 (Oquab et al., 2024), CLS embedding
+        m = torch.hub.load("facebookresearch/dinov2", "dinov2_vits14")
+        return Wrapped(m, IMAGENET_MEAN, IMAGENET_STD).eval()
     if name in CLIP:
         import open_clip
         arch, path, sha = CLIP[name]
-        assert _sha_ok(path, sha), f"checksum mismatch for {path}"
+        assert os.environ.get("AUGLEAK_SKIP_SHA") or _sha_ok(path, sha), f"checksum mismatch for {path}"
         m, _, _ = open_clip.create_model_and_transforms(arch, pretrained=path)
         return ClipImage(m).eval()
     arch, path = WEIGHTS[name]

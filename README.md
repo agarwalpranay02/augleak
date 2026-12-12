@@ -32,16 +32,40 @@
 
 ## The problem
 
-Many public image datasets are released already augmented. Each photograph comes with rotated, flipped, recoloured and filtered copies, and nothing in the file list says which files belong together. Split such a release at random and almost every test image has a copy in training: with 4 versions per photograph and a 20% test set, **99.2%** of test images do. The test score then measures memory, not generalisation.
+Many public image datasets are released already augmented. Each photograph comes with rotated, flipped, recoloured and filtered copies, and nothing in the file list says which files belong together. Split such a release at random and almost every test image has a copy in training: with 4 versions per photograph and a 20% test set, **99.2%** of test images do. The test score then gives little weight to photographs from unseen sources.
 
 How much that matters, measured on a controlled release where fresh photographs give the true answer:
 
-| | Reported on a random split | On fresh photographs |
+| CIFAR-Aug model (medium edits) | Reported on a random split | On fresh photographs |
 |---|---|---|
 | MobileNetV3, fine-tuned (8 versions per photo) | **98.2%** | **73.6%** |
 | EfficientNet-B0, fine-tuned | 98.8% | 75.0% |
+| CLIP ViT-B/32, fine-tuned (three seeds) | **98.85%** | **87.03%** |
 
 With weak or medium edits the reported number is up to 38 points too high. With strong edits it can be too low, because the test images are distorted. A frozen CLIP ViT-B/32 shows the same pattern.
+
+## What changes when the test photos stay fixed?
+
+We replaced 400 training images with edited versions of the test photographs, keeping the training size and class counts fixed. With medium edits, the ranking of two nearest-neighbour classifiers reversed.
+
+| CIFAR-Aug · 10 randomisations | Unseen sources | Siblings in training | Change |
+|---|---:|---:|---:|
+| SSCD | 42.9% | **98.3%** | +55.45 points |
+| DINOv2 | **72.9%** | 93.3% | +20.40 points |
+
+[Explore the paired experiment](https://augleak.vercel.app/paper/results#paired) · [Reproduce it](research/README_GPU.md)
+
+## Copy detection on matched images
+
+| Evaluation | Pixel views | SSCD cosine | DINOv2 cosine |
+|---|---:|---:|---:|
+| CIFAR-Aug, medium edits · 8,000 images | 0.420 | **0.914** | 0.587 |
+| Ridge gourd · 9,000 images | **0.568** | 0.262 | 0.056 |
+| Brinjal · 12,750 variants | **0.732** | 0.683 | 0.598 |
+
+Values are binned pairwise average precision. On medium CIFAR edits, fusing SSCD with pixel views scores 0.913 AP and recovers 41.2% of sources exactly at α = 0.001. The experimental descriptors run in Python. The browser auditor uses pixel views.
+
+The brinjal v2 release contains 850 original photographs in addition to the variants. Its published split keeps each source together. With the originals as queries, both descriptors rank a correct variant first for 849 of 850 photographs. [Research code](research) · [Ridge gourd dataset](https://doi.org/10.21227/469z-vm04) · [Brinjal dataset](https://doi.org/10.17632/c39p3k87g2.2)
 
 ## What AugLeak does
 
@@ -68,14 +92,14 @@ The app also presents the research behind it, with interactive figures:
 - **Theory:** the three results as calculators. You can work out how many test images a split exposes, what the reported accuracy is made of, and why a group that is split into pieces still leaks.
 - **Results:** every experiment as a chart. You can switch the backbone (MobileNetV3, EfficientNet-B0, CLIP ViT-B/32), the edit strength and the classifier.
 - **Detector:** precision–recall curves against perceptual hashing and ImageNet embeddings. On the Leaf-B release, AugLeak's average precision is 0.76 against 0.20 for the embedding baseline. Splitting by its groups cuts the leftover accuracy overstatement from +7.7 to +1.1 points.
-- **Dataset audits:** seven public collections, checked on their official splits. The 147 top-ranked PlantDoc, brain-MRI, CIFAR-10 and COVID-CXR pairs were judged by eye, blind and shuffled with 42 lower-ranked controls; the leaf releases are checked against their own file numbering. The audits found:
+- **Dataset audits:** seven public collections, evaluated with official splits or constructed splits as documented. The 147 top-ranked PlantDoc, brain-MRI, CIFAR-10 and COVID-CXR pairs were judged by eye, blind and shuffled with 42 lower-ranked controls; the leaf releases are checked against their own file numbering. The audits found:
   - at least 32% of a brain-MRI benchmark's test images are copies of training images, including 88 byte-identical files
   - 10.6% of PlantDoc's test set is compromised, some of it filed under another label
   - an image-level split of a COVID-19 chest X-ray collection overstates accuracy by 5.6 points, and five radiographs are filed under two patient identifiers
   - 8% of Fruits-360 test images are nearby frames of a training video
   - 2.7% of the CIFAR-10 test set is flagged, and 52 of the 60 top-ranked pairs are the same photograph
-  - two leaf-disease releases contain the same leaves photographed again (56 and 55 of the top 60 cross-source pairs join source numbers at most 5 apart)
-- **Full-resolution check:** on PlantDoc-Aug, the same edits applied to 2,342 PlantDoc field photographs at 160 pixels, a random split reports 97.9% (1-NN) where fresh photographs give 39.2%.
+  - two leaf-disease releases show close matches between nearby source numbers (56 and 55 of the top 60 cross-source pairs join source numbers at most 5 apart)
+- **Field-photo check:** on PlantDoc-Aug, the same edits applied to 2,342 PlantDoc field photographs at 160 pixels, a random split reports 97.9% (1-NN) where fresh photographs give 39.2%.
 
 <table>
 <tr>

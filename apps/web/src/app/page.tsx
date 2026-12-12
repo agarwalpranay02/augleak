@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContactSheet } from "@/components/home/ContactSheet";
+import { PairedExposure } from "@/components/paper/PairedExposure";
 import { HomeInflation } from "@/components/home/HomeInflation";
 import { AUDITS, PAPER } from "@/lib/site";
 
@@ -17,7 +18,7 @@ export default function Home() {
         <div>
           <h1 className="head head-xl">Your test set has seen training before.</h1>
           <p className="lede mt-6">
-            Many public image datasets ship every photograph with flipped, rotated and filtered copies. Split one at random and copies land on both sides, so the test score measures memory. AugLeak finds those copies from the pixels alone, on your device, at a false-link rate you choose.
+            Many public image datasets ship every photograph with flipped, rotated and filtered copies. Split one at random and copies land on both sides, and the model may recognise the photograph. AugLeak uses pixels and class labels to find likely matches on your device.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/audit" className="btn btn-ink">Audit your dataset</Link>
@@ -33,7 +34,7 @@ export default function Home() {
           <div>
             <h2 className="head head-l">The reported number can be wrong in either direction.</h2>
             <p className="lede mt-5">
-              On CIFAR-Aug, where fresh photographs give the truth, a random split overstates accuracy by up to 38 points. With heavy edits it understates it, because the test images are distorted copies. A CLIP model trained on 400 million images is misled the same way.
+              On CIFAR-Aug with medium edits, a fully fine-tuned CLIP ViT-B/32 averaged 98.85% on a random image split and 87.03% on held-out photographs. With heavy edits, distorted test copies can be harder to classify than the original photos.
             </p>
             <Link href="/paper/results" className="btn btn-line mt-7">Explore every result</Link>
           </div>
@@ -41,11 +42,13 @@ export default function Home() {
         </div>
       </section>
 
+      <PairedExposure />
+
       <section className="wrap py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
           <div>
             <h2 className="head head-l">How AugLeak finds a copy</h2>
-            <p className="lede mt-5">Four steps run on every pair of same-class images. The result is a link with a p-value, not a similarity score with a guessed threshold.</p>
+            <p className="lede mt-5">Four steps run on every pair of same-class images. A fitted reference distribution turns similarity scores into candidate links. Review the pairs before using the groups.</p>
             <Link href="/paper/detector" className="btn btn-line mt-7">How the detector is tested</Link>
           </div>
           <ol className="grid gap-px overflow-hidden rounded-md border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">

@@ -18,7 +18,7 @@ export function AuditApp() {
 
   const tabs = [
     { id: "split", label: "Check a split", sub: "Train and test folders: which test images have a copy in training" },
-    { id: "groups", label: "Find copy groups", sub: "One folder, before you split: group the copies and get a leak-free split" },
+    { id: "groups", label: "Find copy groups", sub: "One folder, before you split: group the copies and split by the detected groups" },
     { id: "model", label: "Score a model", sub: "Check a split, then upload predictions: accuracy on copied vs. clean test images" },
   ] as const;
 

@@ -30,13 +30,13 @@ export default function TheoryPage() {
         <DecompCalc />
       </Prop>
       <Prop n={3} title="Splitting by detected groups needs complete groups"
-        statement={<>If a detector cuts one photograph&apos;s versions into m pieces and a group-aware split sends each piece to the test set with probability ρ, every test member of that group is still exposed with probability 1 − ρ<sup>m−1</sup>. A detector that finds 87.5% of the copy pairs but leaves one version on its own (m = 2) still exposes it with probability 0.8.</>}>
+        statement={<>If a detector cuts one photograph&apos;s versions into m pieces and a group-aware split independently sends each piece to the test set with probability ρ, every test member of that group is still exposed with probability 1 − ρ<sup>m−1</sup>. A detector that finds 87.5% of the copy pairs but leaves one version on its own (m = 2) still exposes it with probability 0.8.</>}>
         <FragCalc />
       </Prop>
       <section className="border-t border-[var(--line)] py-12">
         <div className="wrap measure">
           <h2 className="head head-m">Exposure is not the same as exploitation</h2>
-          <p className="lede mt-4">The inflation is q(a<sub>L</sub> − a<sub>U</sub>): an exposed copy only inflates the score if the model can use it. Experiments show the inflation comes from copies that sit close to the test image in the model&apos;s own representation, so a detector that finds those, without finding every copy, already removes most of it.</p>
+          <p className="lede mt-4">Under a fixed unexposed reference, the exposure term is q(a<sub>L</sub> − a<sub>U</sub>): an exposed copy only inflates the score if the model can use it. Experiments show the inflation comes from copies that sit close to the test image in the model&apos;s own representation, so a detector that finds those, without finding every copy, already removes most of it.</p>
         </div>
       </section>
     </>

@@ -3,7 +3,7 @@ export const SITE = {
   name: "AugLeak",
   tagline: "Find the test images your model has already seen",
   description:
-    "AugLeak audits image datasets for augmented copies that cross the train/test split: flips, rotations, crops, filters, repeat shots and exact duplicates, found from the pixels alone at a false-link rate you choose. It runs on your device; your images are never uploaded.",
+    "AugLeak audits image datasets for augmented copies that cross the train/test split: flips, rotations, crops, filters, repeat shots and exact duplicates, found from the pixels alone at a threshold you choose. It runs on your device; your images are never uploaded.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://augleak.vercel.app",
   github: "https://github.com/agarwalpranay02/augleak",
   issues: "https://github.com/agarwalpranay02/augleak/issues",
@@ -33,13 +33,13 @@ export const PAPER_NAV = [
 ] as const;
 
 export const PAPER = {
-  title: "Copies Across the Split: Pre-Augmented Datasets Silently Corrupt Test Accuracy, and How to Audit Them Without Metadata",
+  title: "Copies Across the Split: Measuring Exposure and Accuracy on Pre-Augmented Image Datasets",
   author: "Pranay Agarwal",
   affiliation: "Department of Computer Science and Engineering, Birla Institute of Technology Mesra, Ranchi, India",
   year: 2026,
-  status: "Manuscript under submission. A preprint link will be added here.",
+  status: "Research manuscript · experimental results and code available",
   abstract:
-    "Many public image datasets are released already augmented: each photograph is shipped together with rotated, flipped, recoloured and filtered copies, and nothing records which files belong together. We study what a random train/test split of such a release measures. If each photograph appears in k versions and a fraction ρ of the images is held out, a test image has a version in training with probability ≈ 1 − ρ^(k−1) (99.2% at k = 4), so the reported accuracy is almost entirely an accuracy on photographs the model has seen. On a controlled release built from CIFAR-10, where fresh photographs give the truth, a random split overstates accuracy by up to 38 points, and with strong edits it understates it, because the test images are distorted; a frozen CLIP ViT-B/32 trained on 400 million images shows the same pattern. We prove that splitting by detected near-duplicate groups leaves test images exposed unless groups are recovered completely, since a group cut into m pieces still leaks with probability 1 − ρ^(m−1); yet inflation is concentrated on test images whose closest training copy is close in the model's own representation, so incomplete groups can still remove most of it. We introduce AugLeak, a metadata-free detector of hidden copies with an approximately calibrated error rate, built from a filter-robust structure view, transform search, hubness correction and an extreme-value null derived from class labels. On two real releases with known groups it has the highest average precision of the methods we tested, and splitting by its groups removes most of the inflation when its views match the edits. An audit of seven public collections finds repeat shots filed as independent photographs, test images duplicated in training (some under another label), radiographs filed under two patient identifiers, and a brain-MRI benchmark in which at least 32% of test images are copies of training images.",
+    "On a random split of CIFAR photographs released in eight versions, a fully fine-tuned CLIP ViT-B/32 scores 98.85%. The same models average 87.03% on 3,000 held-out photographs. AugLeak measures how well pixel and learned descriptors recover the original photographs from their copies. On medium edits, SSCD reaches 0.914 average precision using cosine similarity. Combining it with pixel views gives 0.913, but only 41.2% of source groups are recovered exactly at a nominal threshold of 0.001. On 12,750 brinjal variants, the pixel detector reaches 0.732 average precision. The study reports which files were evaluated, whether an entire source stayed together and how far the reported accuracy moved.",
 } as const;
 
 export interface Audit {
@@ -117,11 +117,11 @@ export const AUDITS: Audit[] = [
   },
   {
     id: "leaf", name: "Two public leaf-disease releases", short: "Leaf-A, Leaf-B",
-    source: "Unnamed during review", url: "",
-    licence: "As stated by their creators", split: "Released with 15–16 versions per photograph", size: "9,000 and 13,600 images · 3 classes each",
-    headline: "56/60", headlineText: "top cross-source pairs join neighbouring source numbers: repeat shots of one leaf",
+    source: "IEEE DataPort (ridge gourd) and Mendeley Data v2 (brinjal)", url: "https://doi.org/10.17632/c39p3k87g2.2",
+    licence: "CC BY 4.0 (both releases)", split: "Released with 15–16 versions per photograph", size: "9,000 and 13,600 images · 3 classes each",
+    headline: "56/60", headlineText: "top ridge-gourd cross-source pairs join nearby source numbers",
     findings: [
-      "Distinct source photographs are often the same physical leaf shot again moments later, so even a split by file-name group leaks.",
+      "Pranay Agarwal contributed to both datasets. Nearby source numbers may indicate repeat photography. Brinjal v2 keeps all versions of each source in its published split. The random splits here are experimental.",
       "AugLeak links 113 of Leaf-A's 600 and 117 of Leaf-B's 850 sources to another source at α = 10⁻².",
       "In each release one source photograph appears, with all its copies, under two different classes.",
     ],

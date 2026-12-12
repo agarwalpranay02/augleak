@@ -28,7 +28,7 @@ function Block({ id, title, text, children }: { id: string; title: string; text:
 export default function DetectorPage() {
   return (
     <>
-      <PageTitle title="Finding copies with no metadata" lede="AugLeak links two images when the evidence that they come from one photograph is strong at an error rate you choose. It needs only the images and their class labels.">
+      <PageTitle title="Finding copies with no metadata" lede="AugLeak links two images when the evidence that they come from one photograph is strong at a threshold you choose. It needs only the images and their class labels.">
         <div className="mt-6"><Link href="/audit" className="btn btn-ink">Run it on your data</Link></div>
       </PageTitle>
       <section className="border-t border-[var(--line)] py-12">
@@ -46,13 +46,18 @@ export default function DetectorPage() {
           <p className="small mt-5 measure">For N images the structure view needs 28·N² inner products of length 732: a few minutes for 13,600 images on two CPU cores, with no GPU.</p>
         </div>
       </section>
-      <Block id="benchmark" title="Against known groups" text="Two leaf releases whose file names reveal the groups, and a 500-photograph, ten-class CIFAR-Aug subset at three edit strengths. Every method is turned into links the same way, so the comparison isolates the similarity. AugLeak has the highest average precision on both real releases; ImageNet embeddings are the weakest. A CLIP embedding is a poor copy detector too: it groups images by what they show, not by which photograph they came from.">
+      <Block id="benchmark" title="Against known groups" text="Rankings use source identities from file names or the augmentation generator. Leaf-B is the full 13,600-file release. Leaf-B (15 variants) compares pixel views, SSCD and DINOv2 on the same 12,750 processed files. On that cohort the pixel detector scores 0.732 AP, raw cosine scores 0.683 with SSCD and 0.598 with DINOv2. The chart displays calibrated and fused scores.">
         <Benchmark />
       </Block>
+      <section className="wrap border-t border-[var(--line)] py-12">
+        <h2 className="head head-m">One match or the whole family?</h2>
+        <p className="mt-4 measure">We used each of the 850 original brinjal photographs to search 12,750 variants. Both SSCD and DINOv2 found a correct match first for 849 originals. Neither retrieved all 15 siblings in the first 15 results for any original.</p>
+        <p className="small mt-4 measure">Mean per-query average precision was 0.852 for SSCD and 0.836 for DINOv2. The gallery stayed fixed across 10,000 paired bootstrap resamples within class.</p>
+      </section>
       <Block id="edits" title="Which edits each method catches" text="On Leaf-B, where every copy is named by its edit.">
         <EditHeatmap />
       </Block>
-      <Block id="calibration" title="Is α the real error rate?" text="Approximately. The null needs enough classes: with only two or three classes, read α as a lower bound on the false-link rate.">
+      <Block id="calibration" title="Is α the real error rate?" text="Compare the nominal threshold with the measured fraction of files linked to another source. This rate can exceed the threshold when other classes provide a poor reference for similarity within a class.">
         <Calibration />
       </Block>
       <Block id="protocols" title="Evaluating without metadata" text="Given only images and labels, how close to the oracle split by true group can one get? Recommendation: split by detected groups, choose views by inspecting the release (pixel views for filters and flips, the invariant view for crops), and report the detector's operating point. Nothing replaces the groups the dataset creator knew.">

@@ -2,16 +2,19 @@
 // Fixtures are produced by scripts/make_fixtures.py from the bundled demo data; the test is
 // skipped when they are absent (they are large and not committed).
 import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { DIM, N_VIEWS, featuresFromRGBA, gray64FromL, hashViews, rgbaToL, structureViews } from "@/lib/engine/core/features";
 import { hashScores, structureScores } from "@/lib/engine/core/score";
 import { combinedPvalues } from "@/lib/engine/core/stats";
 import { checkSplit, type ImageRef } from "@/lib/engine/core/audit";
 
-const FX = new URL("../fixtures/", import.meta.url).pathname;
+const FX = fileURLToPath(new URL("../fixtures/", import.meta.url));
 const has = existsSync(FX + "pixels.bin");
-const f32 = (f: string) => new Float32Array(readFileSync(FX + f).buffer.slice(0));
-const f64 = (f: string) => new Float64Array(readFileSync(FX + f).buffer.slice(0));
+// Small files may share a Node buffer pool. Copy only the bytes in this file.
+const fixtureBytes = (f: string) => Uint8Array.from(readFileSync(FX + f)).buffer;
+const f32 = (f: string) => new Float32Array(fixtureBytes(f));
+const f64 = (f: string) => new Float64Array(fixtureBytes(f));
 
 describe.skipIf(!has)("parity with augleak_cli.py", () => {
   const meta = has ? JSON.parse(readFileSync(FX + "meta.json", "utf8")) : null;

@@ -99,12 +99,20 @@ out["exploit"] = expl
 NAMES = {"phash": "pHash", "phash_d4": "pHash, dihedral search", "sem": "ImageNet embedding", "inv": "Invariant embedding",
          "struct": "Structure view", "pix": "AugLeak (structure + hash)", "all": "AugLeak (+ invariant)",
          "inv_clip_b32": "CLIP ViT-B/32 embedding", "all_clip_b32": "AugLeak (+ CLIP view)"}
+NAMES.update(pix_variants="AugLeak (structure + hash)", sem_sscd="SSCD, calibrated", all_sscd="AugLeak + SSCD",
+             sem_dinov2_s14="DINOv2, calibrated", all_dinov2_s14="AugLeak + DINOv2")
 det = {}
 for key, lab in (("leafA", "Leaf-A"), ("leafB", "Leaf-B"), ("cifaraug10-weak", "CIFAR-Aug weak"), ("cifaraug10-medium", "CIFAR-Aug medium"), ("cifaraug10-strong", "CIFAR-Aug strong")):
     f = f"{RES}/detect_{key}.json"
     if not os.path.exists(f):
         continue
     d = json.load(open(f))["methods"]; mm = {}
+    gpu_file = f"{RES}/detect_{key}_gpu.json"
+    if os.path.exists(gpu_file):
+        gpu = json.load(open(gpu_file))["methods"]
+        d.update(gpu)
+    if key == "leafB":
+        d["pix_variants"] = json.load(open(f"{RES}/detect_leafB_variants_pix.json"))["methods"]["pix"]
     for m, v in d.items():
         if m not in NAMES or "AP" not in v:
             continue
@@ -116,6 +124,9 @@ for key, lab in (("leafA", "Leaf-A"), ("leafB", "Leaf-B"), ("cifaraug10-weak", "
                                  precision=round(p["P"], 4), recall=round(p["R"], 4))
                          for a, p in v["parts"].items()},
                      variants={k_: round(x, 4) for k_, x in v["parts"].get("0.001", {}).get("variant_recall", {}).items()} if key == "leafB" else None)
+    if key == "leafB":
+        det["Leaf-B (15 variants)"] = {k: mm.pop(k) for k in list(mm) if k.endswith(("_sscd", "_dinov2_s14"))}
+        det["Leaf-B (15 variants)"]["pix"] = mm.pop("pix_variants")
     det[lab] = mm
 out["detect"] = det
 
@@ -173,7 +184,7 @@ if os.path.exists(sj):
 out["audits"] = aud
 
 # ---- fine-tuning
-ft = jl(f"{RES}/finetune.jsonl")
+ft = jl(f"{RES}/finetune.jsonl") + jl(f"{RES}/finetune_vit.jsonl")
 fto = []
 for r in ft:
     r.setdefault("arch", "mobilenetv3")
@@ -183,6 +194,12 @@ for ds, arch in sorted({(r["dataset"], r["arch"]) for r in ft}):
         if s:
             fto.append(dict(dataset=ds, backbone=arch, split=sp, acc=ms([r["acc"] for r in s]), fresh=ms([r.get("fresh_acc") for r in s]), seeds=len(s)))
 out["finetune"] = fto
+paired = json.load(open(f"{RES}/paired_exposure.json"))
+out["paired"] = {
+    key: {condition: round(100 * np.mean([r[condition] for r in rows]), 4)
+          for condition in ("clean", "exposed")}
+    for key, rows in paired.items()
+}
 
 ap = argparse.ArgumentParser(); ap.add_argument("--out", default="../apps/web/src/data/paper.json")
 a = ap.parse_args()

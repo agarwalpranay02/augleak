@@ -35,9 +35,12 @@ def load(name, emb_backbone=None):
     labs = sorted({r["label"] for r in rows})
     y = np.array([labs.index(r["label"]) for r in rows]); g = np.array([r["group"] for r in rows])
     variant = np.array([r.get("variant", "") for r in rows])
-    d = np.load(f"{FE}/{name}_mobilenetv3_{128 if name.startswith('leaf') else 160}_d4.npz")
-    imgs = [Image.open(r["path"]) for r in rows]
+    imgs = [Image.open(r["path"]).copy() for r in rows]
     md5 = [hashlib.md5(open(r["path"], "rb").read()).hexdigest() for r in rows]
+    if emb_backbone is not None:
+        d = np.load(f"{FE}/{name}_{emb_backbone}_224.npz")
+        return y, g, variant, d["feat"], None, imgs, md5
+    d = np.load(f"{FE}/{name}_mobilenetv3_{128 if name.startswith('leaf') else 160}_d4.npz")
     return y, g, variant, d["feat"], d["feat_d4"], imgs, md5
 
 
@@ -169,10 +172,19 @@ def main():
         for key, keep in (("sem", ["sem"]), ("struct", ["struct"]), ("augleak", ["struct", "sem"])):
             if key in meths:
                 out["methods"][key + sfx] = evaluate(ViewScorer(base, keep), f"{a.name}_{key}{sfx}", y, g, variant, alphas)
-    fn = f"{RES}/detect_{a.name}.json"
+    gpu_run = a.emb in ("sscd", "dinov2_s14")
+    cohort = "_gpu" if gpu_run else ""
+    fn = f"{RES}/detect_{a.name}{cohort}.json"
     if os.path.exists(fn):                      # merge with methods from earlier runs
-        old = json.load(open(fn)); old["methods"].update(out["methods"]); out = old
-    json.dump(out, open(fn, "w"))
+        with open(fn) as f:
+            old = json.load(f)
+        if (old["n"], old["groups"]) != (n, out["groups"]):
+            raise ValueError(f"Different evaluation population in {fn}. Use a separate result directory.")
+        old["methods"].update(out["methods"])
+        out = old
+    with open(fn + ".tmp", "w") as f:
+        json.dump(out, f)
+    os.replace(fn + ".tmp", fn)
 
 
 if __name__ == "__main__":
