@@ -1,3 +1,4 @@
+import { Transfer } from "@/components/paper/Transfer";
 import { Crossover } from "@/components/paper/Crossover";
 import { Selection } from "@/components/paper/Selection";
 import { Replication } from "@/components/paper/Replication";
@@ -28,6 +29,7 @@ export default function ResultsPage() {
         text={<>Red is the number a paper would report. Teal is the same model on fresh photographs, and the dashed violet line a split by photograph. With weak and medium edits the report is far too high; with strong edits it is too low, because the test set is now full of distorted copies. A frozen CLIP ViT-B/32 is better on fresh photographs but no more reliable: with strong edits its error doubles. With medium edits its linear probe lands close to the truth by coincidence, as the two errors cancel.</>}>
         <InflationExplorer />
       </Block>
+      <Transfer />
       <Replication />
       <Crossover />
       <Selection />

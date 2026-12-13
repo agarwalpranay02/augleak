@@ -45,6 +45,7 @@
 | --- | --- |
 | [Compare datasets](https://augleak.vercel.app/paper/results#replication) | Switch between CIFAR-10 and EuroSAT, adjust the fraction of images with copies and compare one or five neighbours. |
 | [Compare model choices](https://augleak.vercel.app/paper/results#crossover) | Switch between trained CNNs and fixed features. [Run the experiment locally](research/CROSSOVER.md) or [download the six aggregate comparisons](apps/web/public/validation-comparison.csv). |
+| [Fine-tune a 22M-parameter transformer](research/large/) | [Compare three model families](https://augleak.vercel.app/paper/results#transfer) across the transfer study. Forty DINOv2 runs on Flowers and SVHN bring the total to 320 training runs across seven datasets. [Download results](apps/web/public/transfer-results.csv). |
 | [Test five new image datasets](research/transfer/) | Check 200 new training runs and the effect of validation copies. Recalculate the costs from [aggregate counts](research/transfer/summary/counts.csv) without a GPU. |
 | [Model selection](https://augleak.vercel.app/paper/results#selection) | Compare the cost of different filtering options on a separate test set. |
 | [Install AugLeak](https://augleak.vercel.app/install) | Add the app to your phone or desktop. |

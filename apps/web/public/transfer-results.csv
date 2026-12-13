@@ -1,0 +1,13 @@
+dataset,family,clean,exposed,cost,low,high
+Fashion-MNIST,frozen,81.95,77.33,4.63,2.57,6.68
+Fashion-MNIST,patch,71.62,71.00,0.62,-1.14,2.38
+MNIST,frozen,94.68,89.13,5.56,3.12,7.99
+MNIST,patch,78.25,78.25,0.0,0.0,0.0
+SVHN,frozen,48.38,42.00,6.38,-2.7,15.45
+SVHN,patch,20.53,20.44,0.08,-0.05,0.21
+PathMNIST,frozen,70.39,69.19,1.19,-0.79,3.18
+PathMNIST,patch,52.39,52.14,0.25,-0.37,0.87
+Flowers,frozen,82.53,80.81,1.72,-1.08,4.52
+Flowers,patch,44.33,40.90,3.43,-0.35,7.22
+Flowers,pretrained,85.40,85.40,0.0,-1.12,1.12
+SVHN,pretrained,38.85,38.90,-0.05,-0.16,0.06

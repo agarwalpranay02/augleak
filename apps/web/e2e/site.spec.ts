@@ -136,3 +136,18 @@ test("comparison separates test accuracy from validation scores", async ({ page 
   await expect(section).toContainText("9.61 points");
   expect((await page.request.get("/validation-comparison.csv")).status()).toBe(200);
 });
+
+test("transfer study separates feature selection and fine-tuning", async ({ page }) => {
+  await page.goto("/paper/results#transfer");
+  const section = page.locator("#transfer");
+  await expect(section).toContainText("Fashion-MNIST");
+  await expect(section).toContainText("+4.63");
+  await section.getByRole("button", { name: "Small models" }).click();
+  await expect(section).toContainText("MLP-Mixer");
+  await section.getByRole("button", { name: "Fine-tuned ViT" }).click();
+  await expect(section).toContainText("SVHN");
+  await expect(section).toContainText("Flowers");
+  await expect(section).not.toContainText("Fashion-MNIST");
+  await expect(section).toContainText("12 blocks");
+  expect((await page.request.get("/transfer-results.csv")).status()).toBe(200);
+});

@@ -1,0 +1,110 @@
+[
+  {
+    "dataset": "Fashion-MNIST",
+    "family": "frozen",
+    "clean": "81.95",
+    "exposed": "77.33",
+    "cost": 4.63,
+    "low": 2.57,
+    "high": 6.68
+  },
+  {
+    "dataset": "Fashion-MNIST",
+    "family": "patch",
+    "clean": "71.62",
+    "exposed": "71.00",
+    "cost": 0.62,
+    "low": -1.14,
+    "high": 2.38
+  },
+  {
+    "dataset": "MNIST",
+    "family": "frozen",
+    "clean": "94.68",
+    "exposed": "89.13",
+    "cost": 5.56,
+    "low": 3.12,
+    "high": 7.99
+  },
+  {
+    "dataset": "MNIST",
+    "family": "patch",
+    "clean": "78.25",
+    "exposed": "78.25",
+    "cost": 0.0,
+    "low": 0.0,
+    "high": 0.0
+  },
+  {
+    "dataset": "SVHN",
+    "family": "frozen",
+    "clean": "48.38",
+    "exposed": "42.00",
+    "cost": 6.38,
+    "low": -2.7,
+    "high": 15.45
+  },
+  {
+    "dataset": "SVHN",
+    "family": "patch",
+    "clean": "20.53",
+    "exposed": "20.44",
+    "cost": 0.08,
+    "low": -0.05,
+    "high": 0.21
+  },
+  {
+    "dataset": "PathMNIST",
+    "family": "frozen",
+    "clean": "70.39",
+    "exposed": "69.19",
+    "cost": 1.19,
+    "low": -0.79,
+    "high": 3.18
+  },
+  {
+    "dataset": "PathMNIST",
+    "family": "patch",
+    "clean": "52.39",
+    "exposed": "52.14",
+    "cost": 0.25,
+    "low": -0.37,
+    "high": 0.87
+  },
+  {
+    "dataset": "Flowers",
+    "family": "frozen",
+    "clean": "82.53",
+    "exposed": "80.81",
+    "cost": 1.72,
+    "low": -1.08,
+    "high": 4.52
+  },
+  {
+    "dataset": "Flowers",
+    "family": "patch",
+    "clean": "44.33",
+    "exposed": "40.90",
+    "cost": 3.43,
+    "low": -0.35,
+    "high": 7.22
+  },
+  {
+    "dataset": "Flowers",
+    "family": "pretrained",
+    "clean": "85.40",
+    "exposed": "85.40",
+    "cost": 0.0,
+    "low": -1.12,
+    "high": 1.12
+  },
+  {
+    "dataset": "SVHN",
+    "family": "pretrained",
+    "clean": "38.85",
+    "exposed": "38.90",
+    "cost": -0.05,
+    "low": -0.16,
+    "high": 0.06
+  }
+]
