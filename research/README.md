@@ -11,6 +11,12 @@ Run everything from this folder (`cd research`). The browser and API versions of
 
 See [the validation comparison](CROSSOVER.md) for training and evaluation across two datasets.
 
+## Transfer across domains
+
+[Explore the seven-dataset comparison](transfer/). The five fresh datasets include 73,200 source images. Selecting on exposed validation examples reduced test accuracy by 4.63 points on Fashion-MNIST and 5.56 points on MNIST for ten frozen-feature classifiers. Three other estimates were inconclusive. Compact transformers and mixers gave different results. The source-check simulation recovered all 140 clean winner sets using 26.5% of the possible checks under exact provenance. With a single incorrect bit the target could change in 82 fits.
+
+    python transfer/check_transfer.py transfer/summary
+
 ## Quick start: audit your own dataset
 
 The dataset must have one folder per class (`data/<class>/*.jpg`).

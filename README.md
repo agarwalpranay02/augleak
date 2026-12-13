@@ -45,6 +45,7 @@
 | --- | --- |
 | [Compare datasets](https://augleak.vercel.app/paper/results#replication) | Switch between CIFAR-10 and EuroSAT, adjust the fraction of images with copies and compare one or five neighbours. |
 | [Compare model choices](https://augleak.vercel.app/paper/results#crossover) | Switch between trained CNNs and fixed features. [Run the experiment locally](research/CROSSOVER.md) or [download the six aggregate comparisons](apps/web/public/validation-comparison.csv). |
+| [Test five new image datasets](research/transfer/) | Check 200 new training runs and the effect of validation copies. Recalculate the costs from [aggregate counts](research/transfer/summary/counts.csv) without a GPU. |
 | [Model selection](https://augleak.vercel.app/paper/results#selection) | Compare the cost of different filtering options on a separate test set. |
 | [Install AugLeak](https://augleak.vercel.app/install) | Add the app to your phone or desktop. |
 | [CLI and API](https://augleak.vercel.app/docs) | Integrate a check into your data pipeline. |

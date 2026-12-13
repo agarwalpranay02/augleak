@@ -1,0 +1,86 @@
+{
+  "fashion_frozen": {
+    "n_source": 18000,
+    "discarded": 0,
+    "seconds": 35.70300000005227,
+    "predictions": 126000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "fashion_patch": {
+    "n_source": 18000,
+    "discarded": 0,
+    "seconds": 61.26699999999255,
+    "predictions": 36000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "digit_frozen": {
+    "n_source": 18000,
+    "discarded": 0,
+    "seconds": 36.14199999999255,
+    "predictions": 126000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "digit_patch": {
+    "n_source": 18000,
+    "discarded": 0,
+    "seconds": 74.74899999999616,
+    "predictions": 36000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "svhn_frozen": {
+    "n_source": 18000,
+    "discarded": 1,
+    "seconds": 63.49899999999616,
+    "predictions": 126000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "svhn_patch": {
+    "n_source": 18000,
+    "discarded": 1,
+    "seconds": 105.81500000000233,
+    "predictions": 36000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "path_frozen": {
+    "n_source": 16200,
+    "discarded": 0,
+    "seconds": 82.37600000000384,
+    "predictions": 113400,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "path_patch": {
+    "n_source": 16200,
+    "discarded": 0,
+    "seconds": 90.71799999999348,
+    "predictions": 32400,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "flowers_frozen": {
+    "n_source": 3000,
+    "discarded": 3,
+    "seconds": 14.248999999981606,
+    "predictions": 31500,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "flowers_patch": {
+    "n_source": 3000,
+    "discarded": 3,
+    "seconds": 114.85700000001816,
+    "predictions": 9000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "cifar_frozen": {
+    "n_source": 0,
+    "discarded": null,
+    "seconds": 70.32600000000093,
+    "predictions": 126000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "euro_frozen": {
+    "n_source": 0,
+    "discarded": null,
+    "seconds": 38.095000000015716,
+    "predictions": 126000,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  }
+}
