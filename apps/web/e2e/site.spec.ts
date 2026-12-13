@@ -123,3 +123,16 @@ test("external benchmark and dataset-specific selection losses", async ({ page }
   await expect(choice).toContainText("0.00");
   expect((await page.request.get("/benchmark-results.csv")).status()).toBe(200);
 });
+
+test("comparison separates test accuracy from validation scores", async ({ page }) => {
+  await page.goto("/paper/results#crossover");
+  const section = page.locator("#crossover");
+  await expect(section).toContainText("9.61 points");
+  await expect(section).toContainText("0.25 points");
+  await section.getByRole("button", { name: "CNN checkpoints" }).click();
+  await expect(section).toContainText("0.94 points");
+  await expect(section).toContainText("0.74 points");
+  await section.getByRole("button", { name: "All candidates" }).click();
+  await expect(section).toContainText("9.61 points");
+  expect((await page.request.get("/validation-comparison.csv")).status()).toBe(200);
+});

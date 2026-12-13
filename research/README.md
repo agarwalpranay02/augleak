@@ -9,6 +9,8 @@ Both commands use the Python standard library. The first produces eleven tables.
 
 Run everything from this folder (`cd research`). The browser and API versions of the detector live in [`../apps/web/src/lib/engine`](../apps/web/src/lib/engine) and reproduce this code's results (see [`../apps/web/tests/parity.test.ts`](../apps/web/tests/parity.test.ts)).
 
+See [the validation comparison](CROSSOVER.md) for training and evaluation across two datasets.
+
 ## Quick start: audit your own dataset
 
 The dataset must have one folder per class (`data/<class>/*.jpg`).
@@ -44,7 +46,6 @@ Weights: put the timm ImageNet weights and the open_clip LAION-400M weights in `
 
 Foundation-model check: `AUGLEAK_SHORT=1 python src/exp_inflation.py --what cifar --backbone clip_b32 --seeds 3` and `python src/exp_detect.py --name cifaraug10-medium --methods inv,all --emb clip_b32` (also `weak`, `strong`); the audits pick up CLIP features automatically.
 
-Audit judgements: `results/author_judgements_key.json` lists the top-ranked PlantDoc, brain-MRI, CIFAR-10 and COVID-CXR pairs and the lower-ranked controls in the order they were shown; `results/author_judgements_answers.json` holds the author's judgement of each (same / different / unsure), and the `*_manual.json` files carry these judgements in the form the scripts read. `python src/plantdoc_confirmed.py mobilenetv3 effnet_b0 clip_b32` scores the probes on the PlantDoc copies the author confirmed (`results/plantdoc_confirmed_probes.json`). For the leaf releases, `python src/leaf_numbering.py` measures how far apart, in each release's numbering, the source photographs of the top-ranked cross-source pairs are (`results/leaf_numbering.json`).
 
 
 Raw datasets go inside this folder, one folder per dataset as named in `src/manifests.py` (symlinks are fine); timm weights under `weights/` (or set `AUGLEAK_WEIGHTS`). `run_extract.sh`, `run_detect.sh` and the other `run_*.sh` scripts run the experiments in order; set `PY` to choose the Python interpreter. Extracted features (about 600 MB) are not in the repository: `src/extract.py` rebuilds them.
@@ -64,14 +65,12 @@ src/finetune.py          end-to-end fine-tuning study
 src/plantdoc_aug.py      PlantDoc-Aug: full-resolution controlled release
 src/leaf_numbering.py    source-number distance of top-ranked leaf pairs
 src/plantdoc_confirmed.py probes on the PlantDoc copies confirmed by eye
-src/rater_agreement.py   agreement between a second rater and the judging author
 src/selection.py         validation filtering with separate test sources
 src/selection_summary.py check policy records and compute selection loss
 src/paper_tables.py      regenerate the eleven benchmark tables
 ```
 
 
-Figures are drawn 5.5 in wide; set `AUGLEAK_COL2=6.5` for a 6.5 in text width. Judgements of candidate duplicate pairs are in `results/*_manual.json` and `results/author_judgements_*.json`.
 
 Datasets: CIFAR-10 images (github.com/YoongiKim/CIFAR-10-images), PlantDoc (github.com/pratikkayal/PlantDoc-Dataset), COVID-19 image data collection (github.com/ieee8023/covid-chestxray-dataset), Brain Tumor Classification MRI (github.com/SartajBhuvaji/Brain-Tumor-Classification-DataSet), Fruits-360 (github.com/Horea94/Fruit-Images-Dataset, 15 classes), and the ridge-gourd and brinjal v2 datasets cited in README_GPU.md.
 
@@ -79,9 +78,7 @@ Datasets: CIFAR-10 images (github.com/YoongiKim/CIFAR-10-images), PlantDoc (gith
 
 See [`../LICENSE`](../LICENSE). Datasets keep their own licences.
 
-## Second rater
 
-A second rater judges the pairs in `results/author_judgements_key.json` without opening `results/author_judgements_answers.json`, saves answers in the same format, and runs `python src/rater_agreement.py their_answers.json`. The script prints raw agreement and Cohen's kappa and writes `output/rater2.tex`.
 
 ## PlantDoc-Aug
 

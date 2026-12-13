@@ -24,6 +24,7 @@ export default function PaperPage() {
           <p className="mt-4 measure"><Link className="underline" href="/paper/results#selection">Test the cost of choosing the wrong classifier</Link> on separate photographs, with and without copy filtering.</p>
           <p className="mt-4 measure">We also tested 3,000 EuroSAT satellite tiles under the same one-neighbour intervention. Without copies, SSCD led by 9.43 points. With an edited copy for every query, SSCD led by 18.57 points.</p>
           <Link className="btn btn-line mt-5" href="/paper/results#replication">Compare both datasets</Link>
+          <Link className="btn btn-line mt-5" href="/paper/results#crossover">Compare model choices</Link>
           <h2 className="head head-m mt-12">Explore the evidence</h2>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-md border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">
             {PARTS.map((p) => (

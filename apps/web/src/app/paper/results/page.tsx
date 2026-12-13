@@ -1,3 +1,4 @@
+import { Crossover } from "@/components/paper/Crossover";
 import { Selection } from "@/components/paper/Selection";
 import { Replication } from "@/components/paper/Replication";
 import { PairedExposure } from "@/components/paper/PairedExposure";
@@ -28,6 +29,7 @@ export default function ResultsPage() {
         <InflationExplorer />
       </Block>
       <Replication />
+      <Crossover />
       <Selection />
       <PairedExposure />
       <Block id="size" title="Smaller releases are inflated more" text="The same experiment with fewer source photographs. Copies of a test image are a larger share of what the model sees when there is less else to learn from.">
@@ -36,7 +38,7 @@ export default function ResultsPage() {
       <Block id="real" title="Real releases" text="Two leaf-disease releases whose file names reveal the groups, and the COVID-19 radiograph collection with patients as groups. The random split overstates the accuracy of a split by true group in every case.">
         <RealReleases />
       </Block>
-      <Block id="exploit" title="Inflation comes from close copies" text="Test images of a random split, binned by how close their nearest training copy is in the model's own features. Distant copies (often heavy filters) do not help the model; close ones push accuracy towards 100%. So a detector does not need every copy, only the ones the model can use.">
+      <Block id="exploit" title="Inflation comes from close copies" text="Test images of a random split, binned by how close their nearest training copy is in the model's own features. Distant copies (often heavy filters) do not help the model; close ones push accuracy towards 100%. Even a good ranking can leave related images on both sides of a split.">
         <ExploitChart />
       </Block>
       <Block id="finetune" title="Fine-tuning does not remove it" text="The CLIP ViT-B/32 image tower was fine-tuned end to end on an RTX 3050 for three seeds, using 32-pixel inputs resized to 224 pixels. The same model is scored on its internal split and on 3,000 held-out CIFAR test images.">
