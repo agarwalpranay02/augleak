@@ -4,7 +4,7 @@ import { useState } from "react";
 import results from "@/data/selection.json";
 
 const methods = ["No filtering", "Pixel matching", "Random · pixel count", "SSCD matching", "Random · SSCD count", "Known source IDs"];
-const datasets = ["CIFAR-10", "Ridge gourd", "Brinjal"] as const;
+const datasets = ["CIFAR-10", "EuroSAT", "Ridge gourd", "Brinjal"] as const;
 const levels = ["0", "50", "100"] as const;
 
 export function Selection() {
@@ -19,7 +19,13 @@ export function Selection() {
         <h2 className="head head-l" id="selection-heading">Can an audit recover the better choice?</h2>
         <p className="lede mt-5">Pick a classifier on a validation set, then score it on separate photographs. The bars show how many accuracy points that choice cost compared with the best classifier on those photographs.</p>
         <p className="small mt-4">We filtered the training gallery for validation only. Each random control removes the same number of images from each class as the corresponding detector. All methods use the same unfiltered gallery at test time.</p>
-        <p className="small mt-4">At full exposure, SSCD filtering found the best classifier in all ten CIFAR panels even though it missed 356 of 1,500 copies. On ridge gourd, pixel filtering increased the average loss. A good choice can still leave copies behind.</p>
+        <p className="small mt-4">{dataset === "EuroSAT"
+          ? "Every strategy picked a test winner in all ten groups. Zero loss means the model choice held up. Accuracy still rose when copies were added."
+          : dataset === "CIFAR-10"
+          ? "At full exposure, SSCD filtering found the best classifier in all ten groups even though it missed 356 of 1,500 copies."
+          : dataset === "Ridge gourd"
+          ? "At full exposure, pixel filtering increased average loss from 0.58 to 1.42 points."
+          : "At full exposure, pixel filtering reduced average loss from 0.82 points to zero."}</p>
       </div>
       <div>
         <div className="flex flex-wrap gap-4">
@@ -45,7 +51,7 @@ export function Selection() {
             <span className="num text-right">{v.toFixed(2)}</span>
           </div>)}
         </div>
-        <p className="small mt-5">Scale 0–{scale} points. Nominal threshold 0.001. {dataset === "CIFAR-10" ? "Ten disjoint panels, each with 150 validation and 150 test images. Candidates were SSCD, DINOv2 and CLIP." : "Ten repeated splits of the same sources. Candidates were SSCD and DINOv2. Only processed variants were used."}</p>
+        <p className="small mt-5">Scale 0–{scale} points. Nominal threshold 0.001. {(dataset === "CIFAR-10" || dataset === "EuroSAT") ? "Ten disjoint panels, each with 150 validation and 150 test images. Candidates were SSCD, DINOv2 and CLIP." : "Ten repeated splits of the same sources. Candidates were SSCD and DINOv2. Only processed variants were used."}</p>
       </div>
     </section>
   );

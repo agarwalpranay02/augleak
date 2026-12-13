@@ -22,7 +22,8 @@ export default function PaperPage() {
           <h2 className="head head-m mt-12">What happens when only training changes?</h2>
           <p className="mt-4 measure">A replication used 18,000 additional CIFAR files, including 3,000 fixed queries. When every query had an edited sibling in training, SSCD overtook DINOv2 in all ten panels with one neighbour. With five neighbours, DINOv2 kept its lead.</p>
           <p className="mt-4 measure"><Link className="underline" href="/paper/results#selection">Test the cost of choosing the wrong classifier</Link> on separate photographs, with and without copy filtering.</p>
-          <Link className="btn btn-line mt-5" href="/paper/results#replication">Explore the replication</Link>
+          <p className="mt-4 measure">We also tested 3,000 EuroSAT satellite tiles under the same one-neighbour intervention. Without copies, SSCD led by 9.43 points. With an edited copy for every query, SSCD led by 18.57 points.</p>
+          <Link className="btn btn-line mt-5" href="/paper/results#replication">Compare both datasets</Link>
           <h2 className="head head-m mt-12">Explore the evidence</h2>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-md border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">
             {PARTS.map((p) => (

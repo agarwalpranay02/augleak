@@ -110,3 +110,16 @@ test("research overview and model selection controls", async ({ page }) => {
   await panel.getByLabel("Validation images with copies").selectOption("50");
   await expect(panel).toContainText("1.75");
 });
+
+test("external benchmark and dataset-specific selection losses", async ({ page }) => {
+  await page.goto("/paper/results#replication");
+  const graph = page.locator("#replication");
+  await graph.getByRole("button", { name: /EuroSAT/ }).click();
+  await expect(graph.locator("dd").first()).toHaveText("99.00%");
+  await graph.getByRole("slider").press("Home");
+  await expect(graph.locator("dd").first()).toHaveText("82.37%");
+  const choice = page.locator("#selection");
+  await choice.getByLabel("Dataset").selectOption("EuroSAT");
+  await expect(choice).toContainText("0.00");
+  expect((await page.request.get("/benchmark-results.csv")).status()).toBe(200);
+});
