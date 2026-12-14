@@ -17,7 +17,7 @@ See [the validation comparison](CROSSOVER.md) for training and evaluation across
 
 ## Transfer across domains
 
-[Explore the seven-dataset comparison](transfer/). The five fresh datasets include 73,200 source images. Selecting on exposed validation examples reduced test accuracy by 4.63 points on Fashion-MNIST and 5.56 points on MNIST for ten frozen-feature classifiers. Three other estimates were inconclusive. Compact transformers and mixers gave different results. The source-check simulation recovered all 140 clean winner sets using 26.5% of the possible checks under exact provenance. With a single incorrect bit the target could change in 82 fits.
+[Explore the seven-dataset comparison](transfer/). The five fresh datasets include 73,200 source images. Selecting on exposed validation examples reduced test accuracy by 4.63 points on Fashion-MNIST and 5.56 points on MNIST for ten frozen-feature classifiers. Three other estimates were inconclusive. Compact transformers and mixers gave different results. The source-check simulation recovered all 140 clean winner sets using 26.5% of the possible checks under exact provenance. In a separate full review, one wrong membership label could change ties in 82 fits. At least one original winner always remained.
 
     python transfer/check_transfer.py transfer/summary
 

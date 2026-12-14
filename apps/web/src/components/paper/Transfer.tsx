@@ -56,7 +56,7 @@ export function Transfer() {
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <p className="small">Each panel swaps which block has training copies. We average the two directions before computing pointwise intervals. Differences use unrounded scores. <a className="underline underline-offset-4" href="/transfer-results.csv" download>Download all comparisons (CSV)</a></p>
-        <p className="small">In a separate simulation across seven datasets, checking 6,527 of 24,600 source records recovered all 140 winning sets. A single incorrect record could change the answer in 82 cases. <a className="underline underline-offset-4" href="https://github.com/agarwalpranay02/augleak/tree/main/research/transfer">Inspect the source checks</a></p>
+        <p className="small">In a separate simulation across seven datasets, checking 6,527 of 24,600 source records recovered all 140 winning sets. When we checked every record and flipped one source label at a time, ties could change in 82 of 140 fits. At least one original winner always remained. <a className="underline underline-offset-4" href="https://github.com/agarwalpranay02/augleak/tree/main/research/transfer">Inspect the source checks</a></p>
       </div>
     </div>
   </section>;
