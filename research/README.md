@@ -1,3 +1,9 @@
+# AugLeak experiments
+
+[Reproduce the three-network comparison](repeat/) · [Study partial validation exposure](sensitivity/) · [Inspect all decisions](repeat/outcomes.csv)
+
+The 320 panel fits and 36 architecture fits answer different questions. The panel comparisons change candidate pools. The additional fits compare three pretrained networks at epoch eight and retain both directions of every comparison. Results describe the sampled archives. Test data are reserved within each fit.
+
 # AugLeak research code
 
 This directory contains the public implementation, evaluation protocols and measurements for [AugLeak](https://augleak.vercel.app). Start with the saved results before downloading weights.

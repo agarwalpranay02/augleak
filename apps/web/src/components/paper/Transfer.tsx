@@ -34,6 +34,11 @@ export function Transfer() {
           <p className="small measure mt-4">{family.desc}</p>
         </div>
       </div>
+      <div className="mt-7 border-l-4 border-[var(--train)] pl-5">
+        <h3 className="head head-s">What if the networks themselves compete?</h3>
+        <p className="small mt-2 max-w-4xl">In 36 additional fits, we compared ResNet-18, MobileNetV3-Small and DINOv2 after eight epochs. Choosing with validation copies cost 2.75 test points on Flowers and gained 0.26 on brinjal. Each figure averages three paired runs on the same archive. We introduced overlap deliberately and preserved the published brinjal test sources.</p>
+        <a className="small mt-2 inline-block underline underline-offset-4" href="https://github.com/agarwalpranay02/augleak/tree/main/research/repeat">See every run and the training code</a>
+      </div>
       <div className="sheet mt-7 p-5 sm:p-8" aria-live="polite" aria-atomic="true">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="head text-xl">Test accuracy lost to selection</h3>
@@ -56,7 +61,7 @@ export function Transfer() {
       </div>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <p className="small">Each panel swaps which block has training copies. We average the two directions before computing pointwise intervals. Differences use unrounded scores. <a className="underline underline-offset-4" href="/transfer-results.csv" download>Download all comparisons (CSV)</a></p>
-        <p className="small">In a separate simulation across seven datasets, checking 6,527 of 24,600 source records recovered all 140 winning sets. When we checked every record and flipped one source label at a time, ties could change in 82 of 140 fits. At least one original winner always remained. <a className="underline underline-offset-4" href="https://github.com/agarwalpranay02/augleak/tree/main/research/transfer">Inspect the source checks</a></p>
+        <p className="small">In a separate simulation across seven datasets, checking 6,527 of 24,600 source records recovered all 140 winning sets. Allowing one wrong answer per comparison, full inspection guaranteed the whole winner set in 58 cases and at least one specific winner in 107. <a className="underline underline-offset-4" href="https://github.com/agarwalpranay02/augleak/tree/main/research/transfer">Inspect the source checks</a></p>
       </div>
     </div>
   </section>;

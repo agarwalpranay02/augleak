@@ -151,3 +151,20 @@ test("transfer study separates feature selection and fine-tuning", async ({ page
   await expect(section).toContainText("12 blocks");
   expect((await page.request.get("/transfer-results.csv")).status()).toBe(200);
 });
+
+test("exposure explorer keeps the clean reference and separates model pools", async ({ page }) => {
+  await page.goto("/paper/results#exposure");
+  const lab = page.locator("#exposure");
+  await expect(lab).toContainText("5.80 pp");
+  const range = lab.getByRole("slider");
+  await range.press("End");
+  await expect(lab).toContainText("9.61 pp");
+  await lab.getByRole("button", {name: "CNN checkpoints"}).click();
+  await expect(lab).toContainText("−0.94 pp");
+  await lab.getByRole("button", {name: "ResNet + MobileNet"}).click();
+  await expect(lab).toContainText("16.15 pp");
+  await range.press("Home");
+  await expect(lab).toContainText("0.00 pp");
+  const result = await page.request.get("/exposure.csv");
+  expect((await result.text()).trim().split("\n")).toHaveLength(28);
+});

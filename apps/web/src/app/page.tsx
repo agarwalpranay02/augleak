@@ -1,3 +1,4 @@
+import { ExposureLab } from "@/components/paper/ExposureLab";
 import Link from "next/link";
 import { ContactSheet } from "@/components/home/ContactSheet";
 import { PairedExposure } from "@/components/paper/PairedExposure";
@@ -5,8 +6,8 @@ import { HomeInflation } from "@/components/home/HomeInflation";
 import { AUDITS, PAPER } from "@/lib/site";
 
 const STEPS = [
-  ["Structure view", "A blurred grey thumbnail inside a centred disc. It survives recolouring, CLAHE, thresholding and gamma, which fool ImageNet and CLIP embeddings."],
-  ["Transform search", "Each image is matched against flips, quarter-turns, rotations up to 45° and crops of the other, so geometric copies line up."],
+  ["Structure view", "A blurred grey thumbnail inside a centred disc. It can retain leaf structure after recolouring, thresholding or contrast changes."],
+  ["Transform search", "Each image is matched against flips, quarter-turns, rotations up to 45Â° and crops of the other, so geometric copies line up."],
   ["Hubness correction", "Dark or low-texture images resemble everything. A pair only counts if each image singles out the other."],
   ["A null built from labels", "The best matches across classes give a reference for unusually similar images. Label errors or repeated backgrounds can make this reference unreliable."],
 ] as const;
@@ -16,15 +17,19 @@ export default function Home() {
     <>
       <section className="wrap grid gap-10 pt-10 pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-14 lg:pt-16">
         <div>
-          <h1 className="head head-xl">Your test set has seen training before.</h1>
-          <p className="lede mt-6">
-            Many public image datasets ship every photograph with flipped, rotated and filtered copies. Split one at random and copies land on both sides, and the model may recognise the photograph. AugLeak uses pixels and class labels to find likely matches on your device.
+          <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-[var(--train)]">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/></svg>
+            Private, in-browser image audit
+          </div>
+          <h1 className="head head-xl">Find the copies hiding in your <span className="text-[var(--train)]">test set.</span></h1>
+          <p className="lede mt-5">
+            A crop or a flip can put the same photo in training and testing. AugLeak compares pixels and class labels, then shows you which pairs to review before you trust the score.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/audit" className="btn btn-ink">Audit your dataset</Link>
-            <Link href="/audit?demo=1" className="btn btn-line">Run the demo on Fruits-360</Link>
+            <Link href="/audit?demo=1" className="btn btn-line">Try the Fruits-360 demo</Link>
           </div>
-          <p className="tiny mt-5">No upload, no account. Works on phones and computers, and installs like an app.</p>
+          <p className="tiny mt-5">Your images stay on this device. No account required.</p>
         </div>
         <ContactSheet />
       </section>
@@ -32,17 +37,18 @@ export default function Home() {
       <section className="border-y border-[var(--line)] bg-[var(--sheet)]">
         <div className="wrap grid gap-10 py-16 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-14">
           <div>
-            <h2 className="head head-l">The reported number can be wrong in either direction.</h2>
+            <h2 className="head head-l">How much can a split change accuracy?</h2>
             <p className="lede mt-5">
               On CIFAR-Aug with medium edits, a fully fine-tuned CLIP ViT-B/32 averaged 98.85% on a random image split and 87.03% on held-out photographs. With heavy edits, distorted test copies can be harder to classify than the original photos.
             </p>
-            <Link href="/paper/results" className="btn btn-line mt-7">Explore every result</Link>
+            <Link href="/paper/results" className="btn btn-line mt-7">Explore the results</Link>
             <p className="small mt-5"><Link href="/paper/results#transfer" className="underline underline-offset-4">Compare five new datasets</Link> and see what changed when we fine-tuned a 22-million-parameter transformer.</p>
           </div>
           <HomeInflation />
         </div>
       </section>
 
+      <ExposureLab />
       <PairedExposure />
 
       <section className="wrap py-16">

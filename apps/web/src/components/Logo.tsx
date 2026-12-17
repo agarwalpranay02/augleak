@@ -1,23 +1,18 @@
-/** The AugLeak mark: a training frame and a test frame on either side of the film edge, joined by a grease-pencil loop. */
-export function Mark({ className = "h-8 w-8" }: { className?: string }) {
-  // The app icon: a training frame and a test frame joined by a link.
+/** A split A with a registration dot. The artwork also appears in the install and share icons. */
+export function Mark({ className = "h-9 w-9" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 512 512" aria-hidden="true">
-      <rect width="512" height="512" rx="112" fill="#0b1524" />
-      <rect x="120" y="156" width="110" height="200" rx="34" fill="#1b2d4b" stroke="#5f95d6" strokeWidth="20" />
-      <rect x="282" y="156" width="110" height="200" rx="34" fill="#2b2414" stroke="#e0a43a" strokeWidth="20" />
-      <path d="M176 256H336" stroke="#ff3d74" strokeWidth="26" strokeLinecap="round" />
-      <circle cx="176" cy="256" r="24" fill="#ff3d74" />
-      <circle cx="336" cy="256" r="24" fill="#ff3d74" />
+    <svg className={className} viewBox="0 0 128 128" aria-hidden="true">
+      <rect width="128" height="128" rx="30" fill="#102524"/>
+      <path fill="#65E3C6" d="M13 103 51 29Q55 21 64 21H76L34 103Z"/>
+      <path fill="#F8FBF5" d="M73 42 84 21 117 103H95Z"/>
+      <circle cx="64" cy="87" r="12" fill="#FF785E"/>
     </svg>
   );
 }
 
 export function Wordmark() {
-  return (
-    <span className="inline-flex items-center gap-2">
-      <Mark />
-      <span className="head text-[23px] leading-none">AugLeak</span>
-    </span>
-  );
+  return <span className="inline-flex items-center gap-2.5">
+    <Mark />
+    <span className="text-[23px] font-bold leading-none tracking-[-0.055em]">AugLeak</span>
+  </span>;
 }
