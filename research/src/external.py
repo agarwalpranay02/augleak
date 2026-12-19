@@ -11,7 +11,7 @@ from replicate import score
 
 URL = "https://zenodo.org/records/7711810/files/EuroSAT_RGB.zip?download=1"
 MD5 = "f46e308c4d50d4bf32fedad2d3d62f3b"
-MODELS = ("sscd","dinov2_s14","clip_b32")
+MODELS = ("dinov2_s14","clip_b32")
 PLAN = "578fb47cc8300322865fb68d4337e08a2c8664a2639277fdc6b1d7094c496d2c"
 
 
@@ -179,42 +179,6 @@ def extract(args,meta):
         write_json(args.out/f"features_{model}.json",dict(info,feature_hashes=hashes,elapsed_invocation_s=time.monotonic()-t))
 
 
-def analyze(out,meta):
-    from selection import unit, measure, audit
-    import torch
-    import subprocess
-    torch.set_num_threads(3)
-    records=[]
-    features={}
-    for m in MODELS:
-        info=json.loads((out/f"features_{m}.json").read_bytes())
-        assert info["manifest"]==meta["manifest"]
-        features[m]=[]
-        rows=[]
-        for j in range(10):
-            p=out/f"{meta['manifest'][:16]}_{m}_{j}.npy"
-            assert digest(p)==info["feature_hashes"][j]
-            a=np.load(p,allow_pickle=False)
-            rows.append(score(a))
-            features[m].append(unit(a))
-        write_json(out/f"replication_{m}.json",dict(info,panels=rows))
-    subprocess.run([sys.executable,str(Path(__file__).with_name("ridge_panels.py")),"--out",str(out)],check=True)
-    for j in range(10):
-        p=out/f"images_{j}.npy"
-        assert digest(p)==meta["images"][j]
-        images=np.load(p,allow_pickle=False)
-        def gray(i):
-            return audit.D.gray64(Image.fromarray(images[i]))
-        labels=np.r_[np.repeat(np.arange(10),120),np.tile(np.repeat(np.arange(10),30),3)]
-        valid=np.where(np.arange(300)%30<15)[0]
-        test=np.setdiff1d(np.arange(300),valid)
-        panel=({m:rows[j] for m,rows in features.items()},labels,gray,np.r_[np.arange(1200),1200+test],
-               1200+valid,1500+valid,1800+valid,1800+test)
-        records.extend(measure(panel,j))
-        print("Selection masks",j+1,"/ 10",flush=True)
-    write_json(out/"selection_eurosat.json",records)
-
-
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,required=True)
@@ -222,7 +186,7 @@ def main():
     p.add_argument("--out",type=Path,default=Path("external_run"))
     p.add_argument("--batch",type=int,default=32)
     p.add_argument("--precision",choices=("fp32","amp"),default="fp32")
-    p.add_argument("--stage",choices=("prepare","embed","analyze","all"),default="all")
+    p.add_argument("--stage",choices=("prepare","embed","all"),default="all")
     args=p.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     if (args.out/"selection_cifar.json").exists():
@@ -234,7 +198,7 @@ def main():
     else:
         meta=json.loads((args.out/"data.json").read_bytes())
     if args.stage in ("embed","all"): extract(args,meta)
-    if args.stage in ("analyze","all"): analyze(args.out,meta)
+
 
 
 if __name__=="__main__":main()

@@ -1,102 +1,43 @@
-# AugLeak experiments
+# When Does Source Overlap Change Model Selection?
 
-[Reproduce the three-network comparison](repeat/) · [Study partial validation exposure](sensitivity/) · [Inspect all decisions](repeat/outcomes.csv)
+Experiment code, archived predictions and the Python CLI for AugLeak. All retained experiments use recorded assignments and class labels. The archive includes numerical measurements, plans, generators and checks. It excludes image archives, trained weights, personal notes and manuscript files.
 
-The 320 panel fits and 36 architecture fits answer different questions. The panel comparisons change candidate pools. The additional fits compare three pretrained networks at epoch eight and retain both directions of every comparison. Results describe the sampled archives. Test data are reserved within each fit.
+## Reproduce the analyses
 
-# AugLeak research code
+Use Python 3.12 in a new environment, working from the extracted root. Use a separate fresh extraction for each mode. Keep assertions enabled and preserve original file bytes including line endings. The training manifests record exact SHA-256 digests. Quick mode verifies archived hashes, independently recalculates central comparisons and creates every article table and four statistical figures under output. 
 
-This directory contains the public implementation, evaluation protocols and measurements for [AugLeak](https://augleak.vercel.app). Start with the saved results before downloading weights.
+    python -m pip install -r requirements.txt
+    python replay.py quick
 
-    python src/paper_tables.py output/tables
-    python src/selection_summary.py results
+    python replay.py audit
+    python replay.py full
 
-Both commands use the Python standard library. The first produces eleven tables. The second checks validation winners, test loss and removal counts for 1,260 records. Run bash make_figures.sh with the plotting dependencies installed for the three figures. See [GPU experiments](README_GPU.md) for feature extraction and hardware requirements.
+Audit mode also recomputes the object outcomes, constrained audits, solver checks, gold-query simulations and sequential risk simulations. Full mode additionally runs the historical panel, architecture, track and sensitivity analyses. The new output tables use the recorded hardware timings. Running python risk/capacity.py separately replaces the synthetic benchmark timings with those on the current machine. Regeneration updates files, so checksums from the untouched archive will then differ. Use python replay.py render to regenerate displays in an already modified copy. No network or GPU is required to analyse the saved predictions.
 
-Run everything from this folder (`cd research`). The browser and API versions of the detector live in [`../apps/web/src/lib/engine`](../apps/web/src/lib/engine) and reproduce this code's results (see [`../apps/web/tests/parity.test.ts`](../apps/web/tests/parity.test.ts)).
+## Data flow
 
-See [the validation comparison](CROSSOVER.md) for training and evaluation across two datasets.
+- results/crossover stores 20 CIFAR-10 and EuroSAT panel records. Run the checks in CROSSOVER.md for training and an embedding-based alternative check. The primary CNN and frozen comparisons use the same panel files.
+- transfer/results stores three pools per panel. Within this directory only, indices 0, 1 and 2 refer to arms A, B and the clean control. transfer/patch supplies compact checkpoint predictions. large covers the DINOv2 replication. Follow transfer/README.md and large/README.md.
+- finalstudy/runs and repeat/runs1 and runs2 contain the larger three-network comparisons, twelve fits per run. These use two directions. sensitivity contains archived permutation means, switch radii and answer perturbation checks. review contains numerical diagnostic scripts including the matched audit ordering comparison and fixed-feature traffic sign diversity study.
+- tracks and refit document the traffic-sign archive, layouts, training, scoring and exact frame sensitivity analysis. Read the local README and plan in each directory. To re-extract scaling predictions from the training cache run python review/scale.py --cache CACHE --data WEIGHTS. For the image-based report regeneration use python risk/risk.py CACHE/x112.npy. This checks the original tensor digest before computing similarities. Without that argument the replay uses the saved similarities.
+- study and control are distinct ETH-80 protocols. The former has two directions per fold, the latter has three pools ordered 0, A, B. In each NPZ the logits are stored in evaluation order from the manifest, with checkpoints 8 and 16 on the first axis. study concatenates clean, exposed and test. control concatenates A, B and test. Choice tables are written before test outcomes are scored. The training loops check finite losses, gradients and change to the first convolution.
+- quota contains exact integer audits, MILP and enumeration comparisons, neutral comparisons, fixed-cost audit simulations and a lookahead policy. risk contains a separate randomised procedure for one frozen recommendation and trusted verification. Read quota/README.md before applying these methods.
 
-## Full transformer fine-tuning
+## Training from source images
 
-[Reproduce the 40 DINOv2 ViT-S/14 runs](large/). All twelve blocks were updated. The model-selection comparison holds the test set fixed across choices and averages both directions within each of ten panels per dataset.
+Use separate writable copies for new runs. Keep the archived outcomes unchanged. The measured GPU environment used torch 2.6.0+cu124 and torchvision 0.21.0 on a 4 GB laptop RTX 3050. Install compatible CUDA builds and, where used, timm, open_clip_torch and the requirements of the reviewed upstream DINOv2 checkout. Preserve seeds and all results, including negative costs. New hardware or library versions can change optimisation, logits, ties and even choices. Exact regeneration of previous training is not promised.
 
-## Transfer across domains
+For ETH-80 obtain the close128 archive from https://datasets.d2.mpi-inf.mpg.de/eth80/eth80-cropped-close128.tgz and the official checkpoint from https://download.pytorch.org/models/resnet18-f37072fd.pth. In a fresh working copy preserve the original runs directories elsewhere and use empty destinations. Compare the input digests with each archived manifest before scoring.
 
-[Explore the seven-dataset comparison](transfer/). The five fresh datasets include 73,200 source images. Selecting on exposed validation examples reduced test accuracy by 4.63 points on Fashion-MNIST and 5.56 points on MNIST for ten frozen-feature classifiers. Three other estimates were inconclusive. Compact transformers and mixers gave different results. The source-check simulation recovered all 140 clean winner sets using 26.5% of the possible checks under exact provenance. In a separate full review, one wrong membership label could change ties in 82 fits. At least one original winner always remained.
+    python study/objects.py ETH_TGZ RESNET18_PTH study/runs
+    python study/score_objects.py
+    python control/control.py ETH_TGZ RESNET18_PTH control/runs
+    python control/score_control.py
 
-    python transfer/check_transfer.py transfer/summary
+For brinjal v2 (https://doi.org/10.17632/c39p3k87g2.2), LEAF_ROOT includes metadata.csv and the referenced processed paths. RAW points to original class folders. DATA contains flower_photos.tgz, resnet18-f37072fd.pth and mobilenet_v3_small-047dcff4.pth. HUB contains facebookresearch_dinov2_main and checkpoints/dinov2_vits14_pretrain.pth. The prepared roots must correspond to the prescribed layout. Preserve the raw photographs.
 
-## Quick start: audit your own dataset
+    python finalstudy/architecture.py --leaf LEAF_ROOT --raw RAW --data DATA --hub HUB --out NEW_RUNS
+    python repeat/retrain.py --leaf LEAF_ROOT --raw RAW --data DATA --hub HUB --repeat 1 --out NEW1
+    python repeat/retrain.py --leaf LEAF_ROOT --raw RAW --data DATA --hub HUB --repeat 2 --out NEW2
 
-The dataset must have one folder per class (`data/<class>/*.jpg`).
-
-```bash
-pip install -r requirements.txt
-
-# 1. find copies inside a release (links, detected groups, byte-identical files, label conflicts)
-python augleak_cli.py scan data/ --alpha 1e-3 --out report/
-
-# 2. audit an existing split: which test images have a copy in train?
-python augleak_cli.py test data/train data/test --out report/
-#    -> report/flagged.csv, report/clean_test.txt, report/report.md
-
-# 3. make a group-aware split from the detected groups
-python augleak_cli.py split data/ --test-frac 0.2 --out split/
-```
-
-Use `--alpha` to set a nominal threshold. Lower values generally link fewer files. A component can include unrelated sources or omit real siblings. Report the size of `clean_test.txt` and treat its contents as unflagged files that may still contain copies.
-
-## How it works
-
-Each image is compared with every other image of the same class in two pixel views:
-
-1. **structure view**: a blurred grey thumbnail inside a centred disc, matched over flips, quarter-turns, rotations up to 45° and crops; it survives colour changes and filters such as CLAHE, thresholding or gamma;
-2. **hash view**: a 64-bit DCT perceptual hash searched over the 8 flips and quarter-turns.
-
-We standardise the scores at both endpoints and fit a Gumbel reference distribution to cross-class maxima. The detector combines tail scores with a Bonferroni correction. The CLI also links byte-identical files within class and flags label conflicts. A cross-class match can itself be a copy. Same-class backgrounds can create many false links, so a nominal threshold does not guarantee an error rate.
-
-## Reproducing the benchmarks
-
-Weights: put the timm ImageNet weights and the open_clip LAION-400M weights in `weights/` (or set `AUGLEAK_WEIGHTS`). The CLIP files are the official open_clip GitHub release assets `vit_b_32-quickgelu-laion400m_e32-46683a32.pt` and `vit_b_16-laion400m_e32-55e67d44.pt`, saved without the hash suffix; `src/backbones.py` checks the hash on load.
-
-Foundation-model check: `AUGLEAK_SHORT=1 python src/exp_inflation.py --what cifar --backbone clip_b32 --seeds 3` and `python src/exp_detect.py --name cifaraug10-medium --methods inv,all --emb clip_b32` (also `weak`, `strong`); the audits pick up CLIP features automatically.
-
-
-
-Raw datasets go inside this folder, one folder per dataset as named in `src/manifests.py` (symlinks are fine); timm weights under `weights/` (or set `AUGLEAK_WEIGHTS`). `run_extract.sh`, `run_detect.sh` and the other `run_*.sh` scripts run the experiments in order; set `PY` to choose the Python interpreter. Extracted features (about 600 MB) are not in the repository: `src/extract.py` rebuilds them.
-
-
-```
-src/manifests.py         build CSV manifests for every dataset
-src/cifar_aug.py         generate CIFAR-Aug (deterministic)
-src/extract.py           frozen MobileNetV3 / EfficientNet-B0 (timm ImageNet) and CLIP ViT-B/32 (open_clip, LAION-400M) features
-src/exp_inflation.py     random vs group split, exposure, fresh-test accuracy
-src/exp_exploit.py       accuracy vs similarity of the closest training sibling
-src/exp_detect.py        sibling recovery against known groups
-src/exp_protocol.py      evaluation protocols without metadata
-src/exp_audit.py         PlantDoc / COVID-CXR / CIFAR-10 / brain MRI / Fruits-360 audits
-src/exp_repeats.py       repeat shots of one object filed as different sources
-src/finetune.py          end-to-end fine-tuning study
-src/plantdoc_aug.py      PlantDoc-Aug: full-resolution controlled release
-src/leaf_numbering.py    source-number distance of top-ranked leaf pairs
-src/plantdoc_confirmed.py probes on the PlantDoc copies confirmed by eye
-src/selection.py         validation filtering with separate test sources
-src/selection_summary.py check policy records and compute selection loss
-src/paper_tables.py      regenerate the eleven benchmark tables
-```
-
-
-
-Datasets: CIFAR-10 images (github.com/YoongiKim/CIFAR-10-images), PlantDoc (github.com/pratikkayal/PlantDoc-Dataset), COVID-19 image data collection (github.com/ieee8023/covid-chestxray-dataset), Brain Tumor Classification MRI (github.com/SartajBhuvaji/Brain-Tumor-Classification-DataSet), Fruits-360 (github.com/Horea94/Fruit-Images-Dataset, 15 classes), and the ridge-gourd and brinjal v2 datasets cited in README_GPU.md.
-
-## Licence
-
-See [`../LICENSE`](../LICENSE). Datasets keep their own licences.
-
-
-
-## PlantDoc-Aug
-
-    for s in weak medium strong; do for b in mobilenetv3 effnet_b0; do python src/plantdoc_aug.py --backbone $b --strength $s; done; done
-    python src/make_plantdoc_aug.py
+In a new analysis copy use those directories as finalstudy/runs, repeat/runs1 and repeat/runs2 and execute finalstudy/analyse.py and repeat/score.py. Follow transfer/README.md for preparing CIFAR-10, EuroSAT and the other panels. Use the archive-specific source terms. The supplement grants no rights to the upstream data. A pre-existing plan may describe exploratory work that is outside the present article. No historical primary endpoint was silently relabelled as a new prospective test.

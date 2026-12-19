@@ -19,6 +19,9 @@ export default function PaperPage() {
           <h1 className="head head-l">{PAPER.title}</h1>
           <p className="lede mt-5">Keep the test photos fixed and change which copies the classifier sees during training. Compare the results across datasets and prediction rules.</p>
 
+          <h2 className="head head-m mt-12">Does a higher validation score lead to a better choice?</h2>
+          <p className="mt-4 measure">We trained 75 ResNet-18 models on different views of 80 objects. In the first comparison, overlap raised validation scores by 13.22 points, while the chosen models lost 0.55 points on new objects.</p>
+          <Link className="btn btn-line mt-5" href="/paper/results#objects">Compare all five folds</Link>
           <h2 className="head head-m mt-12">What happens when only training changes?</h2>
           <p className="mt-4 measure">A replication used 18,000 additional CIFAR files, including 3,000 fixed queries. When every query had an edited sibling in training, SSCD overtook DINOv2 in all ten panels with one neighbour. With five neighbours, DINOv2 kept its lead.</p>
           <p className="mt-4 measure"><Link className="underline" href="/paper/results#selection">Test the cost of choosing the wrong classifier</Link> on separate photographs, with and without copy filtering.</p>

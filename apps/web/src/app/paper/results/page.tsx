@@ -1,3 +1,4 @@
+import { ObjectStudy } from "@/components/paper/ObjectStudy";
 import { ExposureLab } from "@/components/paper/ExposureLab";
 import { Transfer } from "@/components/paper/Transfer";
 import { Crossover } from "@/components/paper/Crossover";
@@ -8,7 +9,7 @@ import type { Metadata } from "next";
 import { ExploitChart, FinetuneTable, InflationExplorer, RealReleases, SizeTable } from "@/components/paper/Results";
 import { PageTitle } from "@/components/paper/PaperNav";
 
-export const metadata: Metadata = { title: "Results", description: "How far a random split of a pre-augmented dataset moves the reported accuracy, in both directions, for ImageNet backbones, a CLIP foundation model and fine-tuned networks.", alternates: { canonical: "/paper/results" } };
+export const metadata: Metadata = { title: "Results", description: "Compare model selection with and without shared objects, inspect every ETH-80 fold and explore the effect of edited copies.", alternates: { canonical: "/paper/results" } };
 
 function Block({ id, title, text, children }: { id: string; title: string; text: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -25,9 +26,10 @@ function Block({ id, title, text, children }: { id: string; title: string; text:
 export default function ResultsPage() {
   return (
     <>
-      <PageTitle title="How wrong is the reported number?" lede="CIFAR-Aug is a controlled pre-augmented release: 2,000 CIFAR-10 photographs, each shipped with 15 edited copies at one of three strengths. Because the photographs are known, every model can also be scored on 3,000 fresh CIFAR-10 test photographs, a fixed external benchmark." />
-      <Block id="inflation" title="Internal and held-out accuracy"
-        text={<>Red is the number a paper would report. Teal is the same model on fresh photographs, and the dashed violet line a split by photograph. With weak and medium edits the report is far too high; with strong edits it is too low, because the test set is now full of distorted copies. A frozen CLIP ViT-B/32 is better on fresh photographs but no more reliable: with strong edits its error doubles. With medium edits its linear probe lands close to the truth by coincidence, as the two errors cancel.</>}>
+      <PageTitle title="When does overlap change the winner?" lede="Select twice from the same trained models and score both choices on the same held-out sources. The earlier split experiments below ask a different question about reported accuracy." />
+      <ObjectStudy />
+      <Block id="inflation" title="Earlier benchmark · internal and held-out accuracy"
+        text={<>CIFAR-Aug uses 2,000 photographs with 15 edits apiece. Red shows random-split accuracy. Teal is the same model on fresh photographs, and the dashed violet line a split by photograph. With weak and medium edits the report is far too high; with strong edits it is too low, because the test set is now full of distorted copies. A frozen CLIP ViT-B/32 is better on fresh photographs but no more reliable: with strong edits its error doubles. With medium edits its linear probe lands close to the truth by coincidence, as the two errors cancel.</>}>
         <InflationExplorer />
       </Block>
       <ExposureLab />

@@ -26,20 +26,32 @@
 
 [![AugLeak browser audit](docs/screenshots/audit.jpg)](https://augleak.vercel.app/audit?demo=1)
 
-## When does a copy change the winner?
+## When does overlap change the winner?
 
-[**Try the interactive comparison**](https://augleak.vercel.app/paper/results#exposure) · [Download the 27 estimates](apps/web/public/exposure.csv) · [Reproduce the network comparison](research/repeat/)
+[**Compare the five ETH-80 folds**](https://augleak.vercel.app/paper/results#objects) · [Download measurements](apps/web/public/object-folds.csv) · [Replay the experiments](research/README.md)
 
-We chose a classifier twice, once on photos from separate sources and once on photos with edited copies in training. Both choices faced the same test set. A positive cost means the choice made with copies performed worse.
+Choose twice from the same fitted models. The clean choice uses validation sources absent from training. The exposed choice uses sources also seen during training. Test both choices on the same held-out sources. Positive cost means that the exposed choice scored lower.
 
-| What competed | Dataset | Test accuracy cost |
+| Candidates | Dataset | Mean test cost in percentage points |
 | --- | --- | ---: |
-| Ten prediction rules on frozen DINOv2 and CLIP features | CIFAR-10 | +9.61 points |
-| Six convolutional checkpoints on the same panels | CIFAR-10 | −0.94 points |
-| Three fine-tuned networks, three paired runs | Flowers | +2.75 points |
-| The same three networks, three paired runs | Brinjal | −0.26 points |
+| Ten classifiers on frozen DINOv2 and CLIP features | CIFAR-10 | +9.61 |
+| Six convolutional checkpoints on the same panels | CIFAR-10 | −0.94 |
+| Three fine-tuned networks | Flowers | +2.75 |
+| The same networks | Brinjal | −0.26 |
+| Three ResNet-18 recipes, 30 fits | ETH-80 | +0.55 |
+| Same recipes with a separate clean control, 45 fits | ETH-80 | +0.57 |
 
-The CIFAR-10 comparisons average ten panels. The last two rows reuse archives and reflect controlled edits. The published brinjal split keeps source IDs separate. The full study includes 320 panel training runs and 36 additional network fits.
+The first ETH-80 study found a 13.22-point increase in validation accuracy. In the follow-up, two clean choices differed by 0.49 points on average in absolute terms. Both experiments reuse the same 80 physical objects. These comparisons measure sensitivity to model choice and split design.
+
+### Which records need checking?
+
+When one source report could be wrong, even inspecting every report guaranteed all tied winners in only 58 of 140 simulated comparisons. A single defensible winner was possible in 107. Explore [trusted counts and audit costs](research/quota/) or [random verification of a proposed winner](research/risk/). These guarantees concern validation results and depend on the stated assumptions.
+
+~~~bash
+cd research
+python -m pip install -r requirements.txt
+python replay.py quick
+~~~
 
 ## Check a split
 
@@ -66,7 +78,7 @@ The CIFAR-10 comparisons average ten panels. The last two rows reuse archives an
 | [Install AugLeak](https://augleak.vercel.app/install) | Add the app to your phone or desktop. |
 | [CLI and API](https://augleak.vercel.app/docs) | Integrate a check into your data pipeline. |
 
-[Download aggregate accuracies](apps/web/public/benchmark-results.csv) · [Verify chart values](research/src/compare_panels.py) · [Local GPU setup](research/EXTERNAL.md)
+[Download aggregate accuracies](apps/web/public/benchmark-results.csv) · [Earlier benchmark code](https://github.com/agarwalpranay02/augleak/tree/16390c40cf42df3b431e6ede772bf0281dd4eee1/research) · [Current research guide](research/README.md)
 
 ## Run an audit locally
 

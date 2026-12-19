@@ -1,3 +1,4 @@
+import { ObjectStudy } from "@/components/paper/ObjectStudy";
 import { ExposureLab } from "@/components/paper/ExposureLab";
 import Link from "next/link";
 import { ContactSheet } from "@/components/home/ContactSheet";
@@ -48,6 +49,7 @@ export default function Home() {
         </div>
       </section>
 
+      <ObjectStudy />
       <ExposureLab />
       <PairedExposure />
 

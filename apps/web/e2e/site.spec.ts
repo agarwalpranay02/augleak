@@ -168,3 +168,13 @@ test("exposure explorer keeps the clean reference and separates model pools", as
   const result = await page.request.get("/exposure.csv");
   expect((await result.text()).trim().split("\n")).toHaveLength(28);
 });
+
+test("object folds respond to model selection", async ({ page }) => {
+  await page.goto("/paper/results#objects");
+  const study = page.locator("#objects");
+  await expect(study.getByText("0.57 points", { exact: true })).toBeVisible();
+  await expect(study.locator("tbody tr")).toHaveCount(5);
+  await study.getByRole("button", {name: "Cross-entropy"}).click();
+  await expect(study.getByRole("button", {name: "Cross-entropy"})).toHaveAttribute("aria-pressed", "true");
+  expect((await page.request.get("/object-folds.csv")).status()).toBe(200);
+});

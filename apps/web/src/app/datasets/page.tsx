@@ -18,8 +18,8 @@ export default function DatasetsPage() {
   return (
     <>
       <PageTitle title="What AugLeak found in public datasets"
-        lede="The detector run on the official or customary splits of widely used image collections. Counts come from the paper's audit code; the 147 top-ranked PlantDoc, brain MRI, CIFAR-10 and COVID-CXR pairs were judged by eye, blind and shuffled with 42 lower-ranked controls; the leaf releases are checked against their own file numbering.">
-        <p className="small mt-4">All pairs and judgements are <a className="underline" href={`${SITE.github}/tree/main/research/results`} target="_blank" rel="noreferrer">in the repository</a>.</p>
+        lede="The detector run on the official or customary splits of widely used image collections. These earlier exploratory audits are separate from the model-selection experiments. In that work, the 147 top-ranked PlantDoc, brain MRI, CIFAR-10 and COVID-CXR pairs were judged by eye, blind and shuffled with 42 lower-ranked controls; the leaf releases are checked against their own file numbering.">
+        <p className="small mt-4">The earlier audit records are <a className="underline" href={`${SITE.github}/tree/16390c40cf42df3b431e6ede772bf0281dd4eee1/research/results`} target="_blank" rel="noreferrer">in the archive</a>. Visual judgements come from one reviewer and may contain errors.</p>
         <nav aria-label="Datasets" className="mt-6 flex flex-wrap gap-2">
           {AUDITS.map((a) => <a key={a.id} href={`#${a.id}`} className="btn btn-sm btn-line">{a.short}</a>)}
         </nav>

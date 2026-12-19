@@ -12,7 +12,7 @@ def check(cifar,euro,records):
         for panel in range(10):
             raw=json.loads((records/f'{ds}_{panel}.json').read_bytes())
             for model in ('clip_b32','dinov2_s14'):
-                key=json.loads((src/f'replication_{model}.json').read_bytes())['manifest']
+                key=json.loads((src/(f'replication_{model}.json' if ds=='cifar' else f'features_{model}.json')).read_bytes())['manifest']
                 assert raw['spec']['manifest']==key
                 x=np.load(src/f'{key[:16]}_{model}_{panel}.npy',allow_pickle=False).astype('d')
                 x=x/np.sqrt(np.einsum('ij,ij->i',x,x))[:,None]
