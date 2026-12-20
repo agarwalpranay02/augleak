@@ -26,6 +26,14 @@
 
 [![AugLeak browser audit](docs/screenshots/audit.jpg)](https://augleak.vercel.app/audit?demo=1)
 
+## Does the choice hold up at a new camera?
+
+[Compare both studies](https://augleak.vercel.app/paper/results#cameras) Â· [Inspect the 54 Serengeti runs](research/balanced) Â· [Download the decisions](apps/web/public/camera-decisions.csv)
+
+Across 270 iWildCam fits, sharing a capture event between training and validation raised the best validation score by 10.73 percentage points. The chosen network lost 0.21 points on held-out events. A location-only rule scored 82.50%, so we ran a second study with equal species counts at each site.
+
+On Snapshot Serengeti we trained at 30 sites and evaluated on 360 events from 30 different sites. In the first three seeds, the clean and exposed choices scored 68.98% and 66.20%. These are paired averages over six decisions with shared test events and a fixed tie order. One training seed accounts for 90% of the initial gap. Three follow-up seeds gave a cost of +3.15 points, with +2.96 points across all six seeds. The split covers three common species. The browser tool flags possible copies and cannot establish training membership from similarity alone.
+
 ## When does overlap change the winner?
 
 [**Compare the five ETH-80 folds**](https://augleak.vercel.app/paper/results#objects) · [Download measurements](apps/web/public/object-folds.csv) · [Replay the experiments](research/README.md)
@@ -40,6 +48,8 @@ Choose twice from the same fitted models. The clean choice uses validation sourc
 | The same networks | Brinjal | −0.26 |
 | Three ResNet-18 recipes, 30 fits | ETH-80 | +0.55 |
 | Same recipes with a separate clean control, 45 fits | ETH-80 | +0.57 |
+| Three fine-tuned networks | iWildCam | +0.21 |
+| Six checkpoints, new locations | Snapshot Serengeti | +2.78 |
 
 The first ETH-80 study found a 13.22-point increase in validation accuracy. In the follow-up, two clean choices differed by 0.49 points on average in absolute terms. Both experiments reuse the same 80 physical objects. These comparisons measure sensitivity to model choice and split design.
 

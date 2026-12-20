@@ -2,6 +2,10 @@
 
 Experiment code, archived predictions and the Python CLI for AugLeak. All retained experiments use recorded assignments and class labels. The archive includes numerical measurements, plans, generators and checks. It excludes image archives, trained weights, personal notes and manuscript files.
 
+## Camera-trap studies
+
+[Wildlife](wildlife/README.md) includes the iWildCam study and the traffic-sign release check. [Balanced](balanced/README.md) includes the Snapshot Serengeti study and the verification error experiment. The two predictions.zip archives contain logits and run records. Run python replay.py quick from this directory to verify and unpack both archives automatically. To run individual scoring scripts first use python unpack_predictions.py. The GPU runs additionally require the packages and weights described in the study directories. Consult [source terms](ASSETS.md) before downloading any images. Browser auditing and the research experiments are separate.
+
 ## Reproduce the analyses
 
 Use Python 3.12 in a new environment, working from the extracted root. Use a separate fresh extraction for each mode. Keep assertions enabled and preserve original file bytes including line endings. The training manifests record exact SHA-256 digests. Quick mode verifies archived hashes, independently recalculates central comparisons and creates every article table and four statistical figures under output. 

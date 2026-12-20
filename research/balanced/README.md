@@ -1,0 +1,12 @@
+# Location-balanced camera study
+
+Read DESIGN.md for the protocol. Run from a fresh extraction. The offline CPU checks need only NumPy in Python 3.12. Run python score_sites.py and python noisy.py in this directory. The latter uses the sibling wildlife results. The fixed-table experiment deliberately introduces known errors. It does not measure the error rate of a real verifier.
+
+The analysis uses a 90-event A block, 90-event B block, 90-event familiar-site test and 360-event new-site test in this order. Arms 0, 1 and 2 are the unmatched-to-validation control, exposure of A, and exposure of B. Column a is the clean choice and b the exposed choice except in the control, where they denote A and B respectively. Candidate IDs 0 through 5 refer to epochs 4 and 8 of each architecture in design order. A slash separates tied choices under averaging. Validation lift uses the difference in maxima. All differences are percentage points. Uncertainty resamples the 30 new sites with predictions fixed.
+
+## New training
+Copy scripts, DESIGN.md and manifest.json into a fresh balanced folder with the sibling tracks code. Do not copy fits. Use the GPU environment and weights specified in ../wildlife/README.md and ../tracks/README.md. Install requests and Pillow as well. Run python get_sites.py to retrieve and hash-check the specified frames directly from the provider, then python train_sites.py WEIGHTS --hub HUB. Run python score_sites.py. The manifest is tied to exact decoded bytes and the study uses local Nvidia hardware. Different libraries may change pixels or fitted probabilities. Do not use the included lock to resume fits on a different configuration.
+
+To rebuild the cohort from metadata, omit manifest.json, run python catalog.py and then call more_data.pull(j) and catalog.main(j) in order for j=2,3 before get_sites.py. The fourth metadata season was inspected for availability and is unused. All included records are from seasons 1–3. Source labels pertain to capture sequences. Use the source and terms in ../ASSETS.md before acquiring data.
+
+For the follow-up with the same data, run python train_repeat.py WEIGHTS --hub HUB after training the original seeds and before scoring. REPEAT.md documents the reason for these runs. Run python verify_sites.py to cross-check the fixed-order scores from both batches. Run python cluster.py to reproduce the iWildCam location sensitivity. The latter two checks require the sibling wildlife folder and verification needs SciPy.

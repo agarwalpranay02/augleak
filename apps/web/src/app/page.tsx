@@ -43,7 +43,7 @@ export default function Home() {
               On CIFAR-Aug with medium edits, a fully fine-tuned CLIP ViT-B/32 averaged 98.85% on a random image split and 87.03% on held-out photographs. With heavy edits, distorted test copies can be harder to classify than the original photos.
             </p>
             <Link href="/paper/results" className="btn btn-line mt-7">Explore the results</Link>
-            <p className="small mt-5"><Link href="/paper/results#transfer" className="underline underline-offset-4">Compare five new datasets</Link> and see what changed when we fine-tuned a 22-million-parameter transformer.</p>
+            <p className="small mt-5"><Link href="/paper/results#cameras" className="underline underline-offset-4">Compare two camera-trap studies</Link> and see what changes when the test cameras are in new locations.</p>
           </div>
           <HomeInflation />
         </div>

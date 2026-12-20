@@ -1,3 +1,4 @@
+import { CameraStudy } from "@/components/paper/CameraStudy";
 import { ObjectStudy } from "@/components/paper/ObjectStudy";
 import { ExposureLab } from "@/components/paper/ExposureLab";
 import { Transfer } from "@/components/paper/Transfer";
@@ -27,6 +28,7 @@ export default function ResultsPage() {
   return (
     <>
       <PageTitle title="When does overlap change the winner?" lede="Select twice from the same trained models and score both choices on the same held-out sources. The earlier split experiments below ask a different question about reported accuracy." />
+      <CameraStudy />
       <ObjectStudy />
       <Block id="inflation" title="Earlier benchmark · internal and held-out accuracy"
         text={<>CIFAR-Aug uses 2,000 photographs with 15 edits apiece. Red shows random-split accuracy. Teal is the same model on fresh photographs, and the dashed violet line a split by photograph. With weak and medium edits the report is far too high; with strong edits it is too low, because the test set is now full of distorted copies. A frozen CLIP ViT-B/32 is better on fresh photographs but no more reliable: with strong edits its error doubles. With medium edits its linear probe lands close to the truth by coincidence, as the two errors cancel.</>}>
