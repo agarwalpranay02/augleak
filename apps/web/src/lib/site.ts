@@ -26,6 +26,7 @@ export const NAV = [
 
 export const PAPER_NAV = [
   { href: "/paper", label: "Overview" },
+  { href: "/paper/verification", label: "Verification" },
   { href: "/paper/theory", label: "Theory" },
   { href: "/paper/results", label: "Results" },
   { href: "/paper/detector", label: "Detector" },

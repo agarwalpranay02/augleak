@@ -1,0 +1,602 @@
+[
+  {
+    "F": 10,
+    "T": 9,
+    "by_winner": [
+      8,
+      8,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 1,
+    "menu": "ties",
+    "n": 10,
+    "priority": "C",
+    "raw_states": 50984,
+    "required": 16,
+    "states": 276
+  },
+  {
+    "F": 10,
+    "T": 9,
+    "by_winner": [
+      64,
+      8,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 1,
+    "menu": "ties",
+    "n": 10,
+    "priority": "C",
+    "raw_states": 56801,
+    "required": 72,
+    "states": 307
+  },
+  {
+    "F": 7,
+    "T": 7,
+    "by_winner": [
+      8,
+      8,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 1,
+    "menu": "ties",
+    "n": 10,
+    "priority": "H",
+    "raw_states": 47179,
+    "required": 16,
+    "states": 247
+  },
+  {
+    "F": 7,
+    "T": 7,
+    "by_winner": [
+      8,
+      232,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 1,
+    "menu": "ties",
+    "n": 10,
+    "priority": "H",
+    "raw_states": 56349,
+    "required": 240,
+    "states": 290
+  },
+  {
+    "F": 13,
+    "T": 11,
+    "by_winner": [
+      64,
+      8,
+      0,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 2,
+    "menu": "ties",
+    "n": 13,
+    "priority": "C",
+    "raw_states": null,
+    "required": 72,
+    "states": 2425
+  },
+  {
+    "F": 13,
+    "T": 11,
+    "by_winner": [
+      512,
+      8,
+      0,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 2,
+    "menu": "ties",
+    "n": 13,
+    "priority": "C",
+    "raw_states": null,
+    "required": 520,
+    "states": 2839
+  },
+  {
+    "F": 7,
+    "T": 7,
+    "by_winner": [
+      64,
+      8,
+      0,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 2,
+    "menu": "ties",
+    "n": 13,
+    "priority": "H",
+    "raw_states": null,
+    "required": 72,
+    "states": 2282
+  },
+  {
+    "F": 7,
+    "T": 7,
+    "by_winner": [
+      64,
+      1856,
+      0,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 2,
+    "menu": "ties",
+    "n": 13,
+    "priority": "H",
+    "raw_states": null,
+    "required": 1920,
+    "states": 2900
+  },
+  {
+    "F": 16,
+    "T": 14,
+    "by_winner": [
+      32,
+      12,
+      0
+    ],
+    "domain": "shared",
+    "e": 2,
+    "k": 1,
+    "menu": "ties",
+    "n": 16,
+    "priority": "C",
+    "raw_states": null,
+    "required": 44,
+    "states": 1152
+  },
+  {
+    "F": 16,
+    "T": 14,
+    "by_winner": [
+      384,
+      12,
+      0
+    ],
+    "domain": "full",
+    "e": 2,
+    "k": 1,
+    "menu": "ties",
+    "n": 16,
+    "priority": "C",
+    "raw_states": null,
+    "required": 396,
+    "states": 1273
+  },
+  {
+    "F": 11,
+    "T": 11,
+    "by_winner": [
+      32,
+      12,
+      0
+    ],
+    "domain": "shared",
+    "e": 2,
+    "k": 1,
+    "menu": "ties",
+    "n": 16,
+    "priority": "H",
+    "raw_states": null,
+    "required": 44,
+    "states": 1070
+  },
+  {
+    "F": 11,
+    "T": 11,
+    "by_winner": [
+      32,
+      2144,
+      0
+    ],
+    "domain": "full",
+    "e": 2,
+    "k": 1,
+    "menu": "ties",
+    "n": 16,
+    "priority": "H",
+    "raw_states": null,
+    "required": 2176,
+    "states": 1302
+  },
+  {
+    "F": 16,
+    "T": 13,
+    "by_winner": [
+      512,
+      8,
+      0,
+      0,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 3,
+    "menu": "ties",
+    "n": 16,
+    "priority": "C",
+    "raw_states": null,
+    "required": 520,
+    "states": 21415
+  },
+  {
+    "F": 16,
+    "T": 13,
+    "by_winner": [
+      4096,
+      8,
+      0,
+      0,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 3,
+    "menu": "ties",
+    "n": 16,
+    "priority": "C",
+    "raw_states": null,
+    "required": 4104,
+    "states": 26319
+  },
+  {
+    "F": 7,
+    "T": 7,
+    "by_winner": [
+      512,
+      8,
+      0,
+      0,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 3,
+    "menu": "ties",
+    "n": 16,
+    "priority": "H",
+    "raw_states": null,
+    "required": 520,
+    "states": 21576
+  },
+  {
+    "F": 7,
+    "T": 7,
+    "by_winner": [
+      512,
+      14848,
+      0,
+      0,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 3,
+    "menu": "ties",
+    "n": 16,
+    "priority": "H",
+    "raw_states": null,
+    "required": 15360,
+    "states": 29000
+  },
+  {
+    "F": 10,
+    "T": 8,
+    "by_winner": [
+      1,
+      64,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 1,
+    "menu": "cross",
+    "n": 10,
+    "priority": "C",
+    "raw_states": 53917,
+    "required": 65,
+    "states": 288
+  },
+  {
+    "F": 10,
+    "T": 9,
+    "by_winner": [
+      8,
+      64,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 1,
+    "menu": "cross",
+    "n": 10,
+    "priority": "C",
+    "raw_states": 56801,
+    "required": 72,
+    "states": 307
+  },
+  {
+    "F": 10,
+    "T": 9,
+    "by_winner": [
+      1,
+      64,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 1,
+    "menu": "cross",
+    "n": 10,
+    "priority": "H",
+    "raw_states": 51880,
+    "required": 65,
+    "states": 269
+  },
+  {
+    "F": 10,
+    "T": 10,
+    "by_winner": [
+      1,
+      211,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 1,
+    "menu": "cross",
+    "n": 10,
+    "priority": "H",
+    "raw_states": 55975,
+    "required": 212,
+    "states": 291
+  },
+  {
+    "F": 13,
+    "T": 10,
+    "by_winner": [
+      1,
+      512,
+      0,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 2,
+    "menu": "cross",
+    "n": 13,
+    "priority": "C",
+    "raw_states": null,
+    "required": 513,
+    "states": 2694
+  },
+  {
+    "F": 13,
+    "T": 11,
+    "by_winner": [
+      8,
+      512,
+      0,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 2,
+    "menu": "cross",
+    "n": 13,
+    "priority": "C",
+    "raw_states": null,
+    "required": 520,
+    "states": 2839
+  },
+  {
+    "F": 13,
+    "T": 11,
+    "by_winner": [
+      1,
+      512,
+      0,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 2,
+    "menu": "cross",
+    "n": 13,
+    "priority": "H",
+    "raw_states": null,
+    "required": 513,
+    "states": 2561
+  },
+  {
+    "F": 13,
+    "T": 13,
+    "by_winner": [
+      1,
+      1541,
+      0,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 2,
+    "menu": "cross",
+    "n": 13,
+    "priority": "H",
+    "raw_states": null,
+    "required": 1542,
+    "states": 2800
+  },
+  {
+    "F": 16,
+    "T": 13,
+    "by_winner": [
+      1,
+      384,
+      0
+    ],
+    "domain": "shared",
+    "e": 2,
+    "k": 1,
+    "menu": "cross",
+    "n": 16,
+    "priority": "C",
+    "raw_states": null,
+    "required": 385,
+    "states": 1192
+  },
+  {
+    "F": 16,
+    "T": 14,
+    "by_winner": [
+      12,
+      384,
+      0
+    ],
+    "domain": "full",
+    "e": 2,
+    "k": 1,
+    "menu": "cross",
+    "n": 16,
+    "priority": "C",
+    "raw_states": null,
+    "required": 396,
+    "states": 1273
+  },
+  {
+    "F": 16,
+    "T": 14,
+    "by_winner": [
+      1,
+      384,
+      0
+    ],
+    "domain": "shared",
+    "e": 2,
+    "k": 1,
+    "menu": "cross",
+    "n": 16,
+    "priority": "H",
+    "raw_states": null,
+    "required": 385,
+    "states": 1131
+  },
+  {
+    "F": 16,
+    "T": 16,
+    "by_winner": [
+      1,
+      2089,
+      0
+    ],
+    "domain": "full",
+    "e": 2,
+    "k": 1,
+    "menu": "cross",
+    "n": 16,
+    "priority": "H",
+    "raw_states": null,
+    "required": 2090,
+    "states": 1236
+  },
+  {
+    "F": 16,
+    "T": 12,
+    "by_winner": [
+      1,
+      4096,
+      0,
+      0,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 3,
+    "menu": "cross",
+    "n": 16,
+    "priority": "C",
+    "raw_states": null,
+    "required": 4097,
+    "states": 25347
+  },
+  {
+    "F": 16,
+    "T": 13,
+    "by_winner": [
+      8,
+      4096,
+      0,
+      0,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 3,
+    "menu": "cross",
+    "n": 16,
+    "priority": "C",
+    "raw_states": null,
+    "required": 4104,
+    "states": 26319
+  },
+  {
+    "F": 16,
+    "T": 13,
+    "by_winner": [
+      1,
+      4096,
+      0,
+      0,
+      0
+    ],
+    "domain": "shared",
+    "e": 1,
+    "k": 3,
+    "menu": "cross",
+    "n": 16,
+    "priority": "H",
+    "raw_states": null,
+    "required": 4097,
+    "states": 24511
+  },
+  {
+    "F": 16,
+    "T": 16,
+    "by_winner": [
+      1,
+      11299,
+      0,
+      0,
+      0
+    ],
+    "domain": "full",
+    "e": 1,
+    "k": 3,
+    "menu": "cross",
+    "n": 16,
+    "priority": "H",
+    "raw_states": null,
+    "required": 11300,
+    "states": 26959
+  }
+]

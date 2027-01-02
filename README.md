@@ -26,9 +26,25 @@
 
 [![AugLeak browser audit](docs/screenshots/audit.jpg)](https://augleak.vercel.app/audit?demo=1)
 
+## Can a tie rule change how many records you need to check?
+
+[Try a verification audit](https://augleak.vercel.app/paper/verification) · [Run the Python solver](research/verification) · [Download all 1,287 score patterns](research/verification/profiles.csv)
+
+Suppose one source record can be wrong. You may decide which record to check next. In one eight-record example, moving the pooled winner to the front of the tie order raises the optimal worst case from seven checks to eight. In another, it reduces eight to seven. Both rules must answer the same cases with the same winners in each comparison.
+
+We enumerated 1,287 three-model score patterns. In 94, promotion changed the order and at least two models won across the mandatory cases. It removed a saving in three, created one in four and left 87 without savings.
+
+| One-error verification at a 10% budget | Original order | Pooled winner first |
+| --- | ---: | ---: |
+| Greedy search, 222 archived choices | 38 | 41 |
+| Best possible with a separate tree tailored to each truth | 66 | 77 |
+| Greedy search outside the first camera archive, 162 choices | 0 | 3 |
+
+The second row requires hindsight. The first camera archive accounts for 38 successes under each rule. Prefer a full metadata join when one is cheap. Image similarity can suggest a match but cannot certify training membership.
+
 ## Does the choice hold up at a new camera?
 
-[Compare both studies](https://augleak.vercel.app/paper/results#cameras) Â· [Inspect the 54 Serengeti runs](research/balanced) Â· [Download the decisions](apps/web/public/camera-decisions.csv)
+[Compare both studies](https://augleak.vercel.app/paper/results#cameras) · [Inspect the 54 Serengeti runs](research/balanced) · [Download the decisions](apps/web/public/camera-decisions.csv)
 
 Across 270 iWildCam fits, sharing a capture event between training and validation raised the best validation score by 10.73 percentage points. The chosen network lost 0.21 points on held-out events. A location-only rule scored 82.50%, so we ran a second study with equal species counts at each site.
 

@@ -1,0 +1,7 @@
+menu,e,order,own,common,greedy,general_policy_pairs,max_required
+remove,1,ABC,22,17,8,2304,7
+remove,1,CAB,59,17,8,0,
+create,1,ABC,25,15,8,0,
+create,1,BAC,39,15,8,0,
+remove,2,ABC,32,25,,323584,11
+remove,2,CAB,135,25,,0,

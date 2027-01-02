@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
-const PATHS = ["", "/audit", "/inspect", "/paper", "/paper/theory", "/paper/results", "/paper/detector", "/datasets", "/docs", "/install", "/about", "/legal/privacy", "/legal/terms"];
+const PATHS = ["", "/audit", "/inspect", "/paper", "/paper/verification", "/paper/theory", "/paper/results", "/paper/detector", "/datasets", "/docs", "/install", "/about", "/legal/privacy", "/legal/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

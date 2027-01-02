@@ -19,6 +19,9 @@ export default function PaperPage() {
           <h1 className="head head-l">{PAPER.title}</h1>
           <p className="lede mt-5">Keep the test photos fixed and change which copies the classifier sees during training. Compare the results across datasets and prediction rules.</p>
 
+          <h2 className="head head-m mt-12">Can a tie rule save a check?</h2>
+          <p className="mt-4 measure">Try two eight-record audits. In one, keeping the pooled winner breaks a saving. In the other, it creates one. Both rules must answer exactly the same cases.</p>
+          <Link className="btn btn-primary mt-5" href="/paper/verification">Try adaptive verification</Link>
           <h2 className="head head-m mt-12">New camera, new test</h2>
           <p className="mt-4 measure">On iWildCam, overlapping bursts lifted the best validation score by 10.73 points. The model choice cost just 0.21 points on new events. We then balanced species at 60 Serengeti sites and held out half the sites.</p>
           <Link className="btn btn-line mt-5" href="/paper/results#cameras">Compare both camera studies</Link>

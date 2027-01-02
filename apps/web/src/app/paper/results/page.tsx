@@ -28,6 +28,7 @@ export default function ResultsPage() {
   return (
     <>
       <PageTitle title="When does overlap change the winner?" lede="Select twice from the same trained models and score both choices on the same held-out sources. The earlier split experiments below ask a different question about reported accuracy." />
+      <p className="wrap mb-8"><a className="underline" href="/paper/verification">Explore 222 verification decisions and try the adaptive audit</a></p>
       <CameraStudy />
       <ObjectStudy />
       <Block id="inflation" title="Earlier benchmark · internal and held-out accuracy"
