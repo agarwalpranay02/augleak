@@ -19,18 +19,29 @@ for (const game of examples) {
     expect(shared).toHaveLength(game.common);
     for (const u of shared) expect(winners[0][u]).toBe(winners[1][u]);
     for (const [id, policy] of game.variants.entries()) {
-      const moves = policy.steps as Record<string, (string | number)[]>;
+      const moves: Partial<Record<string, (string | number)[]>> = policy.steps;
+      function move(prefix: string) {
+        const entry = moves[prefix];
+        if (!entry || entry.length !== 4 || typeof entry[0] !== "number" ||
+            !Number.isInteger(entry[0]) || entry[0] < 0 || entry[0] > game.rows.length ||
+            typeof entry[1] !== "string") {
+          throw Error("Invalid or missing audit step at " + prefix);
+        }
+        return { next: entry[0], candidates: entry[1] };
+      }
       let deepest = 0;
       for (const u of truths) for (let error = 0; error <= 8; error++) {
         const report = u ^ (error === 0 ? 0 : 1 << (error - 1));
         let word = "", mask = 0;
-        while (moves[word][0]) {
-          const index = Number(moves[word][0]) - 1;
+        let step = move(word);
+        while (step.next) {
+          const index = step.next - 1;
           if (mask & (1 << index)) throw Error("Repeated query");
           mask |= 1 << index;
           word += (report >> index) & 1;
+          step = move(word);
         }
-        const labels = String(moves[word][1]);
+        const labels = step.candidates;
         if (!labels.includes(winners[id][u]!) || (shared.includes(u) && labels.length !== 1)) {
           throw Error("Wrong or missing certificate");
         }
